@@ -1,0 +1,42 @@
+{
+  "linear_solver_removed_ma57": true,
+  "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+  "seed": 42,
+  "rng_before": {
+    "bit_generator": "MT19937",
+    "pos": 623,
+    "has_gauss": 0,
+    "cached_gaussian": 0.0,
+    "state_sha256": "e93327abb18c9d81af6beaaf75acf8718cdc2262793bab3cf46263ed2d36eb82"
+  },
+  "rng_after": {
+    "bit_generator": "MT19937",
+    "pos": 293,
+    "has_gauss": 1,
+    "cached_gaussian": -1.0730552296239266,
+    "state_sha256": "81e4a510fb5de44b6d2236fbbac7fc64752d06577c53408cd82bd51d69a270f8"
+  },
+  "n_solver_calls": 536,
+  "solver_calls_by_phase_source_status": {
+    "prediction_6_1|IAIMM_KF.ProjectSpeed|Solve_Succeeded": 440,
+    "prediction_6_1|IAIMM_KF.ProjectSpeed|Infeasible_Problem_Detected": 14,
+    "init_6_2|Initialization_EV|Solve_Succeeded": 1,
+    "mpc_6_2|ISA_MPC.ProjectSpeed|Solve_Succeeded": 54,
+    "mpc_6_2|ISA_MPC.MT_MPC|Solve_Succeeded": 27
+  },
+  "n_steps_started": {
+    "prediction_6_1": 27,
+    "mpc_6_2": 27
+  },
+  "n_steps_ended": {
+    "prediction_6_1": 27,
+    "mpc_6_2": 27
+  },
+  "code_cell_count": 12,
+  "phase_seen": [
+    "prediction_6_1",
+    "init_6_2",
+    "mpc_6_2"
+  ],
+  "hook_errors": []
+}

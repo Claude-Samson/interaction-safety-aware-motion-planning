@@ -1,0 +1,390 @@
+{
+  "files": {
+    "ID452.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "42a563ad06332c9da930cdbfca6f2f3c21a154ce15de66e90fdd914347694651",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          408.18
+        ]
+      ],
+      "ok": true
+    },
+    "ID454.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "bd6be5dcc07818ab308e6189e22a64b3ecc2be64d5b81a99dbd4d0cae296ac06",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          402.93
+        ]
+      ],
+      "ok": true
+    },
+    "ID455.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "dc7af3d0ef0fd15ed8c5c7f5bca88c1137ffb6825652ccc74d7a1f57c48eea6b",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          403.02
+        ]
+      ],
+      "ok": true
+    },
+    "ID456.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "2cf28626e7cd67b53c3da80e525ecc05c5d414521e6775d049e1df117d656aef",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          411.1
+        ]
+      ],
+      "ok": true
+    },
+    "ID457.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "3e4224d8a209bb658510a5be4bf9224e06746372846d433dec99d3e2e9ce46b4",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          398.8
+        ]
+      ],
+      "ok": true
+    },
+    "ID458.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "71f9c5ca226318f9d5bdc27ef4fce5a56a16aaa65d5e6a95b64d24cf082c5a4c",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          411.54
+        ]
+      ],
+      "ok": true
+    },
+    "ID459.npy": {
+      "exists": true,
+      "readable": true,
+      "sha256": "0182f40becb755eeb5f7da9b323c8c167812b9a3da82bae7bd13e2e3cfee11dc",
+      "keys": [
+        "ax",
+        "ay",
+        "frames",
+        "traveledDistance",
+        "vx",
+        "vy",
+        "x",
+        "y"
+      ],
+      "field_lengths": {
+        "frames": [
+          28
+        ],
+        "x": [
+          28
+        ],
+        "y": [
+          28
+        ],
+        "vx": [
+          28
+        ],
+        "vy": [
+          28
+        ],
+        "ax": [
+          28
+        ],
+        "ay": [
+          28
+        ],
+        "traveledDistance": [
+          1,
+          1
+        ]
+      },
+      "lengths_ok": true,
+      "finite_ok": true,
+      "frames_start_end": [
+        10527,
+        10743
+      ],
+      "frames_strictly_increasing": true,
+      "traveledDistance": [
+        [
+          411.39
+        ]
+      ],
+      "ok": true
+    }
+  },
+  "all_valid": true
+}
