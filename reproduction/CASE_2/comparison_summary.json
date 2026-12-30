@@ -1,0 +1,1133 @@
+{
+  "runs": {
+    "run_A_author_original": {
+      "manifest": {
+        "passed": true,
+        "seed": null,
+        "notebook_ok": true,
+        "total_wall_seconds": 129.47168597800191,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": null,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "612f737d4e9097bbfae6a120d6001ed84dd92ea6608713a240e7dd0294d01671"
+          },
+          "matplotlib_auto_patched": true,
+          "n_solver_calls": 1262,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1262,
+        "status_counts": {
+          "Solve_Succeeded": 1219,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "SC_MPC.ProjectSpeed": 198,
+          "SC_MPC.MT_MPC": 99
+        },
+        "source_status_counts": {
+          "Initialization_EV::Solve_Succeeded": 1,
+          "IAIMM_KF.ProjectSpeed::Solve_Succeeded": 921,
+          "IAIMM_KF.ProjectSpeed::Infeasible_Problem_Detected": 43,
+          "SC_MPC.ProjectSpeed::Solve_Succeeded": 198,
+          "SC_MPC.MT_MPC::Solve_Succeeded": 99
+        },
+        "success_count": 1219,
+        "n_failures": 43,
+        "n_exceptions": 0
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 19888.520988999517,
+        "mean_ms": 200.8941514040355,
+        "p50_ms": 191.6512390016578,
+        "p95_ms": 250.89137059403583,
+        "p99_ms": 261.40880179154914,
+        "max_ms": 268.94273700600024,
+        "min_ms": 176.9924260006519,
+        "breakdown": {
+          "sort_ms": {
+            "n": 99,
+            "total": 15.683250137954019,
+            "mean": 0.1584166680601416,
+            "p50": 0.1470829884056002,
+            "p95": 0.19499361660564318,
+            "p99": 0.25218883063644165,
+            "max": 0.26467599673196673,
+            "min": 0.13512400619219989
+          },
+          "imm_kf_final_ms": {
+            "n": 99,
+            "total": 4883.26427602442,
+            "mean": 49.325901778024445,
+            "p50": 46.200624987250194,
+            "p95": 66.8039372001658,
+            "p99": 83.7530846407753,
+            "max": 92.78881300997455,
+            "min": 40.67635799583513
+          },
+          "ca_final_ms": {
+            "n": 99,
+            "total": 9.161299836705439,
+            "mean": 0.09253838218894382,
+            "p50": 0.09088699880521744,
+            "p95": 0.14447909343289211,
+            "p99": 0.1608316414058208,
+            "max": 0.1740930019877851,
+            "min": 0.0
+          },
+          "sc_mpc_final_ms": {
+            "n": 99,
+            "total": 14955.72908205213,
+            "mean": 151.0679705257791,
+            "p50": 143.3235440053977,
+            "p95": 185.05561789788769,
+            "p99": 202.48878514015811,
+            "max": 206.3626830058638,
+            "min": 133.57685299706645
+          },
+          "sc_mpc_occ_ms": {
+            "n": 99,
+            "total": 10445.904571970459,
+            "mean": 105.5141875956612,
+            "p50": 99.61226899758913,
+            "p95": 134.88536659715464,
+            "p99": 145.3033834826783,
+            "max": 149.96301299834158,
+            "min": 92.34213099989574
+          },
+          "sc_mpc_project_solver_ms": {
+            "n": 99,
+            "total": 763.1979,
+            "mean": 7.709069696969697,
+            "p50": 7.553,
+            "p95": 9.51633,
+            "p99": 10.310947999999986,
+            "max": 14.003,
+            "min": 6.662100000000001
+          },
+          "sc_mpc_mt_solver_ms": {
+            "n": 99,
+            "total": 3488.1933999999997,
+            "mean": 35.23427676767676,
+            "p50": 33.6287,
+            "p95": 45.297979999999995,
+            "p99": 51.31081199999999,
+            "max": 53.683,
+            "min": 27.8882
+          },
+          "sc_mpc_opt_solver_ms": {
+            "n": 99,
+            "total": 4251.3913,
+            "mean": 42.94334646464647,
+            "p50": 41.2534,
+            "p95": 53.62719999999998,
+            "p99": 60.57472799999997,
+            "max": 67.686,
+            "min": 34.621300000000005
+          },
+          "imm_kf_project_solver_ms": {
+            "n": 99,
+            "total": 3682.1414,
+            "mean": 37.193347474747476,
+            "p50": 34.95270000000001,
+            "p95": 49.97781,
+            "p99": 63.787599999999934,
+            "max": 81.3492,
+            "min": 30.1217
+          }
+        }
+      },
+      "comparison_original": {
+        "per_file": {
+          "t.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100
+          },
+          "State_EV_LOC.npy": {
+            "shape_new": [
+              8,
+              100
+            ],
+            "shape_orig": [
+              8,
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 1.9670499521845386,
+            "rmse": 0.548415992402324,
+            "n_compared": 800
+          },
+          "Ref_Speed_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 10.076692183060793,
+            "rmse": 1.3895639297747102,
+            "n_compared": 100
+          },
+          "Ref_Lane_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100,
+            "lane_match_rate": 1.0
+          }
+        },
+        "lane_match_rate_ev": 1.0
+      }
+    },
+    "run_B_seed42_r1": {
+      "manifest": {
+        "passed": true,
+        "seed": 42,
+        "notebook_ok": true,
+        "total_wall_seconds": 116.6318331460061,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": 42,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "94515f4e2938d90f9d85060bec203656cbdce92a114fcf5da5379d6ed9acccc0"
+          },
+          "matplotlib_auto_patched": true,
+          "n_solver_calls": 1262,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1262,
+        "status_counts": {
+          "Solve_Succeeded": 1219,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "SC_MPC.ProjectSpeed": 198,
+          "SC_MPC.MT_MPC": 99
+        },
+        "source_status_counts": {
+          "Initialization_EV::Solve_Succeeded": 1,
+          "IAIMM_KF.ProjectSpeed::Solve_Succeeded": 921,
+          "IAIMM_KF.ProjectSpeed::Infeasible_Problem_Detected": 43,
+          "SC_MPC.ProjectSpeed::Solve_Succeeded": 198,
+          "SC_MPC.MT_MPC::Solve_Succeeded": 99
+        },
+        "success_count": 1219,
+        "n_failures": 43,
+        "n_exceptions": 0
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 21290.586296992842,
+        "mean_ms": 215.05642724235193,
+        "p50_ms": 207.50373101327568,
+        "p95_ms": 262.70953808852937,
+        "p99_ms": 296.68358822847927,
+        "max_ms": 352.1585080015939,
+        "min_ms": 191.05685599788558,
+        "breakdown": {
+          "sort_ms": {
+            "n": 99,
+            "total": 16.60887293110136,
+            "mean": 0.16776639324344808,
+            "p50": 0.1559129887027666,
+            "p95": 0.21295940823620182,
+            "p99": 0.2595835868851275,
+            "max": 0.4242519789841026,
+            "min": 0.14211700181476772
+          },
+          "imm_kf_final_ms": {
+            "n": 99,
+            "total": 5178.838106076,
+            "mean": 52.3114960209697,
+            "p50": 49.506464987643994,
+            "p95": 69.0458736164146,
+            "p99": 105.15120989381096,
+            "max": 123.76635399414226,
+            "min": 44.15326200251002
+          },
+          "ca_final_ms": {
+            "n": 99,
+            "total": 9.539794962620363,
+            "mean": 0.09636156527899356,
+            "p50": 0.09453600796405226,
+            "p95": 0.15773469058331102,
+            "p99": 0.16724409273592755,
+            "max": 0.1706300099613145,
+            "min": 0.0
+          },
+          "sc_mpc_final_ms": {
+            "n": 99,
+            "total": 16059.794882923597,
+            "mean": 162.2201503325616,
+            "p50": 156.82112699141726,
+            "p95": 194.459830292908,
+            "p99": 217.72851708286873,
+            "max": 302.80241899890825,
+            "min": 144.96117499948014
+          },
+          "sc_mpc_occ_ms": {
+            "n": 99,
+            "total": 11072.986077953828,
+            "mean": 111.84834422175584,
+            "p50": 106.48478599614464,
+            "p95": 143.30425629013916,
+            "p99": 160.48407337773796,
+            "max": 232.8787989972625,
+            "min": 101.15751600824296
+          },
+          "sc_mpc_project_solver_ms": {
+            "n": 99,
+            "total": 827.0863999999999,
+            "mean": 8.35440808080808,
+            "p50": 8.084499999999998,
+            "p95": 10.791119999999998,
+            "p99": 12.188039999999994,
+            "max": 13.517900000000001,
+            "min": 7.1648
+          },
+          "sc_mpc_mt_solver_ms": {
+            "n": 99,
+            "total": 3885.0506,
+            "mean": 39.24293535353535,
+            "p50": 38.2132,
+            "p95": 47.96955999999999,
+            "p99": 53.43464999999997,
+            "max": 60.6156,
+            "min": 31.6823
+          },
+          "sc_mpc_opt_solver_ms": {
+            "n": 99,
+            "total": 4712.137,
+            "mean": 47.59734343434343,
+            "p50": 46.6093,
+            "p95": 59.13210999999998,
+            "p99": 65.62857999999999,
+            "max": 70.3953,
+            "min": 39.2799
+          },
+          "imm_kf_project_solver_ms": {
+            "n": 99,
+            "total": 3925.9410000000003,
+            "mean": 39.6559696969697,
+            "p50": 37.194599999999994,
+            "p95": 51.17084,
+            "p99": 80.4869659999999,
+            "max": 105.36749999999999,
+            "min": 32.635999999999996
+          }
+        }
+      },
+      "comparison_original": {
+        "per_file": {
+          "t.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100
+          },
+          "State_EV_LOC.npy": {
+            "shape_new": [
+              8,
+              100
+            ],
+            "shape_orig": [
+              8,
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 3.201411887684685,
+            "rmse": 0.5794795349110511,
+            "n_compared": 800
+          },
+          "Ref_Speed_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 11.31776439658866,
+            "rmse": 2.121028947859969,
+            "n_compared": 100
+          },
+          "Ref_Lane_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100,
+            "lane_match_rate": 1.0
+          }
+        },
+        "lane_match_rate_ev": 1.0
+      }
+    },
+    "run_B_seed42_r2": {
+      "manifest": {
+        "passed": true,
+        "seed": 42,
+        "notebook_ok": true,
+        "total_wall_seconds": 105.8642606009962,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": 42,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "181ee217de3e59f7f8ad8a088b5140d383d6a0c2f8e844403a9e0d26a3be4d30"
+          },
+          "matplotlib_auto_patched": true,
+          "n_solver_calls": 1262,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1262,
+        "status_counts": {
+          "Solve_Succeeded": 1219,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "SC_MPC.ProjectSpeed": 198,
+          "SC_MPC.MT_MPC": 99
+        },
+        "source_status_counts": {
+          "Initialization_EV::Solve_Succeeded": 1,
+          "IAIMM_KF.ProjectSpeed::Solve_Succeeded": 921,
+          "IAIMM_KF.ProjectSpeed::Infeasible_Problem_Detected": 43,
+          "SC_MPC.ProjectSpeed::Solve_Succeeded": 198,
+          "SC_MPC.MT_MPC::Solve_Succeeded": 99
+        },
+        "success_count": 1219,
+        "n_failures": 43,
+        "n_exceptions": 0
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 19621.105695987353,
+        "mean_ms": 198.19298682815509,
+        "p50_ms": 194.58172399026807,
+        "p95_ms": 220.84893180290234,
+        "p99_ms": 242.31786356511284,
+        "max_ms": 260.8129410073161,
+        "min_ms": 178.67959100112785,
+        "breakdown": {
+          "sort_ms": {
+            "n": 99,
+            "total": 15.163431016844697,
+            "mean": 0.15316596986711817,
+            "p50": 0.14595201355405152,
+            "p95": 0.18188579560955973,
+            "p99": 0.21267366071697205,
+            "max": 0.5043540004407987,
+            "min": 0.13451199629344046
+          },
+          "imm_kf_final_ms": {
+            "n": 99,
+            "total": 4714.364923915127,
+            "mean": 47.61984771631442,
+            "p50": 46.06808500830084,
+            "p95": 57.36546681437175,
+            "p99": 84.25539320131061,
+            "max": 96.42783598974347,
+            "min": 40.29726698354352
+          },
+          "ca_final_ms": {
+            "n": 99,
+            "total": 8.667264875839464,
+            "mean": 0.08754813005898449,
+            "p50": 0.08928398892749101,
+            "p95": 0.09987909288611262,
+            "p99": 0.11425804143073019,
+            "max": 0.1594869972905144,
+            "min": 0.0
+          },
+          "sc_mpc_final_ms": {
+            "n": 99,
+            "total": 14859.87852497783,
+            "mean": 150.09978308058413,
+            "p50": 147.4206819984829,
+            "p95": 169.63676039886195,
+            "p99": 177.3871675177361,
+            "max": 178.11596998944879,
+            "min": 136.12005500181112
+          },
+          "sc_mpc_occ_ms": {
+            "n": 99,
+            "total": 10256.837279943284,
+            "mean": 103.60441696912407,
+            "p50": 102.26771800080314,
+            "p95": 112.3595967030269,
+            "p99": 122.87209797243119,
+            "max": 129.57039700995665,
+            "min": 97.30247400875669
+          },
+          "sc_mpc_project_solver_ms": {
+            "n": 99,
+            "total": 770.2605,
+            "mean": 7.780409090909091,
+            "p50": 7.5571,
+            "p95": 9.192559999999999,
+            "p99": 11.271797999999992,
+            "max": 13.0749,
+            "min": 6.7883
+          },
+          "sc_mpc_mt_solver_ms": {
+            "n": 99,
+            "total": 3572.1183,
+            "mean": 36.08200303030303,
+            "p50": 34.1457,
+            "p95": 50.04083,
+            "p99": 53.35470799999999,
+            "max": 56.2608,
+            "min": 28.6023
+          },
+          "sc_mpc_opt_solver_ms": {
+            "n": 99,
+            "total": 4342.3788,
+            "mean": 43.862412121212124,
+            "p50": 41.5493,
+            "p95": 58.19992,
+            "p99": 63.948772,
+            "max": 64.2463,
+            "min": 35.4912
+          },
+          "imm_kf_project_solver_ms": {
+            "n": 99,
+            "total": 3569.7425999999996,
+            "mean": 36.058006060606054,
+            "p50": 34.3715,
+            "p95": 45.29043,
+            "p99": 63.13753799999991,
+            "max": 84.56710000000001,
+            "min": 29.682
+          }
+        }
+      },
+      "comparison_original": {
+        "per_file": {
+          "t.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100
+          },
+          "State_EV_LOC.npy": {
+            "shape_new": [
+              8,
+              100
+            ],
+            "shape_orig": [
+              8,
+              100
+            ],
+            "dtype_new": "float64",
+            "shape_match": true,
+            "max_abs_diff": 3.201411887684685,
+            "rmse": 0.5794795349110511,
+            "n_compared": 800
+          },
+          "Ref_Speed_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 11.31776439658866,
+            "rmse": 2.121028947859969,
+            "n_compared": 100
+          },
+          "Ref_Lane_EV.npy": {
+            "shape_new": [
+              100
+            ],
+            "shape_orig": [
+              100
+            ],
+            "dtype_new": "object",
+            "shape_match": true,
+            "max_abs_diff": 0.0,
+            "rmse": 0.0,
+            "n_compared": 100,
+            "lane_match_rate": 1.0
+          }
+        },
+        "lane_match_rate_ev": 1.0
+      }
+    }
+  },
+  "comparisons": {
+    "B1_vs_B2": {
+      "npy": {
+        "t.npy": {
+          "path": "t.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "State_EV_LOC.npy": {
+          "path": "State_EV_LOC.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "Ref_Speed_EV.npy": {
+          "path": "Ref_Speed_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Lane_EV.npy": {
+          "path": "Ref_Lane_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        }
+      },
+      "npy_sha256_equal": {
+        "t.npy": true,
+        "State_EV_LOC.npy": true,
+        "Ref_Speed_EV.npy": true,
+        "Ref_Lane_EV.npy": true
+      },
+      "npy_files_bitwise_equal": true,
+      "npy_all_exact_equal": true,
+      "diagnostics": {
+        "MU": {
+          "path": "MU",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "M": {
+          "path": "M",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State": {
+          "path": "X_State",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Pre": {
+          "path": "X_Pre",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "OCC_SV": {
+          "path": "OCC_SV",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Control_EV": {
+          "path": "Control_EV",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Prio_List": {
+          "path": "Prio_List",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Ref_Speed_All": {
+          "path": "Ref_Speed_All",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Hat": {
+          "path": "X_Hat",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "P": {
+          "path": "P",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Y": {
+          "path": "Y",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Ref_Speed": {
+          "path": "Ref_Speed",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Ref_Lane": {
+          "path": "Ref_Lane",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State_EV_LOC": {
+          "path": "X_State_EV_LOC",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State_EV_GLO": {
+          "path": "X_State_EV_GLO",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Trajectory_EV_LOC": {
+          "path": "Trajectory_EV_LOC",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Po_All": {
+          "path": "X_Po_All",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        }
+      },
+      "diagnostics_all_exact_equal": true,
+      "solver_summary_equal": true,
+      "bitwise_equal": true
+    },
+    "A_vs_B1": {
+      "npy": {
+        "t.npy": {
+          "path": "t.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "State_EV_LOC.npy": {
+          "path": "State_EV_LOC.npy",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch": 686,
+          "type": "array"
+        },
+        "Ref_Speed_EV.npy": {
+          "path": "Ref_Speed_EV.npy",
+          "equal": false,
+          "max_abs_diff": 11.317764395709867,
+          "n_mismatch": 99,
+          "type": "object_array"
+        },
+        "Ref_Lane_EV.npy": {
+          "path": "Ref_Lane_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        }
+      },
+      "npy_sha256_equal": {
+        "t.npy": true,
+        "State_EV_LOC.npy": false,
+        "Ref_Speed_EV.npy": false,
+        "Ref_Lane_EV.npy": true
+      },
+      "npy_files_bitwise_equal": false,
+      "npy_all_exact_equal": false,
+      "diagnostics": {
+        "MU": {
+          "path": "MU",
+          "equal": false,
+          "max_abs_diff": 0.3323558405637953,
+          "n_mismatch_parts": 99
+        },
+        "M": {
+          "path": "M",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State": {
+          "path": "X_State",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch_parts": 98
+        },
+        "X_Pre": {
+          "path": "X_Pre",
+          "equal": false,
+          "max_abs_diff": 42.48092606087312,
+          "n_mismatch_parts": 99
+        },
+        "OCC_SV": {
+          "path": "OCC_SV",
+          "equal": false,
+          "max_abs_diff": 97.09101495761493,
+          "n_mismatch_parts": 99
+        },
+        "Control_EV": {
+          "path": "Control_EV",
+          "equal": false,
+          "max_abs_diff": 5.382223809221895,
+          "n_mismatch_parts": 99
+        },
+        "Prio_List": {
+          "path": "Prio_List",
+          "equal": false,
+          "max_abs_diff": 1.0,
+          "n_mismatch_parts": 2
+        },
+        "Ref_Speed_All": {
+          "path": "Ref_Speed_All",
+          "equal": false,
+          "max_abs_diff": 24.999999986239626,
+          "n_mismatch_parts": 99
+        },
+        "X_Hat": {
+          "path": "X_Hat",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch_parts": 98
+        },
+        "P": {
+          "path": "P",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Y": {
+          "path": "Y",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch_parts": 99
+        },
+        "Ref_Speed": {
+          "path": "Ref_Speed",
+          "equal": false,
+          "max_abs_diff": 11.317764395709867,
+          "n_mismatch_parts": 99
+        },
+        "Ref_Lane": {
+          "path": "Ref_Lane",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State_EV_LOC": {
+          "path": "X_State_EV_LOC",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch_parts": 99
+        },
+        "X_State_EV_GLO": {
+          "path": "X_State_EV_GLO",
+          "equal": false,
+          "max_abs_diff": 2.6864692970767123,
+          "n_mismatch_parts": 99
+        },
+        "Trajectory_EV_LOC": {
+          "path": "Trajectory_EV_LOC",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Po_All": {
+          "path": "X_Po_All",
+          "equal": false,
+          "max_abs_diff": 42.48092606087312,
+          "n_mismatch_parts": 99
+        }
+      },
+      "diagnostics_all_exact_equal": false,
+      "solver_summary_equal": true,
+      "bitwise_equal": false
+    }
+  },
+  "config_comparison": {
+    "case1": {
+      "notebook": "Implementation/CASE_1_ISAMPC_SIM/main.ipynb",
+      "ev_planner_module": "Implementation/CASE_1_ISAMPC_SIM/ISA_MPC.py (class ISA_MPC)",
+      "occupancy_method": "SafetyAwareOccupancy + GMM_Model (epsilon=0.8)",
+      "params_raw": {
+        "Ts": "0.32",
+        "N": "25",
+        "N_Lane": "3",
+        "N_M": "7",
+        "N_M_EV": "3",
+        "N_Car": "6",
+        "index_EV": "5",
+        "L_Width": "[3.75, 3.75, 3.75]",
+        "l_veh": "4.3",
+        "w_veh": "1.8",
+        "Th_long": "2",
+        "Th_short": "1.5",
+        "DSV": "6",
+        "DEV": "8",
+        "l_f": "1.446",
+        "l_r": "1.477",
+        "acc": "-1.2",
+        "infinity": "100000",
+        "epsilon": "0.8",
+        "K_sampling": "30",
+        "K_N": "100",
+        "kb": "3",
+        "index_Bro": "3",
+        "ispeed_EV": "105",
+        "ixposition_EV": "0"
+      }
+    },
+    "case2": {
+      "notebook": "Implementation/CASE_2_SCMPC_SIM/main.ipynb",
+      "ev_planner_module": "Implementation/CASE_2_SCMPC_SIM/SC_MPC.py (class SC_MPC)",
+      "occupancy_method": "ScenarioObstacleRealization + SamplingGeneration (K_SCMPC=15)",
+      "params_raw": {
+        "Ts": "0.32",
+        "N": "25",
+        "N_Lane": "3",
+        "N_M": "7",
+        "N_M_EV": "3",
+        "N_Car": "6",
+        "index_EV": "5",
+        "L_Width": "[3.75, 3.75, 3.75]",
+        "l_veh": "4.3",
+        "w_veh": "1.8",
+        "Th_long": "2",
+        "Th_short": "1.5",
+        "DSV": "6",
+        "DEV": "8",
+        "l_f": "1.446",
+        "l_r": "1.477",
+        "acc": "-1.2",
+        "infinity": "100000",
+        "K_SCMPC": "15",
+        "K_sampling": "30",
+        "K_N": "100",
+        "kb": "3",
+        "index_Bro": "3",
+        "ispeed_EV": "105",
+        "ixposition_EV": "0"
+      }
+    },
+    "key_differences": [
+      {
+        "item": "EV planner class/module",
+        "case1": "ISA_MPC.py / ISA_MPC",
+        "case2": "SC_MPC.py / SC_MPC"
+      },
+      {
+        "item": "occupancy construction",
+        "case1": "SafetyAwareOccupancy + GMM_Model (Gaussian mixture, epsilon=0.8)",
+        "case2": "ScenarioObstacleRealization + SamplingGeneration (scenario sampling, K_SCMPC=15)"
+      },
+      {
+        "item": "EV safety/sampling parameter",
+        "case1": "epsilon=0.8",
+        "case2": "K_SCMPC=15 (no epsilon)"
+      },
+      {
+        "item": "K_sampling",
+        "case1": "30 (SV variance sampling in IAIMM_KF LongSampSymb/LatSampSymb)",
+        "case2": "30 (scenario sampling per selected mode in SC_MPC)"
+      },
+      {
+        "item": "IAIMM_KF variance outputs",
+        "case1": "returns X_Var/Y_Var",
+        "case2": "does not return X_Var/Y_Var; no sampling symbols"
+      },
+      {
+        "item": "Notebook saved .npy outputs",
+        "case1": "7 files (t, State_EV_LOC, Ref_Speed_EV, Ref_Lane_EV, Ref_Speed_SV4, Ref_Lane_SV4, State_SV4)",
+        "case2": "4 files (t, State_EV_LOC, Ref_Speed_EV, Ref_Lane_EV)"
+      },
+      {
+        "item": "RNG usage in simulation",
+        "case1": "No np.random in ISA_MPC occupancy path",
+        "case2": "np.random.uniform in ScenarioObstacleRealization and np.random.randint in SamplingGeneration"
+      },
+      {
+        "item": "Shared parameters",
+        "case1": "Ts=0.32, N=25, K_N=100 (99 updates), N_Car=6, index_EV=5, N_Lane=3, N_M=7, N_M_EV=3, kb=3, index_Bro=3, ispeed_EV=105 km/h, same initial states, Q/R, Th_short=1.5, Th_long=2, SpeedLim, Weight, vehicle dims",
+        "case2": "same"
+      }
+    ]
+  },
+  "case1_reference": {
+    "run_A_author_original": {
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 20735.836249004933,
+        "mean_ms": 209.45289140409022,
+        "p50_ms": 191.73756999953184,
+        "p95_ms": 278.9830564914155,
+        "p99_ms": 284.4217237879638,
+        "max_ms": 291.7716649972135,
+        "min_ms": 161.6886450065067
+      }
+    },
+    "run_B_seed42_r1": {
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 17564.27906200406,
+        "mean_ms": 177.41696022226324,
+        "p50_ms": 172.4840300012147,
+        "p95_ms": 220.3819309012033,
+        "p99_ms": 236.57702107302606,
+        "max_ms": 250.40394300594926,
+        "min_ms": 141.52242500858847
+      }
+    },
+    "run_B_seed42_r2": {
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 18326.960408012383,
+        "mean_ms": 185.1208122021453,
+        "p50_ms": 176.27182099386118,
+        "p95_ms": 240.08399230369832,
+        "p99_ms": 253.30323858244807,
+        "max_ms": 258.0208400031552,
+        "min_ms": 149.54992399725597
+      }
+    }
+  }
+}
