@@ -1,0 +1,28 @@
+{
+  "linear_solver_removed_ma57": true,
+  "linear_solver_removed_count": 4,
+  "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+  "seed": null,
+  "rng_before": {
+    "bit_generator": "MT19937",
+    "pos": 623,
+    "has_gauss": 0,
+    "cached_gaussian": 0.0,
+    "state_sha256": "80946d51bedb16dc38bc5faac1c5405a0a67ff14fe8ed80ae8984999313664db"
+  },
+  "rng_after": {
+    "bit_generator": "MT19937",
+    "pos": 394,
+    "has_gauss": 0,
+    "cached_gaussian": 0.0,
+    "state_sha256": "be3bcf923ef78378b8741d47f3a1492b5ac158a02c2ae8c72fb813bf92b428a8"
+  },
+  "n_solver_calls": 1918,
+  "n_steps_started": 99,
+  "n_steps_ended": 99,
+  "code_cell_count": 11,
+  "n_driver_draws": 89,
+  "n_driver_triggers": 89,
+  "n_cam_triggers": 94,
+  "hook_errors": []
+}

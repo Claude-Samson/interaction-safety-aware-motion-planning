@@ -1,0 +1,1353 @@
+{
+  "run_id": "run_B_seed42_r1",
+  "repo": "Claude-Samson/interaction-safety-aware-motion-planning",
+  "branch": "feat/g0-case3-repro",
+  "head_sha": "4f1d4e0bdd6cb5215a209f3eddd6b20cecec0d4d",
+  "original_algorithm_baseline_sha": "3c72e0248cc16d40960692e456d3d5a30eeeb977",
+  "notebook_sha256": "dc80152bb5d82397950f4ede2b8b19a49d1a1eb8d6430967256c245281e4f7da",
+  "source_files_sha256": {
+    "CAM.py": "2842af4a863ec687d692aaf1fcddf0b0967b24428cabf31e1673cbcb27520a4b",
+    "Driver_Model.py": "3336fc923f9a2de67f17356e47302958519a8f6c984cad1c2df39237d79f12ae",
+    "IAIMM_KF.py": "14932009641d24453d97901665a4c669865f78b72777b250b78869aa008a1229",
+    "ISA_MPC.py": "c7ddafdea708733512cefeeba4a84420f2b295bc7cef4585f1cf6d6876beba51",
+    "Initialization_EV.py": "00fed1547074c0711eb37d6693450266047f8e239cca7eaba1dcf1baa12090b9",
+    "Initialization_SV.py": "b601d5b8264e5c605b0dda2009958900995d127feb2d556617ea1821e6c032bf",
+    "Model_Parameters.mat": "13d7fdf8826c0bfb6ef0a690a6e2c314650e0d3cf0b774a5757e6a0f0bf70d0d",
+    "Ref_Lane_EV_Determini.npy": "5ca34b1c4f31419cf579b63a4652e0a31939f137ef723b774ec0dd10c2ecb48b",
+    "Ref_Lane_EV_Large_Eps.npy": "05c187b21335c1bd0a50846801f7d3343de18c1a4de203d1122c9ff6d2786fb0",
+    "Ref_Lane_EV_Small_Eps.npy": "738dfbcb7a091f7f2e43e950635d2d295df75c2eb75aad20e9372a2375ee0312",
+    "Ref_Speed_EV_Determini.npy": "717dc29542454f10211ef8f345462dad3941e053219ba69c86842af6921ae0b2",
+    "Ref_Speed_EV_Large_Eps.npy": "17d2f463b970e06eb8fce26ea8f7ee8adadb73234860bf5028fc2332f176b948",
+    "Ref_Speed_EV_Small_Eps.npy": "24284ea445ce5454bcb81858919b215e90d9ecd58cd8f8aec03b3592ce49359b",
+    "State_EV_LOC_Determini.npy": "1ff33fc0650fad35fb736f5a5e7cbb1e83c4c83df5c4baafa8a9d5e26c6a4705",
+    "State_EV_LOC_Large_Eps.npy": "805313d3da054ea7e94ec954c197d1bc27ff66ac82474611ab53ab0c1df7af75",
+    "State_EV_LOC_Small_Eps.npy": "f6c420b837951d24a9b4c65ea482b37eaa773d715a8f0874063a827254fa9fa2",
+    "State_SV4.npy": "31aa45f4e8420d9b466dc76bd5c35c4a49b1a423a62fb4ecf249d510ddfa661d",
+    "main.ipynb": "dc80152bb5d82397950f4ede2b8b19a49d1a1eb8d6430967256c245281e4f7da",
+    "t.npy": "5fa7e29ed88a32a54e09f9972afd87dd07fbc5cbaa743e031e8a1c2d2b42459b"
+  },
+  "copy_verified_byte_identical": true,
+  "environment": {
+    "os": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "python": "3.10.12",
+    "python_executable": "/home/xfyai/miniforge3/envs/isa-mpc-py310/bin/python",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.9",
+      "casadi": "3.8.2",
+      "skimage": "0.21.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "ipykernel": "7.3.0"
+    }
+  },
+  "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+  "experiment_params": {
+    "Ts": 0.32,
+    "N": 25,
+    "K_N": 100,
+    "loop_updates": 99,
+    "N_Car": 6,
+    "index_EV": 5,
+    "N_Lane": 3,
+    "N_M": 7,
+    "N_M_EV": 3,
+    "K_sampling": 30,
+    "epsilon": [
+      0.1,
+      0.4,
+      1.0
+    ],
+    "k_b": 6,
+    "k_c": 11,
+    "ispeed_EV": 95,
+    "acc": -1.2
+  },
+  "random_seed": 42,
+  "random_seed_traceable": true,
+  "hook_meta": {
+    "linear_solver_removed_ma57": true,
+    "linear_solver_removed_count": 4,
+    "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+    "seed": 42,
+    "rng_before": {
+      "bit_generator": "MT19937",
+      "pos": 623,
+      "has_gauss": 0,
+      "cached_gaussian": 0.0,
+      "state_sha256": "5bc80a6dd6dd10c3993fd5880bdb2146b022f25bacd04be8ccc5209f7c0c1ca1"
+    },
+    "rng_after": {
+      "bit_generator": "MT19937",
+      "pos": 397,
+      "has_gauss": 0,
+      "cached_gaussian": 0.0,
+      "state_sha256": "5343e324f53750de731c6904b97d8e0220984711112ecf9f49124bdb94c5c111"
+    },
+    "n_solver_calls": 1880,
+    "n_steps_started": 99,
+    "n_steps_ended": 99,
+    "code_cell_count": 11,
+    "n_driver_draws": 89,
+    "n_driver_triggers": 89,
+    "n_cam_triggers": 94,
+    "hook_errors": []
+  },
+  "start_time": "2026-12-30T21:11:37+08:00",
+  "end_time": "2026-12-30T21:16:03+08:00",
+  "total_wall_seconds": 265.7247354949941,
+  "notebook_execution_seconds": 264.83347678699647,
+  "notebook_cells_executed_ok": true,
+  "notebook_error_outputs": [],
+  "error": null,
+  "outputs": {
+    "t.npy": {
+      "path": "outputs/t.npy",
+      "sha256": "5fa7e29ed88a32a54e09f9972afd87dd07fbc5cbaa743e031e8a1c2d2b42459b"
+    },
+    "State_EV_LOC_Small_Eps.npy": {
+      "path": "outputs/State_EV_LOC_Small_Eps.npy",
+      "sha256": "8f769ea3a69bd128c14c9fc72ed5ab2bf28e6979a54a3b77fe9c8611973791c6"
+    },
+    "State_EV_LOC_Large_Eps.npy": {
+      "path": "outputs/State_EV_LOC_Large_Eps.npy",
+      "sha256": "562691792ee475f799f37091087557b0279d45554f5805e7308a80a6952bd041"
+    },
+    "State_EV_LOC_Determini.npy": {
+      "path": "outputs/State_EV_LOC_Determini.npy",
+      "sha256": "b4e30a0ff10dc0fff0d4697955b14fa39c32c2879e811928dcff1a205e5e4bf9"
+    },
+    "Ref_Speed_EV_Small_Eps.npy": {
+      "path": "outputs/Ref_Speed_EV_Small_Eps.npy",
+      "sha256": "2b14e1d31a94cb7bb8d6cd2c4af63ba80a67419bc42018aa4191a5465a1137a2"
+    },
+    "Ref_Speed_EV_Large_Eps.npy": {
+      "path": "outputs/Ref_Speed_EV_Large_Eps.npy",
+      "sha256": "45ccb26cb3894dbeb2f7122b77a2a44881b5621e6360465b4a3dfeed377bb233"
+    },
+    "Ref_Speed_EV_Determini.npy": {
+      "path": "outputs/Ref_Speed_EV_Determini.npy",
+      "sha256": "63962de788e619c280eac6735e776c085e23929b09822c27610cd0450005db31"
+    },
+    "Ref_Lane_EV_Small_Eps.npy": {
+      "path": "outputs/Ref_Lane_EV_Small_Eps.npy",
+      "sha256": "738dfbcb7a091f7f2e43e950635d2d295df75c2eb75aad20e9372a2375ee0312"
+    },
+    "Ref_Lane_EV_Large_Eps.npy": {
+      "path": "outputs/Ref_Lane_EV_Large_Eps.npy",
+      "sha256": "05c187b21335c1bd0a50846801f7d3343de18c1a4de203d1122c9ff6d2786fb0"
+    },
+    "Ref_Lane_EV_Determini.npy": {
+      "path": "outputs/Ref_Lane_EV_Determini.npy",
+      "sha256": "5ca34b1c4f31419cf579b63a4652e0a31939f137ef723b774ec0dd10c2ecb48b"
+    },
+    "State_SV4.npy": {
+      "path": "outputs/State_SV4.npy",
+      "sha256": "0b0d63eb5ede72b1f6de3ad701fa9cac3b6db9d168736e93e29a06c0a72c5f53"
+    }
+  },
+  "movies": {
+    "Movie_1.mp4": {
+      "exists": true,
+      "size_bytes": 661960,
+      "sha256": "1f41677a3cc900555ef9ddfb17d59f3c256f2b9cd508fb83e02cfee1d9db3743"
+    },
+    "Movie_2.mp4": {
+      "exists": true,
+      "size_bytes": 623964,
+      "sha256": "3cc226871fcb65ea5b3c86e5590d31c1cbf29c0ef7912b6d357446c9ac92d349"
+    },
+    "Movie_3.mp4": {
+      "exists": true,
+      "size_bytes": 246643,
+      "sha256": "a17bf0cfe46a4aba67eb1fc42fa493e5865f0fd7b1285a886e769ccf4eec7223"
+    }
+  },
+  "result": {
+    "checks": {
+      "npy_files_present": true,
+      "time_array_ok": true,
+      "time_start_end": [
+        0.0,
+        31.68
+      ],
+      "state_shapes": {
+        "State_EV_LOC_Small_Eps.npy": [
+          8,
+          100
+        ],
+        "State_EV_LOC_Large_Eps.npy": [
+          8,
+          100
+        ],
+        "State_EV_LOC_Determini.npy": [
+          8,
+          100
+        ],
+        "Ref_Speed_EV_Small_Eps.npy": [
+          100
+        ],
+        "Ref_Speed_EV_Large_Eps.npy": [
+          100
+        ],
+        "Ref_Speed_EV_Determini.npy": [
+          100
+        ],
+        "Ref_Lane_EV_Small_Eps.npy": [
+          100
+        ],
+        "Ref_Lane_EV_Large_Eps.npy": [
+          100
+        ],
+        "Ref_Lane_EV_Determini.npy": [
+          100
+        ],
+        "State_SV4.npy": [
+          6,
+          100
+        ]
+      },
+      "state_shapes_ok": true,
+      "finite_report": {
+        "State_EV_LOC_Small_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "State_EV_LOC_Large_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "State_EV_LOC_Determini.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Speed_EV_Small_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Speed_EV_Large_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Speed_EV_Determini.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Lane_EV_Small_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Lane_EV_Large_Eps.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "Ref_Lane_EV_Determini.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        },
+        "State_SV4.npy": {
+          "n_nan": 0,
+          "n_inf": 0,
+          "n_nonfinite": 0
+        }
+      },
+      "all_outputs_finite": true,
+      "diagnostics": {
+        "mu_len": 100,
+        "mu_vectors_checked": 800,
+        "mu_nonnegative_violations": [],
+        "mu_sum_violations": [],
+        "mu_none_count": 0,
+        "mu_nonneg_ok": true,
+        "mu_normalized_ok": true,
+        "variance_nonnegative_violations": [],
+        "variance_ok": true,
+        "variance_none_count": 5034,
+        "variance_arrays_checked": 2166,
+        "occ_invalid": [],
+        "occ_ok": true,
+        "occ_none_count": 501,
+        "occ_arrays_checked": 1299,
+        "xstate_len": 100,
+        "xstate_lengths": [
+          6
+        ],
+        "control_ev_len": 100,
+        "control_ev_shapes": [
+          [
+            3,
+            3,
+            25
+          ]
+        ],
+        "epsilon_values": [
+          0.1,
+          0.4,
+          1
+        ],
+        "k_b": 6,
+        "k_c": 11,
+        "cam_trigger_count": 94,
+        "cam_trigger_steps_range": [
+          6,
+          99
+        ],
+        "cam_trigger_steps_ok": true,
+        "driver_draw_count": 89,
+        "driver_trigger_count": 89,
+        "driver_trigger_steps_range": [
+          11,
+          99
+        ],
+        "driver_trigger_steps_ok": true,
+        "driver_draw_steps_match_triggers": true,
+        "driver_draws_sample": [
+          {
+            "k": 11,
+            "random_index": 723,
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 591,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "90fcf263787e5554e8a44caa4bccb6262d2980a63735bbcfe92c24f3e70dc652"
+            }
+          },
+          {
+            "k": 12,
+            "random_index": 310,
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 360,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "33867e0cb20e3ea5b540eadfc34b6d89b3f7ec5780dfca74935d715f17659735"
+            }
+          },
+          {
+            "k": 13,
+            "random_index": 187,
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 113,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "42f4662bedf9a5a24af1b5b654dcd5895aea46a85c5407433ea6a15a4fa9ad50"
+            }
+          },
+          {
+            "k": 14,
+            "random_index": 570,
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 491,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "42f4662bedf9a5a24af1b5b654dcd5895aea46a85c5407433ea6a15a4fa9ad50"
+            }
+          },
+          {
+            "k": 15,
+            "random_index": 212,
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 243,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "c55ced80c2e9166ca036dedeba78ff2eb5ad8aff27c6558223b406a4d35a0288"
+            }
+          }
+        ],
+        "driver_triggers_sample": [
+          {
+            "k": 11,
+            "K_Lon": [
+              0.250815978932722,
+              0.7446602270269544
+            ],
+            "K_Lat": [
+              0.20645576655032302,
+              1.2150425347186637,
+              1.7365736187616938
+            ],
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 591,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "90fcf263787e5554e8a44caa4bccb6262d2980a63735bbcfe92c24f3e70dc652"
+            }
+          },
+          {
+            "k": 12,
+            "K_Lon": [
+              9.774389097722134e-06,
+              0.13941774415926694
+            ],
+            "K_Lat": [
+              0.21577154833352707,
+              0.862630932604382,
+              1.5594841960850852
+            ],
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 360,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "33867e0cb20e3ea5b540eadfc34b6d89b3f7ec5780dfca74935d715f17659735"
+            }
+          },
+          {
+            "k": 13,
+            "K_Lon": [
+              0.04053282363095798,
+              0.28618941230394
+            ],
+            "K_Lat": [
+              0.3076309855799836,
+              1.262965800962775,
+              1.7649137185210404
+            ],
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 113,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "42f4662bedf9a5a24af1b5b654dcd5895aea46a85c5407433ea6a15a4fa9ad50"
+            }
+          },
+          {
+            "k": 14,
+            "K_Lon": [
+              0.0958539903781453,
+              0.46019832565684715
+            ],
+            "K_Lat": [
+              0.2860840869115446,
+              1.3272258556764185,
+              1.801031535897904
+            ],
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 491,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "42f4662bedf9a5a24af1b5b654dcd5895aea46a85c5407433ea6a15a4fa9ad50"
+            }
+          },
+          {
+            "k": 15,
+            "K_Lon": [
+              0.1308444274786291,
+              0.5302326269313998
+            ],
+            "K_Lat": [
+              0.46376184574414914,
+              1.464082099600261,
+              1.8623977765093047
+            ],
+            "rng_after": {
+              "bit_generator": "MT19937",
+              "pos": 243,
+              "has_gauss": 0,
+              "cached_gaussian": 0.0,
+              "state_sha256": "c55ced80c2e9166ca036dedeba78ff2eb5ad8aff27c6558223b406a4d35a0288"
+            }
+          }
+        ]
+      }
+    },
+    "solver": {
+      "total_calls": 1880,
+      "status_counts": {
+        "Solve_Succeeded": 1828,
+        "Infeasible_Problem_Detected": 52
+      },
+      "source_counts": {
+        "Initialization_EV": 1,
+        "IAIMM_KF.ProjectSpeed": 978,
+        "ISA_MPC.ProjectSpeed": 604,
+        "ISA_MPC.MT_MPC": 297
+      },
+      "source_epsilon_counts": {
+        "Initialization_EV": 1,
+        "IAIMM_KF.ProjectSpeed": 978,
+        "ISA_MPC.ProjectSpeed@eps=0.1": 198,
+        "ISA_MPC.MT_MPC@eps=0.1": 99,
+        "ISA_MPC.ProjectSpeed@eps=0.4": 198,
+        "ISA_MPC.MT_MPC@eps=0.4": 99,
+        "ISA_MPC.ProjectSpeed@eps=1.0": 208,
+        "ISA_MPC.MT_MPC@eps=1.0": 99
+      },
+      "epsilon_status_counts": {
+        "0.1": {
+          "Solve_Succeeded": 297
+        },
+        "0.4": {
+          "Solve_Succeeded": 297
+        },
+        "1.0": {
+          "Solve_Succeeded": 307
+        }
+      },
+      "n_failures": 52,
+      "n_exceptions": 0,
+      "failure_steps": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "failure_sources": {
+        "IAIMM_KF.ProjectSpeed": 52
+      },
+      "failures": [
+        {
+          "call_index": "8",
+          "step_k": "1",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "28",
+          "step_k": "2",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "48",
+          "step_k": "3",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "68",
+          "step_k": "4",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "88",
+          "step_k": "5",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "108",
+          "step_k": "6",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "126",
+          "step_k": "7",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "144",
+          "step_k": "8",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "162",
+          "step_k": "9",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "180",
+          "step_k": "10",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "198",
+          "step_k": "11",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "216",
+          "step_k": "12",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "234",
+          "step_k": "13",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "252",
+          "step_k": "14",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "270",
+          "step_k": "15",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "288",
+          "step_k": "16",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "306",
+          "step_k": "17",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "324",
+          "step_k": "18",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "342",
+          "step_k": "19",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "360",
+          "step_k": "20",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "378",
+          "step_k": "21",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "396",
+          "step_k": "22",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "414",
+          "step_k": "23",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "433",
+          "step_k": "24",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "764",
+          "step_k": "41",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "783",
+          "step_k": "42",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "802",
+          "step_k": "43",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "821",
+          "step_k": "44",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "840",
+          "step_k": "45",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "859",
+          "step_k": "46",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "878",
+          "step_k": "47",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "897",
+          "step_k": "48",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "959",
+          "step_k": "51",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "978",
+          "step_k": "52",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "997",
+          "step_k": "53",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1016",
+          "step_k": "54",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1035",
+          "step_k": "55",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1054",
+          "step_k": "56",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1073",
+          "step_k": "57",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1092",
+          "step_k": "58",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1111",
+          "step_k": "59",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1130",
+          "step_k": "60",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1394",
+          "step_k": "74",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1413",
+          "step_k": "75",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1432",
+          "step_k": "76",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1451",
+          "step_k": "77",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1470",
+          "step_k": "78",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1489",
+          "step_k": "79",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1508",
+          "step_k": "80",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "1527",
+          "step_k": "81",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "epsilon": "",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        }
+      ],
+      "success_count": 1828
+    },
+    "timing": {
+      "n_steps": 99,
+      "steps_recorded": 99,
+      "total_ms": 26637.744038001983,
+      "mean_ms": 269.0681215959796,
+      "p50_ms": 269.82891699299216,
+      "p95_ms": 288.56342780200066,
+      "p99_ms": 294.9186983171967,
+      "max_ms": 295.0053459935589,
+      "min_ms": 247.33948201173916,
+      "columns": {
+        "sort_ms": {
+          "sum_ms": 14.322151138912886,
+          "mean_ms": 0.1446681933223524,
+          "p50_ms": 0.14312700659502298,
+          "p95_ms": 0.1577121132868342,
+          "p99_ms": 0.19536436069756744,
+          "max_ms": 0.2011640026466921,
+          "min_ms": 0.13377198774833232
+        },
+        "imm_kf_final_ms": {
+          "sum_ms": 5810.595787072089,
+          "mean_ms": 58.692886738101905,
+          "p50_ms": 57.38221302453894,
+          "p95_ms": 66.4657194953179,
+          "p99_ms": 74.1850393443019,
+          "max_ms": 77.82997001777403,
+          "min_ms": 53.504363997490145
+        },
+        "ca_final_ms": {
+          "sum_ms": 8.003247014130466,
+          "mean_ms": 0.08084087893061076,
+          "p50_ms": 0.0864750036271289,
+          "p95_ms": 0.0969949032878503,
+          "p99_ms": 0.10310330224456264,
+          "max_ms": 0.10532299347687513,
+          "min_ms": 0.0
+        },
+        "driver_final_ms": {
+          "sum_ms": 71.5072149905609,
+          "mean_ms": 0.7222951009147566,
+          "p50_ms": 0.7981060043675825,
+          "p95_ms": 0.8445629020570776,
+          "p99_ms": 0.8762573986314235,
+          "max_ms": 0.9261590021196753,
+          "min_ms": 0.0
+        },
+        "isa_mpc_final_ms": {
+          "sum_ms": 20697.508191035013,
+          "mean_ms": 209.06573930338396,
+          "p50_ms": 209.45289098017383,
+          "p95_ms": 222.43550038547255,
+          "p99_ms": 233.7432724118116,
+          "max_ms": 237.46195201238152,
+          "min_ms": 190.2902070141863
+        },
+        "isa_mpc_eps0_final_ms": {
+          "sum_ms": 8638.208028045483,
+          "mean_ms": 87.25462654591396,
+          "p50_ms": 87.29183100513183,
+          "p95_ms": 94.01189979253104,
+          "p99_ms": 95.86030756297986,
+          "max_ms": 98.23904000222683,
+          "min_ms": 78.96489401173312
+        },
+        "isa_mpc_eps1_final_ms": {
+          "sum_ms": 8608.40311498032,
+          "mean_ms": 86.95356681798303,
+          "p50_ms": 87.1747700002743,
+          "p95_ms": 93.10253030707827,
+          "p99_ms": 98.27584395126905,
+          "max_ms": 98.72610199090559,
+          "min_ms": 77.53960801346693
+        },
+        "isa_mpc_eps2_final_ms": {
+          "sum_ms": 3450.8970480092103,
+          "mean_ms": 34.857545939486975,
+          "p50_ms": 33.93145299924072,
+          "p95_ms": 41.97315400233492,
+          "p99_ms": 44.00538893387419,
+          "max_ms": 47.06440700101666,
+          "min_ms": 32.08177999476902
+        },
+        "isa_mpc_project_solver_ms": {
+          "sum_ms": 1897.1438,
+          "mean_ms": 19.163068686868687,
+          "p50_ms": 18.512,
+          "p95_ms": 24.068,
+          "p99_ms": 25.047274,
+          "max_ms": 26.026000000000003,
+          "min_ms": 17.2975
+        },
+        "isa_mpc_mt_solver_ms": {
+          "sum_ms": 7337.7298,
+          "mean_ms": 74.11848282828282,
+          "p50_ms": 73.09460000000001,
+          "p95_ms": 79.64367,
+          "p99_ms": 84.88467599999997,
+          "max_ms": 92.013,
+          "min_ms": 70.045
+        },
+        "imm_kf_project_solver_ms": {
+          "sum_ms": 3076.1548000000003,
+          "mean_ms": 31.07227070707071,
+          "p50_ms": 30.0339,
+          "p95_ms": 37.038920000000005,
+          "p99_ms": 46.04001599999999,
+          "max_ms": 50.1764,
+          "min_ms": 27.386499999999998
+        },
+        "isa_mpc_eps0_solver_ms": {
+          "sum_ms": 3056.2086,
+          "mean_ms": 30.870793939393938,
+          "p50_ms": 30.3283,
+          "p95_ms": 34.35706,
+          "p99_ms": 36.163914,
+          "max_ms": 36.7869,
+          "min_ms": 28.9054
+        },
+        "isa_mpc_eps1_solver_ms": {
+          "sum_ms": 3082.0586,
+          "mean_ms": 31.13190505050505,
+          "p50_ms": 30.5398,
+          "p95_ms": 34.109429999999996,
+          "p99_ms": 37.04088399999998,
+          "max_ms": 41.9646,
+          "min_ms": 29.1642
+        },
+        "isa_mpc_eps2_solver_ms": {
+          "sum_ms": 3096.6063999999997,
+          "mean_ms": 31.27885252525252,
+          "p50_ms": 30.5578,
+          "p95_ms": 37.40426,
+          "p99_ms": 39.20722799999999,
+          "max_ms": 41.8154,
+          "min_ms": 28.613999999999997
+        },
+        "total_step_ms": {
+          "sum_ms": 26637.744038001983,
+          "mean_ms": 269.0681215959796,
+          "p50_ms": 269.82891699299216,
+          "p95_ms": 288.56342780200066,
+          "p99_ms": 294.9186983171967,
+          "max_ms": 295.0053459935589,
+          "min_ms": 247.33948201173916
+        }
+      }
+    },
+    "comparison_original": {
+      "per_file": {
+        "t.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 100
+        },
+        "State_EV_LOC_Small_Eps.npy": {
+          "shape_new": [
+            8,
+            100
+          ],
+          "shape_orig": [
+            8,
+            100
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 4.155721828901505,
+          "rmse": 1.0814735127415371,
+          "n_compared": 800
+        },
+        "State_EV_LOC_Large_Eps.npy": {
+          "shape_new": [
+            8,
+            100
+          ],
+          "shape_orig": [
+            8,
+            100
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 5.884597580547961,
+          "rmse": 1.3736817284720888,
+          "n_compared": 800
+        },
+        "State_EV_LOC_Determini.npy": {
+          "shape_new": [
+            8,
+            100
+          ],
+          "shape_orig": [
+            8,
+            100
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.12661126473585682,
+          "rmse": 0.03642236703239028,
+          "n_compared": 800
+        },
+        "Ref_Speed_EV_Small_Eps.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 8.192568018360628,
+          "rmse": 1.2412585566094854,
+          "n_compared": 100
+        },
+        "Ref_Speed_EV_Large_Eps.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 8.378663556430729,
+          "rmse": 1.167394728033502,
+          "n_compared": 100
+        },
+        "Ref_Speed_EV_Determini.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 0.02365103308814298,
+          "rmse": 0.004629570850502682,
+          "n_compared": 100
+        },
+        "Ref_Lane_EV_Small_Eps.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 100,
+          "lane_match_rate": 1.0
+        },
+        "Ref_Lane_EV_Large_Eps.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 100,
+          "lane_match_rate": 1.0
+        },
+        "Ref_Lane_EV_Determini.npy": {
+          "shape_new": [
+            100
+          ],
+          "shape_orig": [
+            100
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 100,
+          "lane_match_rate": 1.0
+        },
+        "State_SV4.npy": {
+          "shape_new": [
+            6,
+            100
+          ],
+          "shape_orig": [
+            6,
+            100
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.8777293428613575,
+          "rmse": 0.2536095027234996,
+          "n_compared": 600
+        }
+      }
+    },
+    "hook_meta": {
+      "linear_solver_removed_ma57": true,
+      "linear_solver_removed_count": 4,
+      "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+      "seed": 42,
+      "rng_before": {
+        "bit_generator": "MT19937",
+        "pos": 623,
+        "has_gauss": 0,
+        "cached_gaussian": 0.0,
+        "state_sha256": "5bc80a6dd6dd10c3993fd5880bdb2146b022f25bacd04be8ccc5209f7c0c1ca1"
+      },
+      "rng_after": {
+        "bit_generator": "MT19937",
+        "pos": 397,
+        "has_gauss": 0,
+        "cached_gaussian": 0.0,
+        "state_sha256": "5343e324f53750de731c6904b97d8e0220984711112ecf9f49124bdb94c5c111"
+      },
+      "n_solver_calls": 1880,
+      "n_steps_started": 99,
+      "n_steps_ended": 99,
+      "code_cell_count": 11,
+      "n_driver_draws": 89,
+      "n_driver_triggers": 89,
+      "n_cam_triggers": 94,
+      "hook_errors": []
+    }
+  },
+  "passed": true
+}
