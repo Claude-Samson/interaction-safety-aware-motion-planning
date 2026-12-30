@@ -1,0 +1,1234 @@
+{
+  "run_id": "run_A_author_original",
+  "repo": "Claude-Samson/interaction-safety-aware-motion-planning",
+  "branch": "feat/g0-case4-repro",
+  "head_sha": "4f1d4e0bdd6cb5215a209f3eddd6b20cecec0d4d",
+  "original_algorithm_baseline_sha": "3c72e0248cc16d40960692e456d3d5a30eeeb977",
+  "notebook_sha256": "751458c0549250d6e990285a37f528ce4e272d90de844932bc66ccaac09b7559",
+  "source_files_sha256": {
+    "IAIMM_KF.py": "724803099b860860e89c0ca81a5e05b627a856a63a141ca34f4a8d190e49ef69",
+    "ID452.npy": "42a563ad06332c9da930cdbfca6f2f3c21a154ce15de66e90fdd914347694651",
+    "ID454.npy": "bd6be5dcc07818ab308e6189e22a64b3ecc2be64d5b81a99dbd4d0cae296ac06",
+    "ID455.npy": "dc7af3d0ef0fd15ed8c5c7f5bca88c1137ffb6825652ccc74d7a1f57c48eea6b",
+    "ID456.npy": "2cf28626e7cd67b53c3da80e525ecc05c5d414521e6775d049e1df117d656aef",
+    "ID457.npy": "3e4224d8a209bb658510a5be4bf9224e06746372846d433dec99d3e2e9ce46b4",
+    "ID458.npy": "71f9c5ca226318f9d5bdc27ef4fce5a56a16aaa65d5e6a95b64d24cf082c5a4c",
+    "ID459.npy": "0182f40becb755eeb5f7da9b323c8c167812b9a3da82bae7bd13e2e3cfee11dc",
+    "ISA_MPC.py": "0adc261a9cb5b300f17f4f622125c0a398db394883b372177e064b1f1c03ff4c",
+    "Initialization_EV.py": "eb436605d6c3aab5fe3f8b804a0013479866a0ac210720b3367fec1bf5d7e556",
+    "Initialization_SV.py": "3e19015dad2ab4f03cdcdb8f269feb45b8a349d374c6105bc8aa9b3af71c23d2",
+    "Model_Parameters.mat": "13d7fdf8826c0bfb6ef0a690a6e2c314650e0d3cf0b774a5757e6a0f0bf70d0d",
+    "Ref_Lane_EV.npy": "0408cc7fdf624e8b00b03a551bcf876d37fe1146959944b76f8b8fef22918034",
+    "Ref_Speed_EV.npy": "b09f007f8dd55c9926cf0cf5029a6446c02c8ba3cffd6e8c3a80823304afff54",
+    "State_EV_LOC.npy": "095afca8dcc23c80ac799f71c93a821a3b1e48c52fd005a3df11c6970b5592ca",
+    "State_SV.npy": "be85e750893b144b53dc4c0bd5ccc679f4da42fb8bf873c0aeca879e7f572341",
+    "main.ipynb": "751458c0549250d6e990285a37f528ce4e272d90de844932bc66ccaac09b7559",
+    "t.npy": "3c96bfedcb54fdfeb024b7ca9db49bee392adad5fd1596315cd7db65a98556d8"
+  },
+  "copy_verified_byte_identical": true,
+  "stale_outputs_removed_from_workdir": [
+    "Movie.mp4",
+    "t.npy",
+    "State_EV_LOC.npy",
+    "Ref_Speed_EV.npy",
+    "Ref_Lane_EV.npy",
+    "State_SV.npy"
+  ],
+  "workdir_code_unchanged": true,
+  "input_validation": {
+    "files": {
+      "ID452.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "42a563ad06332c9da930cdbfca6f2f3c21a154ce15de66e90fdd914347694651",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            408.18
+          ]
+        ],
+        "ok": true
+      },
+      "ID454.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "bd6be5dcc07818ab308e6189e22a64b3ecc2be64d5b81a99dbd4d0cae296ac06",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            402.93
+          ]
+        ],
+        "ok": true
+      },
+      "ID455.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "dc7af3d0ef0fd15ed8c5c7f5bca88c1137ffb6825652ccc74d7a1f57c48eea6b",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            403.02
+          ]
+        ],
+        "ok": true
+      },
+      "ID456.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "2cf28626e7cd67b53c3da80e525ecc05c5d414521e6775d049e1df117d656aef",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            411.1
+          ]
+        ],
+        "ok": true
+      },
+      "ID457.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "3e4224d8a209bb658510a5be4bf9224e06746372846d433dec99d3e2e9ce46b4",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            398.8
+          ]
+        ],
+        "ok": true
+      },
+      "ID458.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "71f9c5ca226318f9d5bdc27ef4fce5a56a16aaa65d5e6a95b64d24cf082c5a4c",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            411.54
+          ]
+        ],
+        "ok": true
+      },
+      "ID459.npy": {
+        "exists": true,
+        "readable": true,
+        "sha256": "0182f40becb755eeb5f7da9b323c8c167812b9a3da82bae7bd13e2e3cfee11dc",
+        "keys": [
+          "ax",
+          "ay",
+          "frames",
+          "traveledDistance",
+          "vx",
+          "vy",
+          "x",
+          "y"
+        ],
+        "field_lengths": {
+          "frames": [
+            28
+          ],
+          "x": [
+            28
+          ],
+          "y": [
+            28
+          ],
+          "vx": [
+            28
+          ],
+          "vy": [
+            28
+          ],
+          "ax": [
+            28
+          ],
+          "ay": [
+            28
+          ],
+          "traveledDistance": [
+            1,
+            1
+          ]
+        },
+        "lengths_ok": true,
+        "finite_ok": true,
+        "frames_start_end": [
+          10527,
+          10743
+        ],
+        "frames_strictly_increasing": true,
+        "traveledDistance": [
+          [
+            411.39
+          ]
+        ],
+        "ok": true
+      }
+    },
+    "all_valid": true
+  },
+  "environment": {
+    "os": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "cpu": "x86_64",
+    "python": "3.10.12",
+    "python_executable": "/home/xfyai/miniforge3/envs/isa-mpc-py310/bin/python",
+    "packages": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.9",
+      "casadi": "3.8.2",
+      "skimage": "0.21.0",
+      "nbclient": "0.11.0",
+      "nbconvert": "7.17.2",
+      "ipykernel": "7.3.0"
+    }
+  },
+  "linear_solver": "mumps (ma57 option removed per README fallback; IPOPT 3.14.19 default MUMPS 5.8.2)",
+  "experiment_params": {
+    "Ts": 0.32,
+    "N": 25,
+    "K_N": 28,
+    "loop_updates": 27,
+    "N_Car_SV": 7,
+    "index_EV": 7,
+    "N_M": 7,
+    "N_M_EV": 3,
+    "epsilon": 0.1,
+    "K_sampling": 30
+  },
+  "random_seed": null,
+  "random_seed_traceable": false,
+  "hook_meta": {
+    "linear_solver_removed_ma57": true,
+    "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+    "seed": null,
+    "rng_before": {
+      "bit_generator": "MT19937",
+      "pos": 623,
+      "has_gauss": 0,
+      "cached_gaussian": 0.0,
+      "state_sha256": "1bffecdaa3330a2adb03c1ee2ab02b7154a628913812f645a65fbff480173e2c"
+    },
+    "rng_after": {
+      "bit_generator": "MT19937",
+      "pos": 145,
+      "has_gauss": 1,
+      "cached_gaussian": 0.021496792124745246,
+      "state_sha256": "a16a3b128b004828ccd0ad8b6b12108b7f2d15317eb4458147d4ba1886e93a5a"
+    },
+    "n_solver_calls": 536,
+    "solver_calls_by_phase_source_status": {
+      "prediction_6_1|IAIMM_KF.ProjectSpeed|Solve_Succeeded": 441,
+      "prediction_6_1|IAIMM_KF.ProjectSpeed|Infeasible_Problem_Detected": 13,
+      "init_6_2|Initialization_EV|Solve_Succeeded": 1,
+      "mpc_6_2|ISA_MPC.ProjectSpeed|Solve_Succeeded": 54,
+      "mpc_6_2|ISA_MPC.MT_MPC|Solve_Succeeded": 27
+    },
+    "n_steps_started": {
+      "prediction_6_1": 27,
+      "mpc_6_2": 27
+    },
+    "n_steps_ended": {
+      "prediction_6_1": 27,
+      "mpc_6_2": 27
+    },
+    "code_cell_count": 12,
+    "phase_seen": [
+      "prediction_6_1",
+      "init_6_2",
+      "mpc_6_2"
+    ],
+    "hook_errors": []
+  },
+  "start_time": "2026-12-30T21:03:17+08:00",
+  "end_time": "2026-12-30T21:04:04+08:00",
+  "total_wall_seconds": 47.2258240969968,
+  "notebook_execution_seconds": 46.11486616299953,
+  "notebook_cells_executed_ok": true,
+  "notebook_error_outputs": [],
+  "error": null,
+  "outputs": {
+    "t.npy": {
+      "path": "outputs/t.npy",
+      "sha256": "3c96bfedcb54fdfeb024b7ca9db49bee392adad5fd1596315cd7db65a98556d8"
+    },
+    "State_EV_LOC.npy": {
+      "path": "outputs/State_EV_LOC.npy",
+      "sha256": "c53c8f6d8390c31fc74abe93d6fc919581b0afb0b102d34292e28768a6c9ef7c"
+    },
+    "Ref_Speed_EV.npy": {
+      "path": "outputs/Ref_Speed_EV.npy",
+      "sha256": "ee8163793985dd93e27cc2749539d2bcddb571798e79067012f8b6670de993b8"
+    },
+    "Ref_Lane_EV.npy": {
+      "path": "outputs/Ref_Lane_EV.npy",
+      "sha256": "0408cc7fdf624e8b00b03a551bcf876d37fe1146959944b76f8b8fef22918034"
+    },
+    "State_SV.npy": {
+      "path": "outputs/State_SV.npy",
+      "sha256": "be85e750893b144b53dc4c0bd5ccc679f4da42fb8bf873c0aeca879e7f572341"
+    }
+  },
+  "movie": {
+    "exists": true,
+    "size_bytes": 480878,
+    "sha256": "f46755de5fe4db2f333425dc006671aa31d0e0b32ecc86cb00b87c5883e89f4e"
+  },
+  "result": {
+    "checks": {
+      "npy_files_present": true,
+      "time_array_ok": true,
+      "time_start_end": [
+        0.0,
+        8.64
+      ],
+      "state_ev_shape": [
+        8,
+        28
+      ],
+      "state_sv_shape": [
+        7
+      ],
+      "ref_speed_ev_shape": [
+        28
+      ],
+      "ref_lane_ev_shape": [
+        28
+      ],
+      "state_shapes_ok": true,
+      "finite_report": {
+        "State_EV_LOC.npy": {
+          "n_nan": 0,
+          "n_inf": 0
+        },
+        "Ref_Speed_EV.npy": {
+          "n_nan": 0,
+          "n_inf": 0
+        },
+        "Ref_Lane_EV.npy": {
+          "n_nan": 0,
+          "n_inf": 0
+        },
+        "State_SV.npy": {
+          "n_nan_inf": 0,
+          "n_numeric": 1379
+        }
+      },
+      "all_outputs_finite": true,
+      "time_alignment": {
+        "true_trajectories": {
+          "V0": {
+            "source_file": "ID452.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V1": {
+            "source_file": "ID454.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V2": {
+            "source_file": "ID455.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V3": {
+            "source_file": "ID456.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V4": {
+            "source_file": "ID457.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V5": {
+            "source_file": "ID458.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          },
+          "V6": {
+            "source_file": "ID459.npy",
+            "lengths": {
+              "frames": 28,
+              "x": 28,
+              "y": 28,
+              "vx": 28,
+              "vy": 28,
+              "ax": 28,
+              "ay": 28,
+              "traveledDistance": null
+            },
+            "lengths_ok": true,
+            "frames_start_end": [
+              10527,
+              10743
+            ]
+          }
+        },
+        "true_trajectories_length_ok": true,
+        "noise": {
+          "R_shape": [
+            3,
+            3
+          ],
+          "R": [
+            [
+              1e-05,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1e-05,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1e-05
+            ]
+          ],
+          "miuR": [
+            0,
+            0,
+            0
+          ],
+          "R_is_diag_1e-5": true
+        },
+        "observations_Y": {
+          "length": 28,
+          "entries_per_step": [
+            8
+          ],
+          "all_entries_shape3": true,
+          "first7_shape3": true,
+          "note": "Cell 16/18 对 Y[k] 原地 append(Y_EV[k])，因此每步 Y[k] 含 8 项：前 7 项为 7 辆 SV 观测，第 8 项为虚拟 EV 观测；原 Notebook 行为，未修改。",
+          "noise_residual_k1_27": {
+            "n": 567,
+            "max_abs": 0.010227812581398155,
+            "std": 0.003210749294988611,
+            "mean": 4.031848724030434e-05
+          }
+        },
+        "predictions_X_Pre": {
+          "length": 28,
+          "shapes": [
+            [
+              6,
+              26
+            ]
+          ],
+          "ok": true
+        },
+        "predictions_X_Pre_EV": {
+          "length": 28,
+          "shapes": [
+            [
+              6,
+              26
+            ]
+          ],
+          "ok": true
+        },
+        "virtual_ev_local": {
+          "length": 29,
+          "note": "Cell 16 appends step 0 and 1, Cell 18 appends 27 states -> 29 entries; State_EV_LOC output uses first 28",
+          "stacked_shape": [
+            8,
+            29
+          ],
+          "max_abs_diff_vs_State_EV_LOC": 0.0,
+          "aligned_with_output": true,
+          "ok": true
+        },
+        "virtual_ev_global": {
+          "length": 29,
+          "stacked_shape": [
+            6,
+            29
+          ],
+          "ok": true
+        },
+        "estimated_X_State": {
+          "length": 28,
+          "all_steps_7_cars_shape6": true
+        },
+        "trajectory_ev_local": {
+          "length": 28,
+          "shapes": [
+            [
+              8,
+              26
+            ]
+          ],
+          "ok": true
+        },
+        "experiment_parameters": {
+          "K_N": 28,
+          "Ts": 0.32,
+          "N": 25,
+          "N_Car": 8,
+          "epsilon": 0.1,
+          "index_EV": 7
+        },
+        "experiment_parameters_ok": true,
+        "time_alignment": {
+          "t_len": 28,
+          "true_trajectory_len": 28,
+          "Y_len": 28,
+          "X_Pre_len": 28,
+          "X_Pre_EV_len": 28,
+          "State_EV_LOC_cols": 28,
+          "horizon_steps": 26,
+          "aligned": true
+        }
+      }
+    },
+    "solver": {
+      "total_calls": 536,
+      "success_count": 523,
+      "n_failures": 13,
+      "n_exceptions": 0,
+      "phase_counts": {
+        "prediction_6_1": 454,
+        "init_6_2": 1,
+        "mpc_6_2": 81
+      },
+      "source_counts": {
+        "IAIMM_KF.ProjectSpeed": 454,
+        "Initialization_EV": 1,
+        "ISA_MPC.ProjectSpeed": 54,
+        "ISA_MPC.MT_MPC": 27
+      },
+      "status_counts": {
+        "Solve_Succeeded": 523,
+        "Infeasible_Problem_Detected": 13
+      },
+      "by_phase_source_status": {
+        "prediction_6_1|IAIMM_KF.ProjectSpeed|Solve_Succeeded": 441,
+        "prediction_6_1|IAIMM_KF.ProjectSpeed|Infeasible_Problem_Detected": 13,
+        "init_6_2|Initialization_EV|Solve_Succeeded": 1,
+        "mpc_6_2|ISA_MPC.ProjectSpeed|Solve_Succeeded": 54,
+        "mpc_6_2|ISA_MPC.MT_MPC|Solve_Succeeded": 27
+      },
+      "failure_phase_source_status": {
+        "prediction_6_1|IAIMM_KF.ProjectSpeed|Infeasible_Problem_Detected": 13
+      },
+      "failures": [
+        {
+          "call_index": "13",
+          "phase": "prediction_6_1",
+          "step_k": "1",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "49",
+          "phase": "prediction_6_1",
+          "step_k": "3",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "85",
+          "phase": "prediction_6_1",
+          "step_k": "5",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "103",
+          "phase": "prediction_6_1",
+          "step_k": "6",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "137",
+          "phase": "prediction_6_1",
+          "step_k": "8",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "356",
+          "phase": "prediction_6_1",
+          "step_k": "21",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "372",
+          "phase": "prediction_6_1",
+          "step_k": "22",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "388",
+          "phase": "prediction_6_1",
+          "step_k": "23",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "404",
+          "phase": "prediction_6_1",
+          "step_k": "24",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "420",
+          "phase": "prediction_6_1",
+          "step_k": "25",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "431",
+          "phase": "prediction_6_1",
+          "step_k": "26",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "436",
+          "phase": "prediction_6_1",
+          "step_k": "26",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        },
+        {
+          "call_index": "447",
+          "phase": "prediction_6_1",
+          "step_k": "27",
+          "source": "IAIMM_KF.ProjectSpeed",
+          "return_status": "Infeasible_Problem_Detected",
+          "success": "False",
+          "error": ""
+        }
+      ]
+    },
+    "timing": {
+      "phases": {
+        "prediction_6_1": {
+          "n_steps": 27,
+          "total_ms": 3919.2058,
+          "mean_ms": 145.1557703703704,
+          "p50_ms": 140.3456,
+          "p95_ms": 174.84984999999998,
+          "p99_ms": 189.07432199999997,
+          "max_ms": 191.7095,
+          "min_ms": 128.2642
+        },
+        "mpc_6_2": {
+          "n_steps": 27,
+          "total_ms": 2866.778,
+          "mean_ms": 106.17696296296296,
+          "p50_ms": 97.1154,
+          "p95_ms": 148.68229,
+          "p99_ms": 152.55372599999998,
+          "max_ms": 153.2609,
+          "min_ms": 76.8849
+        }
+      },
+      "n_rows": 54,
+      "all_phases_27_steps": true
+    },
+    "comparison_original": {
+      "per_file": {
+        "t.npy": {
+          "shape_new": [
+            28
+          ],
+          "shape_orig": [
+            28
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 28
+        },
+        "State_EV_LOC.npy": {
+          "shape_new": [
+            8,
+            28
+          ],
+          "shape_orig": [
+            8,
+            28
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.008038007204278719,
+          "rmse": 0.0014094609375678551,
+          "n_compared": 224
+        },
+        "Ref_Speed_EV.npy": {
+          "shape_new": [
+            28
+          ],
+          "shape_orig": [
+            28
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.25524013509420485,
+          "rmse": 0.060239474855889305,
+          "n_compared": 28
+        },
+        "Ref_Lane_EV.npy": {
+          "shape_new": [
+            28
+          ],
+          "shape_orig": [
+            28
+          ],
+          "dtype_new": "float64",
+          "shape_match": true,
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 28,
+          "lane_match_rate": 1.0
+        },
+        "State_SV.npy": {
+          "shape_new": [
+            7
+          ],
+          "shape_orig": [
+            7
+          ],
+          "dtype_new": "object",
+          "shape_match": true,
+          "keys_match": true,
+          "per_car": [
+            {
+              "car": 0,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 1,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 2,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 3,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 4,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 5,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            },
+            {
+              "car": 6,
+              "keys": [
+                "ax",
+                "ay",
+                "frames",
+                "traveledDistance",
+                "vx",
+                "vy",
+                "x",
+                "y"
+              ],
+              "frames_equal": true,
+              "max_abs_diff": 0.0,
+              "rmse": 0.0
+            }
+          ],
+          "max_abs_diff": 0.0,
+          "rmse": 0.0,
+          "n_compared": 1379,
+          "frames_match_rate": 1.0
+        }
+      },
+      "lane_match_rate_ev": 1.0,
+      "state_sv_frames_match_rate": 1.0
+    },
+    "hook_meta": {
+      "linear_solver_removed_ma57": true,
+      "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+      "seed": null,
+      "rng_before": {
+        "bit_generator": "MT19937",
+        "pos": 623,
+        "has_gauss": 0,
+        "cached_gaussian": 0.0,
+        "state_sha256": "1bffecdaa3330a2adb03c1ee2ab02b7154a628913812f645a65fbff480173e2c"
+      },
+      "rng_after": {
+        "bit_generator": "MT19937",
+        "pos": 145,
+        "has_gauss": 1,
+        "cached_gaussian": 0.021496792124745246,
+        "state_sha256": "a16a3b128b004828ccd0ad8b6b12108b7f2d15317eb4458147d4ba1886e93a5a"
+      },
+      "n_solver_calls": 536,
+      "solver_calls_by_phase_source_status": {
+        "prediction_6_1|IAIMM_KF.ProjectSpeed|Solve_Succeeded": 441,
+        "prediction_6_1|IAIMM_KF.ProjectSpeed|Infeasible_Problem_Detected": 13,
+        "init_6_2|Initialization_EV|Solve_Succeeded": 1,
+        "mpc_6_2|ISA_MPC.ProjectSpeed|Solve_Succeeded": 54,
+        "mpc_6_2|ISA_MPC.MT_MPC|Solve_Succeeded": 27
+      },
+      "n_steps_started": {
+        "prediction_6_1": 27,
+        "mpc_6_2": 27
+      },
+      "n_steps_ended": {
+        "prediction_6_1": 27,
+        "mpc_6_2": 27
+      },
+      "code_cell_count": 12,
+      "phase_seen": [
+        "prediction_6_1",
+        "init_6_2",
+        "mpc_6_2"
+      ],
+      "hook_errors": []
+    }
+  },
+  "passed": true
+}
