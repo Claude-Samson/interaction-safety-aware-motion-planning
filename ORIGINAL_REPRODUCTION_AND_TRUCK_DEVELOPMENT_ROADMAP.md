@@ -2,10 +2,10 @@
 
 > 文档类型：分阶段研发计划 / Reproduction-first Engineering Roadmap  
 > 建立日期：2026-12-30  
-> 开发分支：\`feat/isa-mpc-original-reproduction\`  
-> 仓库：[\`Claude-Samson/interaction-safety-aware-motion-planning\`](https://github.com/Claude-Samson/interaction-safety-aware-motion-planning)  
-> 原始算法代码基线：\`3c72e0248cc16d40960692e456d3d5a30eeeb977\`  
-> 本分支创建基线：\`main @ 190623bdf9668bb59f02d9b3553cc2c12609b0b7\`  
+> 开发分支：`feat/isa-mpc-original-reproduction`  
+> 仓库：[`Claude-Samson/interaction-safety-aware-motion-planning`](https://github.com/Claude-Samson/interaction-safety-aware-motion-planning)  
+> 原始算法代码基线：`3c72e0248cc16d40960692e456d3d5a30eeeb977`  
+> 本分支创建基线：`main @ 190623bdf9668bb59f02d9b3553cc2c12609b0b7`  
 > 上位设计文档：[TRUCK_ADAPTATION_AND_DEVELOPMENT_PLAN.md](TRUCK_ADAPTATION_AND_DEVELOPMENT_PLAN.md)
 
 ---
@@ -48,19 +48,19 @@
 
 本开发工作位于独立分支：
 
-- Branch：\`feat/isa-mpc-original-reproduction\`
-- 起点：当前 \`main\`
-- 起点 Commit：\`190623bdf9668bb59f02d9b3553cc2c12609b0b7\`
+- Branch：`feat/isa-mpc-original-reproduction`
+- 起点：当前 `main`
+- 起点 Commit：`190623bdf9668bb59f02d9b3553cc2c12609b0b7`
 
-本分支创建时，当前 \`main\` 仅比原始代码基线多一份卡车适配分析文档；其父提交为原始代码基线 \`3c72e0248cc16d40960692e456d3d5a30eeeb977\`。因此应明确区分：
+本分支创建时，当前 `main` 仅比原始代码基线多一份卡车适配分析文档；其父提交为原始代码基线 `3c72e0248cc16d40960692e456d3d5a30eeeb977`。因此应明确区分：
 
 | 基线 | 用途 | 规则 |
 |---|---|---|
-| \`3c72e0248cc16d40960692e456d3d5a30eeeb977\` | 原作者算法源码与原始实验资产 | 作为不可覆盖的原始算法基线 |
-| \`190623bdf9668bb59f02d9b3553cc2c12609b0b7\` | 当前文档与开发分支起点 | 包含原始代码及既有卡车适配分析文档 |
-| \`feat/isa-mpc-original-reproduction\` | 本轮开发分支 | 只在门禁通过后逐步加入实现变更 |
+| `3c72e0248cc16d40960692e456d3d5a30eeeb977` | 原作者算法源码与原始实验资产 | 作为不可覆盖的原始算法基线 |
+| `190623bdf9668bb59f02d9b3553cc2c12609b0b7` | 当前文档与开发分支起点 | 包含原始代码及既有卡车适配分析文档 |
+| `feat/isa-mpc-original-reproduction` | 本轮开发分支 | 只在门禁通过后逐步加入实现变更 |
 
-既有分支 \`feat/isa-mpc-core-refactor\` 不作为本轮开发分支，也不应在本轮未经审查地合并或覆盖。
+既有分支 `feat/isa-mpc-core-refactor` 不作为本轮开发分支，也不应在本轮未经审查地合并或覆盖。
 
 ### 1.2 提交规则
 
@@ -92,12 +92,12 @@
 
 | 文件 | 作用 | 当前阶段 |
 |---|---|---|
-| CASE 1/2/3/4 的 \`IAIMM_KF.py\` | IMM 状态估计、模式概率更新、预测和不确定性采样 | G0 原样运行；G1 只读审查 |
-| CASE 1/3/4 的 \`ISA_MPC.py\` | GMM Occupancy、安全速度处理和 Moving-Target MPC | G0 原样运行；G1 只读审查 |
-| CASE 2 的 \`SC_MPC.py\` | Scenario MPC 对照实现 | CASE 2 复现 |
-| CASE 1/2/3 的 \`CAM.py\` | 特定车辆的恒加速度模型 | 对应实验复现 |
-| CASE 3 的 \`Driver_Model.py\` | 人工驾驶车辆模型 | CASE 3 复现 |
-| \`Initialization_EV.py\` / \`Initialization_SV.py\` | 自车和周围车辆初始化 | 对应实验复现 |
+| CASE 1/2/3/4 的 `IAIMM_KF.py` | IMM 状态估计、模式概率更新、预测和不确定性采样 | G0 原样运行；G1 只读审查 |
+| CASE 1/3/4 的 `ISA_MPC.py` | GMM Occupancy、安全速度处理和 Moving-Target MPC | G0 原样运行；G1 只读审查 |
+| CASE 2 的 `SC_MPC.py` | Scenario MPC 对照实现 | CASE 2 复现 |
+| CASE 1/2/3 的 `CAM.py` | 特定车辆的恒加速度模型 | 对应实验复现 |
+| CASE 3 的 `Driver_Model.py` | 人工驾驶车辆模型 | CASE 3 复现 |
+| `Initialization_EV.py` / `Initialization_SV.py` | 自车和周围车辆初始化 | 对应实验复现 |
 
 仓库目前以 Notebook 为主要实验入口；README 提示使用 CasADi 和 scikit-image 0.21.0，Notebook 元数据记录 Python 3.10.12。当前未发现统一的 Python 依赖锁文件和自动化测试入口。因此环境版本必须通过实际成功运行记录，不得凭空补齐或直接升级依赖。
 
@@ -112,12 +112,12 @@
 执行要求：
 
 1. 记录当前 Git branch、HEAD SHA 和工作区状态。
-2. 记录四个 Notebook、核心 Python 文件、\`Model_Parameters.mat\` 和输入数据文件的 Git blob SHA。
+2. 记录四个 Notebook、核心 Python 文件、`Model_Parameters.mat` 和输入数据文件的 Git blob SHA。
 3. 对原始实验目录创建只读备份或独立运行副本。
 4. 每个 CASE 在单独的临时工作目录运行，Notebook 的当前工作目录指向对应实验副本。
 5. 不在原始目录直接执行会写入文件的 Notebook。
 
-**必须特别保护的输出：** CASE 1/2/3/4 Notebook 末尾均包含 \`np.save\`。这些语句会将结果写回当前工作目录，并可能覆盖仓库中已经跟踪的 \`.npy\` 文件。运行时必须在临时副本中执行，不能直接覆盖原始结果。
+**必须特别保护的输出：** CASE 1/2/3/4 Notebook 末尾均包含 `np.save`。这些语句会将结果写回当前工作目录，并可能覆盖仓库中已经跟踪的 `.npy` 文件。运行时必须在临时副本中执行，不能直接覆盖原始结果。
 
 **G0-0 交付物：**
 
@@ -136,11 +136,11 @@
 |---|---|---|
 | Python | Notebook metadata 为 3.10.12 | 记录实际解释器版本 |
 | NumPy | 多个核心模块使用 | 导入、数组和线性代数运算 |
-| SciPy | \`scipy.linalg\`、\`scipy.io.loadmat\`、概率分布等 | 导入、MAT 文件读取 |
+| SciPy | `scipy.linalg`、`scipy.io.loadmat`、概率分布等 | 导入、MAT 文件读取 |
 | Matplotlib | Notebook 可视化与动画 | 静态绘图和 Notebook backend |
 | CasADi | 原始优化建模依赖 | 导入、符号图构造 |
 | IPOPT | CasADi 优化求解插件 | 最小 NLP 构造与求解 |
-| scikit-image | README 明确指出 0.21.0 | \`skimage.measure.find_contours\` 可用 |
+| scikit-image | README 明确指出 0.21.0 | `skimage.measure.find_contours` 可用 |
 | Jupyter / IPython | 执行原始 Notebook | Notebook kernel 正常启动 |
 
 求解器注意事项：
@@ -156,7 +156,7 @@ Notebook 使用了 Matplotlib backend magic。若远程服务器没有图形显�
 **G0-1 验收：**
 
 - 所有依赖可导入；
-- \`Model_Parameters.mat\` 可以正常读取；
+- `Model_Parameters.mat` 可以正常读取；
 - CasADi 能构造原始优化问题；
 - IPOPT 能完成最小测试问题；
 - MA57 或默认线性求解器的实际配置有记录；
@@ -172,18 +172,18 @@ Notebook 已核实的关键配置：
 
 | 参数 | 原始值 | 含义 |
 |---|---:|---|
-| \`Ts\` | 0.32 s | 仿真/预测离散周期 |
-| \`N\` | 25 | 预测步数，名义预测时域约 8 s |
-| \`K_N\` | 100 | 存储的仿真状态帧数 |
-| 仿真循环 | 99 次更新 | \`for k in range(1, K_N)\` |
+| `Ts` | 0.32 s | 仿真/预测离散周期 |
+| `N` | 25 | 预测步数，名义预测时域约 8 s |
+| `K_N` | 100 | 存储的仿真状态帧数 |
+| 仿真循环 | 99 次更新 | `for k in range(1, K_N)` |
 | 车辆数 | 6 | 1 辆 EV + 5 辆 SV |
-| \`index_EV\` | 5 | 自车索引 |
-| \`N_Lane\` | 3 | 三车道设定 |
-| \`N_M\` | 7 | 周围车辆行为子模型数 |
-| \`N_M_EV\` | 3 | 自车候选行为模式数 |
-| \`K_sampling\` | 30 | 不确定性参数采样数 |
-| \`epsilon\` | 0.8 | 原始安全占用参数 |
-| 制动车辆 | SV3，索引 3 | 从仿真步 \`k >= 3\` 开始触发恒减速度模型 |
+| `index_EV` | 5 | 自车索引 |
+| `N_Lane` | 3 | 三车道设定 |
+| `N_M` | 7 | 周围车辆行为子模型数 |
+| `N_M_EV` | 3 | 自车候选行为模式数 |
+| `K_sampling` | 30 | 不确定性参数采样数 |
+| `epsilon` | 0.8 | 原始安全占用参数 |
+| 制动车辆 | SV3，索引 3 | 从仿真步 `k >= 3` 开始触发恒减速度模型 |
 | 车辆几何 | 4.3 m × 1.8 m | 原始乘用车尺寸 |
 | EV 初始速度 | 105 km/h | 原始场景设置 |
 
@@ -192,7 +192,7 @@ Notebook 已核实的关键配置：
 运行顺序：
 
 1. 导入依赖与原始模块。
-2. 读取 \`Model_Parameters.mat\`。
+2. 读取 `Model_Parameters.mat`。
 3. 按 Notebook 原值建立车辆、车道、滤波器和 MPC 参数。
 4. 初始化 5 辆周围车辆和 1 辆自车。
 5. 原样执行 99 次多车优先级排序、IMM/KF 更新、模式预测、占用生成和 EV MPC。
@@ -231,10 +231,10 @@ Notebook 已核实的关键配置：
 
 已核实的实验结构：
 
-- Notebook 使用 \`SC_MPC.py\`，并复用 IAIMM-KF 预测流程。
+- Notebook 使用 `SC_MPC.py`，并复用 IAIMM-KF 预测流程。
 - 基础离散周期为 0.32 s，预测步数为 25，仿真帧数为 100。
 - 场景包含 6 辆车和与 CASE 1 对应的制动事件。
-- Notebook 使用 \`K_SCMPC\` 相关参数调节场景占用。
+- Notebook 使用 `K_SCMPC` 相关参数调节场景占用。
 
 运行要求：
 
@@ -254,9 +254,9 @@ Notebook 已核实的关键配置：
 
 - 仿真帧数 100，更新循环 99 次；
 - 离散周期 0.32 s，预测步数 25；
-- \`epsilon\` 分别取 0.1、0.4、1.0；
-- SV3 从 \`k >= 6\` 开始制动；
-- SV4 从 \`k >= 11\` 开始由人工驾驶模型控制变道；
+- `epsilon` 分别取 0.1、0.4、1.0；
+- SV3 从 `k >= 6` 开始制动；
+- SV4 从 `k >= 11` 开始由人工驾驶模型控制变道；
 - Notebook 分别生成三组自车轨迹、速度和车道结果。
 
 运行要求：
@@ -275,7 +275,7 @@ Notebook 已核实的关键配置：
 
 已核实的实验结构：
 
-- 输入车辆轨迹文件：\`ID452.npy\`、\`ID454.npy\`、\`ID455.npy\`、\`ID456.npy\`、\`ID457.npy\`、\`ID458.npy\`、\`ID459.npy\`。
+- 输入车辆轨迹文件：`ID452.npy`、`ID454.npy`、`ID455.npy`、`ID456.npy`、`ID457.npy`、`ID458.npy`、`ID459.npy`。
 - 7 辆真实交通车辆作为周围车辆。
 - 虚拟自车索引为 7。
 - 时间步长 0.32 s，预测步数 25，仿真帧数 28。
@@ -414,7 +414,7 @@ G0 可以分实验签收，但在 CASE 1 未通过前，不启动算法修复和
 6. 预测方差是否随时间、状态和模式合理变化；
 7. 随机数生成器是否可控、是否存在全局随机状态耦合。
 
-特别注意：现有代码中出现 \`np.random.randint(0, len(K_set) - 1)\`。NumPy 的 high 参数不包含在抽样范围内，这会使最后一个索引无法被抽到。该项应作为 G1 明确核验的问题；G0 阶段不得直接修复。
+特别注意：现有代码中出现 `np.random.randint(0, len(K_set) - 1)`。NumPy 的 high 参数不包含在抽样范围内，这会使最后一个索引无法被抽到。该项应作为 G1 明确核验的问题；G0 阶段不得直接修复。
 
 ### 5.3 GMM Occupancy
 
@@ -425,7 +425,7 @@ G0 可以分实验签收，但在 CASE 1 未通过前，不启动算法修复和
 3. 单个 Gaussian PDF 归一化后再混合的概率语义；
 4. epsilon 阈值与真实概率之间是否存在被误读的风险；
 5. 多个分离等值线最终被压成一个轴对齐包围盒所造成的拓扑损失；
-6. \`find_contours\` 没有轮廓时的异常处理；
+6. `find_contours` 没有轮廓时的异常处理；
 7. 网格分辨率、坐标换算和车辆尺寸膨胀；
 8. 预测时刻之间的占用连续性。
 
