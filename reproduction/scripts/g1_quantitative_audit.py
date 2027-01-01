@@ -112,39 +112,55 @@ def main() -> None:
 
     # 4. MT_MPC slack rho & CASE 4 HighD prediction/coverage audit
     print("\n=== 4. G1-09/G1-14: Slack rho & CASE 4 HighD coverage ===")
-    for cname in ["CASE_1", "CASE_2", "CASE_4"]:
+    for cname in ["CASE_1", "CASE_2", "CASE_3", "CASE_4"]:
         pp = f"reproduction/{cname}/run_B_seed42_r1/outputs/diagnostics_archive.pkl"
         if not os.path.exists(pp):
             continue
         d = pickle.load(open(pp, "rb"))
-        rhos = np.array([u[0, :] for u in d["Control_EV"] if u is not None])
-        print(f"  {cname} slack rho: frac(>1e-3)={np.mean(rhos > 1e-3):.4f}, p95={np.percentile(rhos, 95):.4f}m, max={np.max(rhos):.4f}m")
+        if "Control_EV" in d:
+            arr = d["Control_EV"]
+            rhos = np.concatenate([np.asarray(u)[0].ravel() for u in arr if u is not None])
+            print(f"  {cname} slack rho: n={rhos.size}, frac(>1e-3)={np.mean(rhos > 1e-3):.4f}, p95={np.percentile(rhos, 95):.4f}m, max={np.max(rhos):.4f}m")
+        else:
+            print(f"  {cname} diag keys (no Control_EV): {sorted(d.keys())}")
 
     p4 = "reproduction/CASE_4/run_B_seed42_r1/outputs/diagnostics_archive.pkl"
     if os.path.exists(p4):
         d4 = pickle.load(open(p4, "rb"))
         sv_gt = np.load("reproduction/CASE_4/run_B_seed42_r1/outputs/State_SV.npy", allow_pickle=True)
-        x_pre4, occ4 = d4["X_Pre"], d4["OCC_SV"]
-        for h_eval in [1, 5, 10, 15]:
-            errs = []
-            for k in range(1, 28 - h_eval):
+        x_pre4 = d4.get("X_Pre")
+        occ4 = d4.get("OCC_SV")
+        if x_pre4 is not None:
+            for h_eval in [1, 5, 10, 15]:
+                errs = []
+                for k in range(1, 28 - h_eval):
+                    for sv in range(7):
+                        px, py = x_pre4[k][sv][0, h_eval], x_pre4[k][sv][3, h_eval]
+                        gx, gy = sv_gt[sv]["x"][k + h_eval], sv_gt[sv]["y"][k + h_eval]
+                        errs.append(math.hypot(px - gx, py - gy))
+                print(f"  CASE 4 MAP error h={h_eval:2d} ({h_eval*0.32:.2f}s): mean={np.mean(errs):.3f}m, p95={np.percentile(errs,95):.3f}m, max={np.max(errs):.3f}m (n={len(errs)})")
+        if occ4 is not None:
+            hits, tot = 0, 0
+            by_h = {}
+            for k in range(1, 28):
                 for sv in range(7):
-                    px, py = x_pre4[k][sv][0, h_eval], x_pre4[k][sv][3, h_eval]
-                    gx, gy = sv_gt[sv]["x"][k + h_eval], sv_gt[sv]["y"][k + h_eval]
-                    errs.append(math.hypot(px - gx, py - gy))
-            print(f"  CASE 4 MAP error h={h_eval:2d} ({h_eval*0.32:.2f}s): mean={np.mean(errs):.3f}m, p95={np.percentile(errs,95):.3f}m, max={np.max(errs):.3f}m")
-        hits, tot = 0, 0
-        for k in range(1, 28):
-            for sv in range(7):
-                o = occ4[k][sv]
-                if o is None:
-                    continue
-                for h in range(1, min(26, 28 - k)):
-                    gx, gy = sv_gt[sv]["x"][k + h], sv_gt[sv]["y"][k + h]
-                    xb, yb, dx, dy = o[0, h], o[1, h], o[2, h], o[3, h]
-                    tot += 1
-                    hits += int(abs(gx - xb) <= dx and abs(gy - yb) <= dy)
-        print(f"  CASE 4 OCC_SV (eps=0.1) GT center coverage: {hits}/{tot} = {hits/max(tot,1):.4f}")
+                    o = occ4[k][sv]
+                    if o is None:
+                        continue
+                    for h in range(1, min(26, 28 - k)):
+                        gx, gy = sv_gt[sv]["x"][k + h], sv_gt[sv]["y"][k + h]
+                        xb, yb, dx, dy = o[0, h], o[1, h], o[2, h], o[3, h]
+                        inside = int(abs(gx - xb) <= dx and abs(gy - yb) <= dy)
+                        tot += 1
+                        hits += inside
+                        by_h.setdefault(h, [0, 0])
+                        by_h[h][0] += inside
+                        by_h[h][1] += 1
+            print(f"  CASE 4 OCC_SV (eps=0.1) GT center coverage overall: {hits}/{tot} = {hits/max(tot,1):.4f}")
+            for h in [1, 5, 10, 15, 20]:
+                if h in by_h:
+                    a, b = by_h[h]
+                    print(f"    h={h:2d} ({h*0.32:.2f}s): {a}/{b} = {a/b:.4f}")
 
 
 if __name__ == "__main__":

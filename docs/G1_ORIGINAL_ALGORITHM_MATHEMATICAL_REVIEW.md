@@ -188,7 +188,28 @@ flowchart TD
 
 ---
 
-## 4. G1 → G2 与 Phase 1 的衔接决策
+## 4. 宿主机实测数值反例与 HighD 覆盖率实证
+
+以下命令在 Ubuntu 宿主机 `/home/xfyai/miniforge3/envs/isa-mpc-py310` 中只读执行，原始 `Implementation/` 零改动：
+
+```bash
+/home/xfyai/miniforge3/envs/isa-mpc-py310/bin/python reproduction/scripts/g1_quantitative_audit.py
+```
+
+### 4.1 关键实测反例汇总
+
+| 验证项 | 对应问题 | 实测结果 | 数学与工程含义 |
+|---|---|---|---|
+| **`Fusion_Prim_Speed` 协方差列表长度与范数** | `G1-01` | Lane 1: `len(p_bar)=19`（应为 7），`‖p_bar[0]‖_F=2.9394`（真值 `4.8990`）；<br>Lane 2: `len(p_bar)=25`，`‖p_bar[2]‖_F=0.0`、`‖p_bar[3]‖_F=0.0`；<br>Lane 3: `len(p_bar)=19`，`‖p_bar[5]‖_F=0.0`、`‖p_bar[6]‖_F=0.0` | **100% 实证确认**：Lane 2/3 激活模式的先验协方差被缩进 bug 置零或错位 |
+| **双模态 `GMM_Model`（`y=5.625` vs `9.375`, `σ_y=0.22`）** | `G1-04`, `G1-11` | `y_bar=7.425`（较真实中点 `7.500` 偏移 `-0.075 m`），`Dy=2.874`，横向跨度 `[4.55, 10.30]`（总宽 `5.75 m`） | 既实证 `/len(dy)` 坐标偏移，也实证单 AABB 将两模态间空白安全走廊全部封死 |
+| **`GMM_Model` 在 `epsilon=1.0` 下的边界行为** | `G1-08` | 直接抛出 `ValueError: zero-size array to reduction operation minimum which has no identity` | 空轮廓无兜底会导致运行时崩溃 |
+| **MT-MPC 松弛变量 `rho` 实测（`Q7=0.055`）** | `G1-09` | CASE 1: `frac(>1e-3)=0.76%`, `max=4.0325 m`；<br>CASE 2: `frac(>1e-3)=0.92%`, `max=5.3528 m`；<br>CASE 3: `frac(>1e-3)=14.45%`, `max=8.7078 m` | IPOPT 虽 100% 返回 `Solve_Succeeded`，但无界松弛已静默放宽安全时距最高达 **8.71 m** |
+| **CASE 4 HighD MAP 预测误差（`run_B1`）** | `G1-14` | `h=1 (0.32s)` 均值 `0.089 m`（P95 `0.281`）；<br>`h=5 (1.60s)` 均值 `0.557 m`（P95 `1.495`）；<br>`h=10 (3.20s)` 均值 `1.375 m`（P95 `3.532`）；<br>`h=15 (4.80s)` 均值 `2.230 m`（P95 `4.129`, Max `6.517`） | 作为 `v0.1` 修正版 Bayesian IMM 在 HighD 上的对照基准 |
+| **CASE 4 HighD `OCC_SV`（`epsilon=0.1`）真实中心覆盖率** | `G1-11`, `G1-14` | 总覆盖率 **`790 / 1050 = 75.24%`**（False-safe **24.76%**）：<br>`h=1`: `100.0%` (`78/78`)；`h=5`: `89.4%` (`59/66`)；<br>`h=10`: `64.7%` (`33/51`)；`h=15`: **`47.2%`** (`17/36`)；`h=20`: `57.1%` (`12/21`) | 即使取最保守的 `epsilon=0.1`，3.2–4.8 s 真实轨迹覆盖率仍跌至 47%–65%，直接证伪将 `1-epsilon` 当作安全概率的误读 |
+
+---
+
+## 5. G1 → G2 与 Phase 1 的衔接决策
 
 鉴于长期定位已明确为 **三层解耦的 Bayesian Interaction Prediction & Safety Constraint Framework**（见 [BAYESIAN_INTERACTION_SAFETY_ARCHITECTURE.md](../BAYESIAN_INTERACTION_SAFETY_ARCHITECTURE.md)），对 G2 与 Phase 1 采取最小投入、最大复用的务实策略：
 1. **原始 `Implementation/` 基线继续保留为不可覆盖的对照参照**；
