@@ -1,11 +1,11 @@
-"""Quantitative benchmark for v0.2 Interaction Safety Layer (Layer 2-A + Layer 2-B).
+"""Benchmark suite for v0.2 — Interaction Safety Layer (L4 Passenger Car).
 
-Covers:
-1. Multimodal Occupancy Tube vs legacy single-AABB collapse (area & gap preservation);
-2. 49 t truck 90-degree urban intersection turn (off-tracking, tail swing-out, curb intrusion);
-3. 49 t truck 72 km/h continuous curve on dry (mu=0.85) vs low-friction (mu=0.30) road;
-4. 49 t truck 70 km/h highway cut-in full Layer 1 -> Layer 2 safety evaluation;
-5. Multi-agent scaling latency report (N_agents = 1, 5, 10, 20).
+Evaluates:
+1. Multi-modal occupancy topology preservation vs single-AABB inflation;
+2. Urban 90-degree turn swept-path overhang swing & curb intrusion detection;
+3. Highway 100 km/h dynamic feasibility on dry (mu=0.85) vs low-friction (mu=0.30) curves;
+4. End-to-end Layer 1 -> Layer 2 highway cut-in safety check (100 km/h);
+5. Multi-agent runtime scaling for N = 1, 5, 10, 20 agents (broad-phase AABB + vectorized SAT).
 """
 
 from __future__ import annotations
@@ -15,7 +15,19 @@ import time
 
 import numpy as np
 
-from isa_mpc.interfaces.config import DisagreementConfig, IMMConfig, ReachableConfig
+from isa_mpc.ego.geometry import EgoGeometryConfig, EgoPose
+from isa_mpc.ego.swept_envelope import (
+    InteractionSafetyEvaluator,
+    SweptEnvelopeBuilder,
+    check_corridor_curb_intrusion,
+    compute_turn_sweep_metrics,
+)
+from isa_mpc.ego.vehicle_model import (
+    DynamicBicycleModel,
+    DynamicEgoState,
+    KinematicBicycleModel,
+)
+from isa_mpc.interfaces.config import IMMConfig
 from isa_mpc.interfaces.contracts import (
     AgentPrediction,
     AgentState,
@@ -29,123 +41,102 @@ from isa_mpc.interfaces.contracts import (
 )
 from isa_mpc.occupancy.multimodal_occupancy import (
     MultiModalOccupancyBuilder,
-    OccupancyBuilderConfig,
     compare_multimodal_vs_single_aabb_area,
 )
 from isa_mpc.occupancy.polygon_occupancy import oriented_box_polygon
-from isa_mpc.prediction.disagreement import DisagreementMonitor
-from isa_mpc.prediction.dual_path_engine import DualPathPredictionEngine
 from isa_mpc.prediction.imm_filter import BayesianIMMFilter
-from isa_mpc.prediction.reachable_fallback import KinematicReachableFallback
-from isa_mpc.truck.articulated_model import (
-    DynamicArticulatedModel,
-    DynamicTruckState,
-    KinematicArticulatedModel,
-)
-from isa_mpc.truck.geometry import (
-    ArticulatedPose,
-    TruckGeometryConfig,
-    compute_hitch_and_trailer_ref,
-)
-from isa_mpc.truck.swept_envelope import (
-    InteractionSafetyEvaluator,
-    SweptEnvelopeBuilder,
-    check_corridor_curb_intrusion,
-    compute_offtracking_and_swingout,
-)
+
+
+def _make_bimodal_prediction(t_len: int = 16, dt: float = 0.32) -> tuple[AgentPrediction, AgentState]:
+    tgrid = np.arange(t_len, dtype=np.float64) * dt
+    tr_lk = np.zeros((t_len, 6), dtype=np.float64)
+    tr_lc = np.zeros((t_len, 6), dtype=np.float64)
+    cov = np.zeros((t_len, 6, 6), dtype=np.float64)
+    for k, t in enumerate(tgrid):
+        tr_lk[k] = [30.0 + 22.0 * t, 22.0, 0.0, 5.625, 0.0, 0.0]
+        frac = min(t / 3.2, 1.0)
+        y_lc = 5.625 - 3.75 * (3 * frac**2 - 2 * frac**3)
+        vy_lc = -3.75 * (6 * frac - 6 * frac**2) / 3.2 if t < 3.2 else 0.0
+        tr_lc[k] = [30.0 + 22.0 * t, 22.0, 0.0, y_lc, vy_lc, 0.0]
+        cov[k] = np.diag([0.10 + 0.04 * k, 0.1, 0.1, 0.03 + 0.008 * k, 0.1, 0.1])
+
+    modes = (
+        ModePrediction(BehaviorMode.LANE_KEEPING, 0.55, tr_lk, cov, CovarianceSemantics.FULL_STATE_6D),
+        ModePrediction(BehaviorMode.LANE_CHANGE_RIGHT, 0.45, tr_lc, cov, CovarianceSemantics.FULL_STATE_6D),
+    )
+    pred = AgentPrediction(
+        agent_id="SV_BIMODAL",
+        prediction_timestamp=0.0,
+        valid_until_timestamp=0.64,
+        time_grid=tgrid,
+        coordinate_frame=CoordinateFrame.MAP_ENU,
+        prediction_source=PredictionSource.BAYESIAN_IMM,
+        prediction_status=PredictionStatus.OK,
+        confidence_semantics=ConfidenceSemantics.UNCALIBRATED_SCORE,
+        modes=modes,
+    )
+    state = AgentState("SV_BIMODAL", "car", 0.0, 0, CoordinateFrame.MAP_ENU, 30.0, 5.625, 0.0, 22.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9)
+    return pred, state
 
 
 def run_v0_2_benchmark() -> dict[str, object]:
-    geom = TruckGeometryConfig()
-    dyn_model = DynamicArticulatedModel(geom=geom)
-    kin_model = KinematicArticulatedModel(geom=geom)
+    geom = EgoGeometryConfig()
+    kin_model = KinematicBicycleModel(geom=geom)
+    dyn_model = DynamicBicycleModel(geom=geom)
+    occ_builder = MultiModalOccupancyBuilder()
     env_builder = SweptEnvelopeBuilder(geom=geom)
-    occ_builder = MultiModalOccupancyBuilder(OccupancyBuilderConfig())
     evaluator = InteractionSafetyEvaluator(geom=geom, dyn_model=dyn_model)
 
-    # 1. Bimodal occupancy tube vs single AABB
-    t_len = 15
-    tgrid = np.arange(t_len, dtype=np.float64) * 0.32
-    modes = []
-    for m_id, y_val in ((BehaviorMode.LANE_CHANGE_RIGHT, 1.875), (BehaviorMode.LANE_CHANGE_LEFT, 9.375)):
-        traj = np.zeros((t_len, 6), dtype=np.float64)
-        cov = np.zeros((t_len, 2, 2), dtype=np.float64)
-        for k in range(t_len):
-            traj[k] = [50.0 + 20.0 * k * 0.32, 20.0, 0.0, y_val, 0.0, 0.0]
-            cov[k] = np.array([[0.2 + 0.04 * k, 0.01 * k], [0.01 * k, 0.08 + 0.01 * k]], dtype=np.float64)
-        modes.append(
-            ModePrediction(m_id, 0.5, traj, cov, CovarianceSemantics.POS_2D, True, False)
-        )
-    bi_pred = AgentPrediction(
-        "SV_BI", 0.0, 0.64, tgrid, CoordinateFrame.MAP_ENU,
-        PredictionSource.BAYESIAN_IMM, PredictionStatus.OK,
-        ConfidenceSemantics.UNCALIBRATED_SCORE, tuple(modes),
-    )
-    sv_bi = AgentState("SV_BI", "car", 0.0, 0, CoordinateFrame.MAP_ENU, 50.0, 5.625, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9)
-    bi_tubes = occ_builder.build(bi_pred, sv_bi, now=0.0)
-    aabb_cmp = compare_multimodal_vs_single_aabb_area(bi_tubes, step_idx=8)
+    # 1. Multi-modal topology vs single AABB collapse
+    bi_pred, bi_state = _make_bimodal_prediction()
+    bi_tubes = occ_builder.build(bi_pred, bi_state, now=0.0)
+    aabb_cmp = compare_multimodal_vs_single_aabb_area(bi_tubes, step_idx=12)
 
-    # 2. 90-degree urban intersection turn (off-tracking, swing-out, curb intrusion)
-    p0_turn = ArticulatedPose(0.0, 0.0, 0.0, 0.0, 0.0, 5.0)
-    steers = [0.0] * 5 + [0.36] * 18 + [0.0] * 15
-    turn_poses = kin_model.rollout(p0_turn, [5.0] * len(steers), steers, dt=0.2)
-    offtrack = compute_offtracking_and_swingout(turn_poses, geom)
-    tractor_pts = np.array([[p.x_tractor, p.y_tractor] for p in turn_poses], dtype=np.float64)
-    cum_s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(tractor_pts, axis=0), axis=-1))])
-    best_pt, best_d = None, -1.0
-    for idx, p in enumerate(turn_poses):
-        if cum_s[idx] < geom.trailer_wheelbase_m + geom.trailer_rear_overhang_m:
-            continue
-        _, p_tl = compute_hitch_and_trailer_ref(p, geom)
-        d_tr = float(np.min(np.linalg.norm(tractor_pts - p_tl[None, :], axis=-1)))
-        if d_tr > best_d:
-            best_d, best_pt = d_tr, p_tl
-    assert best_pt is not None
-    curb_island = oriented_box_polygon(float(best_pt[0]), float(best_pt[1]), 0.0, 0.6, 0.6)
-    turn_env = env_builder.build(turn_poses, include_margins=True)
+    # 2. Urban 90-degree turn swept-path & curb intrusion
+    steers = [0.0] * 4 + [0.35] * 14 + [0.0] * 6
+    turn_poses = kin_model.rollout(EgoPose(0.0, 0.0, 0.0, 0.0, 6.0), [6.0] * len(steers), steers, dt=0.2)
+    sweep_metrics = compute_turn_sweep_metrics(turn_poses, geom)
+    turn_env = env_builder.build(turn_poses, include_margins=False)
+    apex_pose = turn_poses[12]
+    curb_island = oriented_box_polygon(apex_pose.x + 0.3, apex_pose.y - 0.6, apex_pose.psi, 0.6, 0.6)
     curb_rep = check_corridor_curb_intrusion(turn_env, forbidden_polygons=[curb_island])
 
-    # 3. 72 km/h continuous curve (delta = 0.012 rad, R ≈ 180 m): dry (mu=0.85) vs low-friction (mu=0.30)
-    s0_curve = DynamicTruckState(0.0, 0.0, 1.875, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0)
-    dry_poses = [st.to_articulated_pose() for st in dyn_model.rollout(s0_curve, [0.0] * 20, [0.012] * 20, 0.2, 0.85)]
-    wet_poses = [st.to_articulated_pose() for st in dyn_model.rollout(s0_curve, [0.0] * 20, [0.012] * 20, 0.2, 0.30)]
-    dry_feas = dyn_model.check_dynamic_feasibility(dry_poses, mu_friction=0.85)
-    wet_feas = dyn_model.check_dynamic_feasibility(wet_poses, mu_friction=0.30)
+    # 3. Highway 100 km/h (27.78 m/s) curve dynamics: dry (mu=0.85) vs low-friction (mu=0.30)
+    s0 = DynamicEgoState(0.0, 0.0, 1.875, 0.0, 27.78, 0.0, 0.0, 0.0)
+    dry_states = dyn_model.rollout(s0, [0.0] * 15, [0.014] * 15, dt=0.2, mu_friction=0.85)
+    wet_states = dyn_model.rollout(s0, [0.0] * 15, [0.014] * 15, dt=0.2, mu_friction=0.30)
+    dry_feas = dyn_model.check_dynamic_feasibility([s.to_ego_pose() for s in dry_states], mu_friction=0.85)
+    wet_feas = dyn_model.check_dynamic_feasibility([s.to_ego_pose() for s in wet_states], mu_friction=0.30)
 
-    # 4. 70 km/h highway cut-in Layer 1 -> Layer 2
-    dt = 0.32
-    horizon = 20
-    s0_cut = DynamicTruckState(0.0, 0.0, 1.875, 0.0, 0.0, 19.44, 0.0, 0.0, 0.0, 0.0)
-    cut_poses = [st.to_articulated_pose() for st in dyn_model.rollout(s0_cut, [0.0] * horizon, [0.0] * horizon, dt, 0.85)]
-    cut_env = env_builder.build(cut_poses, include_margins=True)
-
-    imm = BayesianIMMFilter(IMMConfig(dt=dt, horizon_steps=horizon, rng_seed=42))
-    engine = DualPathPredictionEngine(
-        imm, None, DisagreementMonitor(DisagreementConfig()), KinematicReachableFallback(ReachableConfig(dt=dt, horizon_steps=horizon))
-    )
-    sv_pred, sv_last = None, None
+    # 4. End-to-end Layer 1 -> Layer 2 highway 100 km/h cut-in safety check
+    imm = BayesianIMMFilter(IMMConfig(dt=0.32, horizon_steps=15, rng_seed=42))
+    sv_pred = None
+    last_sv = None
     for k in range(5):
-        sv_st = AgentState(
-            "SV_CUTIN", "car", round((k - 4) * dt, 6), k, CoordinateFrame.MAP_ENU,
-            22.0 + (k - 4) * 14.0 * dt, 5.625 - 0.55 * k, -0.12, 14.0, -1.7, -0.5, -0.2, 0.0, 4.5, 1.9,
+        last_sv = AgentState(
+            "SV_CUTIN", "car", round((k - 4) * 0.32, 6), k, CoordinateFrame.MAP_ENU,
+            26.0 + (k - 4) * 20.0 * 0.32, 5.625 - 0.65 * k, -0.10, 20.0, -2.0, -0.3, -0.2, 0.0, 4.5, 1.9,
         )
-        sv_pred = engine.step(sv_st, [], now=sv_st.timestamp)
-        sv_last = sv_st
-    assert sv_pred is not None and sv_last is not None
-    cut_tubes = occ_builder.build(sv_pred, sv_last, now=0.0)
+        sv_pred = imm.update_and_predict(last_sv)
+    assert sv_pred is not None and last_sv is not None
+    cut_tubes = occ_builder.build(sv_pred, last_sv, now=0.0)
+    ego_straight = [
+        s.to_ego_pose()
+        for s in dyn_model.rollout(s0, [0.0] * 15, [0.0] * 15, dt=0.32, mu_friction=0.85)
+    ]
+    cut_env = env_builder.build(ego_straight, include_margins=True)
     cut_safety = evaluator.evaluate(cut_env, cut_tubes, now=0.0, mu_friction=0.85, y_min_curb=0.0, y_max_curb=11.25)
 
-    # 5. Multi-agent scaling complexity (N_agents = 1, 5, 10, 20)
-    scaling = {}
+    # 5. Multi-agent scaling benchmark (N = 1, 5, 10, 20)
+    scaling: dict[str, dict[str, float]] = {}
     for n_agents in (1, 5, 10, 20):
-        # Build n_agents multi-modal occupancy tubes (3 modes each) and time build + evaluate
         agent_preds = []
         agent_states = []
         for a_idx in range(n_agents):
             st = AgentState(
                 f"SV_{a_idx}", "car", 0.0, 0, CoordinateFrame.MAP_ENU,
                 35.0 + 18.0 * a_idx, 5.625 if a_idx % 2 == 0 else 9.375,
-                0.0, 18.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
+                0.0, 22.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
             )
             p_copy = AgentPrediction(
                 st.agent_id, 0.0, 0.64, bi_pred.time_grid, CoordinateFrame.MAP_ENU,
@@ -172,39 +163,36 @@ def run_v0_2_benchmark() -> dict[str, object]:
         }
 
     return {
-        "truck_config_summary": {
+        "ego_config_summary": {
             "calibration_source": geom.calibration_source,
-            "gross_mass_kg": dyn_model.dyn.total_mass_kg,
-            "tractor_length_m": geom.tractor_length_m,
-            "trailer_length_m": geom.trailer_length_m,
-            "overall_straight_length_m": geom.overall_straight_length_m,
-            "width_m": geom.tractor_width_m,
+            "mass_kg": dyn_model.dyn.mass_kg,
+            "length_m": geom.length_m,
+            "width_m": geom.width_m,
+            "wheelbase_m": geom.wheelbase_m,
+            "max_speed_mps": dyn_model.dyn.max_speed_mps,
         },
         "bimodal_topology_vs_aabb": aabb_cmp,
         "urban_90deg_turn": {
-            **offtrack,
+            **sweep_metrics,
             "curb_intruded": curb_rep.intruded,
-            "tractor_intruded": curb_rep.tractor_intruded,
-            "trailer_intruded": curb_rep.trailer_intruded,
+            "max_intrusion_depth_m": curb_rep.max_intrusion_depth_m,
         },
-        "highway_72kmh_curve_dynamics": {
+        "highway_100kmh_curve_dynamics": {
             "dry_mu_0_85": {
                 "feasible": dry_feas.feasible,
-                "max_ay_tractor_mps2": dry_feas.max_abs_ay_tractor_mps2,
-                "max_ay_trailer_mps2": dry_feas.max_abs_ay_trailer_mps2,
+                "max_ay_mps2": dry_feas.max_abs_ay_mps2,
                 "ay_limit_mps2": dry_feas.ay_limit_mps2,
                 "min_stopping_distance_m": dry_feas.min_stopping_distance_m,
             },
             "low_friction_mu_0_30": {
                 "feasible": wet_feas.feasible,
-                "max_ay_tractor_mps2": wet_feas.max_abs_ay_tractor_mps2,
-                "max_ay_trailer_mps2": wet_feas.max_abs_ay_trailer_mps2,
+                "max_ay_mps2": wet_feas.max_abs_ay_mps2,
                 "ay_limit_mps2": wet_feas.ay_limit_mps2,
                 "min_stopping_distance_m": wet_feas.min_stopping_distance_m,
                 "violations": list(wet_feas.violations),
             },
         },
-        "highway_70kmh_cutin_safety": {
+        "highway_100kmh_cutin_safety": {
             "is_safe": cut_safety.is_safe,
             "any_collision": cut_safety.any_collision,
             "earliest_conflict_time_s": cut_safety.earliest_conflict_time_s,

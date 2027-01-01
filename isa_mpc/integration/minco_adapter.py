@@ -2,20 +2,19 @@
 
 Exports planner-consumable linear half-plane exclusion constraints (n^T p >= b)
 and per-step longitudinal safe speed upper bounds derived from multi-modal
-``SafetyOccupancy`` tubes and 49 t truck dimensions. Dynamic MINCO uses these
-to generate smooth trajectories without claiming articulated dynamic safety proof.
+``SafetyOccupancy`` tubes and passenger car dimensions. Dynamic MINCO uses these
+to generate smooth trajectories without claiming final dynamic safety proof.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-import math
 from typing import Optional, Sequence
 
 import numpy as np
 
+from isa_mpc.ego.geometry import EgoGeometryConfig, EgoPose
 from isa_mpc.interfaces.contracts import BehaviorMode, CoordinateFrame, SafetyOccupancy
-from isa_mpc.truck.geometry import ArticulatedPose, TruckGeometryConfig
 
 
 @dataclass(frozen=True)
@@ -28,7 +27,7 @@ class HalfplaneExclusion:
     mode_id: BehaviorMode
     mode_probability: float
     normal_xy: tuple[float, float]  # unit outward normal pointing from obstacle toward ego
-    rhs_m: float                    # signed support offset including truck half-width & safety margin
+    rhs_m: float                    # signed support offset including ego half-width & safety margin
 
 
 @dataclass(frozen=True)
@@ -49,10 +48,10 @@ class DynamicMINCOAdapter:
 
     def __init__(
         self,
-        geom: TruckGeometryConfig = TruckGeometryConfig(),
-        activation_distance_m: float = 35.0,
-        extra_safety_margin_m: float = 0.50,
-        default_cruise_limit_mps: float = 22.22,  # 80 km/h heavy truck highway ceiling
+        geom: EgoGeometryConfig = EgoGeometryConfig(),
+        activation_distance_m: float = 40.0,
+        extra_safety_margin_m: float = 0.45,
+        default_cruise_limit_mps: float = 33.33,  # 120 km/h passenger car highway ceiling
     ) -> None:
         geom.validate()
         self.geom = geom
@@ -62,7 +61,7 @@ class DynamicMINCOAdapter:
 
     def build_constraints(
         self,
-        ref_poses: Sequence[ArticulatedPose],
+        ref_poses: Sequence[EgoPose],
         occupancies: Sequence[SafetyOccupancy],
         now: float,
         y_min_corridor_m: Optional[float] = None,
@@ -93,15 +92,16 @@ class DynamicMINCOAdapter:
             min_valid_until = min(min_valid_until, float(occ.valid_until_timestamp))
 
         halfplanes: list[HalfplaneExclusion] = []
-        ego_half_w = 0.5 * max(self.geom.tractor_width_m, self.geom.trailer_width_m)
+        ego_half_w = 0.5 * self.geom.width_m
         ego_inflation = ego_half_w + self.geom.localization_margin_m + self.extra_safety_margin_m
+        front_reach = self.geom.rear_axle_to_front_bumper_m
 
         for occ in occupancies:
             t_common = min(t_len, len(occ.occupancy_polygons))
             for idx in range(t_common):
                 poly = occ.occupancy_polygons[idx]
                 obs_center = np.mean(poly, axis=0)
-                ego_pt = np.array([ref_poses[idx].x_tractor, ref_poses[idx].y_tractor], dtype=np.float64)
+                ego_pt = np.array([ref_poses[idx].x, ref_poses[idx].y], dtype=np.float64)
                 vec = ego_pt - obs_center
                 dist = float(np.linalg.norm(vec))
                 if dist > self.activation_distance_m:
@@ -111,7 +111,6 @@ class DynamicMINCOAdapter:
                 else:
                     normal = vec / dist
 
-                # Support value of obstacle polygon along outward normal + ego inflation
                 obs_support = float(np.max(poly @ normal))
                 rhs = obs_support + ego_inflation
                 halfplanes.append(
@@ -127,15 +126,15 @@ class DynamicMINCOAdapter:
                 )
 
                 # If obstacle occupies ego's forward lane corridor ahead, tighten longitudinal speed cap
-                obs_min_x = float(np.min(poly[:, 0]))
-                obs_min_y = float(np.min(poly[:, 1]))
-                obs_max_y = float(np.max(poly[:, 1]))
-                ego_y = float(ref_poses[idx].y_tractor)
-                ego_x = float(ref_poses[idx].x_tractor)
+                obs_min_x = float(poly[:, 0].min())
+                obs_min_y = float(poly[:, 1].min())
+                obs_max_y = float(poly[:, 1].max())
+                ego_y = float(ref_poses[idx].y)
+                ego_x = float(ref_poses[idx].x)
                 if (obs_min_y - ego_half_w <= ego_y <= obs_max_y + ego_half_w) and (obs_min_x > ego_x):
-                    front_gap = max(obs_min_x - (ego_x + self.geom.tractor_wheelbase_m + self.geom.tractor_front_overhang_m), 0.0)
-                    # Conservative 2.0 s time-headway speed ceiling
-                    v_safe = max(0.0, front_gap / 2.0)
+                    front_gap = max(obs_min_x - (ego_x + front_reach), 0.0)
+                    # Conservative 1.8 s time-headway speed ceiling for passenger car
+                    v_safe = max(0.0, front_gap / 1.8)
                     max_speed[idx] = min(max_speed[idx], v_safe)
 
         return MINCOConstraintBundle(

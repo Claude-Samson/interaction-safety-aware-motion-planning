@@ -1,12 +1,12 @@
 """GaeaRT Safety Manager, Runtime Monitor, and deterministic MRM arbitration (Layer 3 gate).
 
-Final non-bypassable safety gate:
+Final non-bypassable safety gate for L4 passenger cars:
 - Monitors prediction freshness, probability validity, NN/IMM disagreement, and
   hard end-to-end deadline (default 100 ms for 10 Hz planning cycle);
 - Arbitrates between ``EXECUTE_NOMINAL``, ``EXECUTE_OTMPC_CORRECTED``,
   ``TRIGGER_MRM_DECEL_IN_LANE``, and ``TRIGGER_MRM_EMERGENCY_STOP``;
-- Always produces a deterministic, friction-bounded 49 t MRM trajectory on any
-  safety violation, timeout, or stale input.
+- Always produces a deterministic, friction-bounded passenger car MRM trajectory
+  on any safety violation, timeout, or stale input.
 """
 
 from __future__ import annotations
@@ -16,17 +16,14 @@ from enum import Enum
 import math
 from typing import Optional, Sequence
 
+from isa_mpc.ego.geometry import EgoGeometryConfig, EgoPose
+from isa_mpc.ego.vehicle_model import DynamicBicycleModel, DynamicEgoState
 from isa_mpc.integration.otmpc_adapter import OTMPCCorrectionResult
 from isa_mpc.interfaces.contracts import (
     AgentPrediction,
     PredictionStatus,
     SafetyOccupancy,
 )
-from isa_mpc.truck.articulated_model import (
-    DynamicArticulatedModel,
-    DynamicTruckState,
-)
-from isa_mpc.truck.geometry import ArticulatedPose, TruckGeometryConfig
 
 
 class SafetyAction(str, Enum):
@@ -40,7 +37,7 @@ class SafetyAction(str, Enum):
 class RuntimeMonitorConfig:
     deadline_ms: float = 100.0                 # 10 Hz hard cycle budget
     emergency_conflict_horizon_s: float = 1.2  # < 1.2 s conflict -> emergency MRM
-    mrm_gentle_decel_ratio: float = 0.65       # controlled in-lane MRM decel fraction
+    mrm_gentle_decel_ratio: float = 0.60       # controlled in-lane MRM decel fraction
     require_aux_modes_on_disagreement: bool = True
 
 
@@ -60,7 +57,7 @@ class RuntimeHealthReport:
 class SafetyArbitrationResult:
     action: SafetyAction
     mrm_triggered: bool
-    executed_trajectory: tuple[ArticulatedPose, ...]
+    executed_trajectory: tuple[EgoPose, ...]
     health_report: RuntimeHealthReport
     reasons: tuple[str, ...]
 
@@ -125,29 +122,29 @@ class RuntimeMonitor:
 
 
 class GaeaRTSafetyManager:
-    """Final safety arbitration gate & deterministic 49 t MRM generator."""
+    """Final safety arbitration gate & deterministic passenger car MRM generator."""
 
     def __init__(
         self,
-        geom: TruckGeometryConfig = TruckGeometryConfig(),
-        dyn_model: Optional[DynamicArticulatedModel] = None,
+        geom: EgoGeometryConfig = EgoGeometryConfig(),
+        dyn_model: Optional[DynamicBicycleModel] = None,
         monitor_config: RuntimeMonitorConfig = RuntimeMonitorConfig(),
     ) -> None:
         self.geom = geom
-        self.dyn_model = dyn_model or DynamicArticulatedModel(geom=geom)
+        self.dyn_model = dyn_model or DynamicBicycleModel(geom=geom)
         self.monitor = RuntimeMonitor(monitor_config)
 
     def _generate_mrm_trajectory(
         self,
-        initial_state: DynamicTruckState,
+        initial_state: DynamicEgoState,
         n_steps: int,
         dt: float,
         mu_friction: float,
         emergency: bool,
-    ) -> tuple[ArticulatedPose, ...]:
+    ) -> tuple[EgoPose, ...]:
         a_max, _ = self.dyn_model.min_stopping_distance(initial_state.vx, mu_friction=mu_friction)
         decel = -a_max if emergency else -self.monitor.config.mrm_gentle_decel_ratio * a_max
-        # Deterministic in-lane straight/damped steering (delta_cmd = 0.0) to prevent jackknife under braking
+        # Deterministic straight in-lane braking (delta_cmd = 0.0) for maximum lateral stability
         states = self.dyn_model.rollout(
             initial_state,
             ax_cmds=[decel] * n_steps,
@@ -155,11 +152,11 @@ class GaeaRTSafetyManager:
             dt=dt,
             mu_friction=mu_friction,
         )
-        return tuple(st.to_articulated_pose() for st in states)
+        return tuple(st.to_ego_pose() for st in states)
 
     def arbitrate(
         self,
-        initial_state: DynamicTruckState,
+        initial_state: DynamicEgoState,
         otmpc_result: Optional[OTMPCCorrectionResult],
         predictions: Sequence[AgentPrediction],
         occupancies: Sequence[SafetyOccupancy],

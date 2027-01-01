@@ -1,4 +1,4 @@
-"""Layer 3: Truck-aware planning integration adapters (Dynamic MINCO, OT-MPC, GaeaRT Safety Manager)."""
+"""Layer 3: Passenger-car planning integration (Dynamic MINCO, OT-MPC, GaeaRT Safety Manager)."""
 
 from isa_mpc.integration.minco_adapter import (
     DynamicMINCOAdapter,

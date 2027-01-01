@@ -1,10 +1,9 @@
 """OT-MPC safety trajectory refinement adapter (Layer 3 safety optimization path).
 
-Validates a candidate nominal trajectory from Dynamic MINCO against the 49 t
-articulated swept envelope and multi-modal occupancies; when conflicts or dynamic
-violations occur, computes a friction-bounded decelerated trajectory via the
-49 t ``DynamicArticulatedModel`` and re-verifies every safety constraint.
-Never bypasses or replaces ``GaeaRTSafetyManager``.
+Validates a candidate nominal trajectory from Dynamic MINCO against the passenger car
+swept envelope and multi-modal occupancies; when conflicts or dynamic violations occur,
+computes a friction-bounded decelerated trajectory via ``DynamicBicycleModel`` and
+re-verifies every safety constraint. Never bypasses ``GaeaRTSafetyManager``.
 """
 
 from __future__ import annotations
@@ -14,17 +13,14 @@ from typing import Optional, Sequence
 
 import numpy as np
 
-from isa_mpc.interfaces.contracts import SafetyOccupancy
-from isa_mpc.truck.articulated_model import (
-    DynamicArticulatedModel,
-    DynamicTruckState,
-)
-from isa_mpc.truck.geometry import ArticulatedPose, TruckGeometryConfig
-from isa_mpc.truck.swept_envelope import (
+from isa_mpc.ego.geometry import EgoGeometryConfig, EgoPose
+from isa_mpc.ego.swept_envelope import (
     InteractionSafetyEvaluator,
     InteractionSafetyReport,
     SweptEnvelopeBuilder,
 )
+from isa_mpc.ego.vehicle_model import DynamicBicycleModel, DynamicEgoState
+from isa_mpc.interfaces.contracts import SafetyOccupancy
 
 
 @dataclass(frozen=True)
@@ -32,32 +28,32 @@ class OTMPCCorrectionResult:
     was_corrected: bool
     correction_succeeded: bool
     applied_decel_mps2: float
-    trajectory: tuple[ArticulatedPose, ...]
+    trajectory: tuple[EgoPose, ...]
     safety_report: InteractionSafetyReport
     reason: str = ""
 
 
 class OTMPCAdapter:
-    """Deterministic 49 t safety-optimization trajectory refiner for Layer 3."""
+    """Deterministic passenger car safety-optimization trajectory refiner for Layer 3."""
 
     def __init__(
         self,
-        geom: TruckGeometryConfig = TruckGeometryConfig(),
-        dyn_model: Optional[DynamicArticulatedModel] = None,
+        geom: EgoGeometryConfig = EgoGeometryConfig(),
+        dyn_model: Optional[DynamicBicycleModel] = None,
         evaluator: Optional[InteractionSafetyEvaluator] = None,
-        decel_fractions: tuple[float, ...] = (0.25, 0.45, 0.65, 0.85, 1.0),
+        decel_fractions: tuple[float, ...] = (0.20, 0.40, 0.60, 0.80, 1.0),
     ) -> None:
         geom.validate()
         self.geom = geom
-        self.dyn_model = dyn_model or DynamicArticulatedModel(geom=geom)
+        self.dyn_model = dyn_model or DynamicBicycleModel(geom=geom)
         self.env_builder = SweptEnvelopeBuilder(geom=geom)
         self.evaluator = evaluator or InteractionSafetyEvaluator(geom=geom, dyn_model=self.dyn_model)
         self.decel_fractions = decel_fractions
 
     def optimize_or_refine(
         self,
-        initial_state: DynamicTruckState,
-        nominal_poses: Sequence[ArticulatedPose],
+        initial_state: DynamicEgoState,
+        nominal_poses: Sequence[EgoPose],
         nominal_steers_rad: Sequence[float],
         occupancies: Sequence[SafetyOccupancy],
         now: float,
@@ -95,21 +91,20 @@ class OTMPCAdapter:
                 reason="nominal_trajectory_safe",
             )
 
-        # 2. Search gentle-to-strong friction-bounded braking profiles via 49 t dynamic model
+        # 2. Search gentle-to-strong friction-bounded braking profiles via dynamic bicycle model
         a_brake_max, _ = self.dyn_model.min_stopping_distance(initial_state.vx, mu_friction=mu_friction)
-        best_candidate: Optional[tuple[float, tuple[ArticulatedPose, ...], InteractionSafetyReport]] = None
+        best_candidate: Optional[tuple[float, tuple[EgoPose, ...], InteractionSafetyReport]] = None
 
         for frac in self.decel_fractions:
             decel = -frac * a_brake_max
-            # Also taper steering mildly on low-friction lateral violations
-            steer_scale = 0.7 if (not nom_report.dynamic_report.feasible and mu_friction < 0.5) else 1.0
+            steer_scale = 0.75 if (not nom_report.dynamic_report.feasible and mu_friction < 0.5) else 1.0
             steers = [float(s) * steer_scale for s in nominal_steers_rad]
             ax_cmds = [decel] * n_steps
 
             cand_states = self.dyn_model.rollout(
                 initial_state, ax_cmds, steers, dt=dt, mu_friction=mu_friction
             )
-            cand_poses = tuple(st.to_articulated_pose() for st in cand_states)
+            cand_poses = tuple(st.to_ego_pose() for st in cand_states)
             cand_env = self.env_builder.build(cand_poses, include_margins=True)
             cand_report = self.evaluator.evaluate(
                 envelope=cand_env,

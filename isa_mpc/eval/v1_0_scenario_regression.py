@@ -1,12 +1,12 @@
-"""Nine-scenario system regression & end-to-end latency suite for v1.0 (Roadmap §12.1).
+"""Nine-scenario system regression & end-to-end latency suite for v1.0 (L4 Passenger Car).
 
 Scenarios:
-- S01: Highway Cut-in (70 km/h 49 t truck + cutting-in car)
-- S02: Lead Emergency Brake (70 km/h 49 t truck + lead hard braking)
-- S03: Adjacent Parallel Vehicle (safe lane separation -> EXECUTE_NOMINAL)
-- S04: Urban 90-degree Intersection Turn (trailer off-tracking curb intrusion -> MRM)
-- S05: Continuous Highway Curve Dry (72 km/h, mu=0.85 -> EXECUTE_NOMINAL)
-- S06: Low-Friction Curve & Braking (72 km/h, mu=0.30 -> OT-MPC speed reduction / MRM)
+- S01: Highway Cut-in (100 km/h passenger car + cutting-in car)
+- S02: Lead Emergency Brake (100 km/h passenger car + lead hard braking)
+- S03: Adjacent Parallel Vehicle (safe lane separation, consistent NN+IMM -> EXECUTE_NOMINAL)
+- S04: Urban 90-degree Intersection Turn (inner curb island intrusion -> OT-MPC / MRM)
+- S05: Continuous Highway Curve Dry (100 km/h, mu=0.85 -> EXECUTE_NOMINAL)
+- S06: Low-Friction Curve & Braking (100 km/h, mu=0.30 -> OT-MPC speed reduction / MRM)
 - S07: NN / IMM Disagreement (faulty NN misses cut-in -> risk union triggers protection)
 - S08: Expired / Stale Prediction Input (fail-closed -> TRIGGER_MRM_DECEL_IN_LANE)
 - S09: Runtime Deadline Timeout (>100 ms -> TRIGGER_MRM_DECEL_IN_LANE)
@@ -21,6 +21,13 @@ from typing import Optional
 
 import numpy as np
 
+from isa_mpc.ego.geometry import EgoGeometryConfig, EgoPose
+from isa_mpc.ego.swept_envelope import InteractionSafetyEvaluator, SweptEnvelopeBuilder
+from isa_mpc.ego.vehicle_model import (
+    DynamicBicycleModel,
+    DynamicEgoState,
+    KinematicBicycleModel,
+)
 from isa_mpc.eval.synthetic_scenarios import _make_nn_prediction
 from isa_mpc.integration.minco_adapter import DynamicMINCOAdapter
 from isa_mpc.integration.otmpc_adapter import OTMPCAdapter
@@ -44,17 +51,6 @@ from isa_mpc.prediction.dual_path_engine import DualPathPredictionEngine
 from isa_mpc.prediction.imm_filter import BayesianIMMFilter
 from isa_mpc.prediction.neural_adapter import ReplayNeuralAdapter
 from isa_mpc.prediction.reachable_fallback import KinematicReachableFallback
-from isa_mpc.truck.articulated_model import (
-    DynamicArticulatedModel,
-    DynamicTruckState,
-    KinematicArticulatedModel,
-)
-from isa_mpc.truck.geometry import (
-    ArticulatedPose,
-    TruckGeometryConfig,
-    compute_hitch_and_trailer_ref,
-)
-from isa_mpc.truck.swept_envelope import SweptEnvelopeBuilder
 
 
 @dataclass(frozen=True)
@@ -76,15 +72,15 @@ class ScenarioRegressionResult:
 def _run_pipeline_step(
     scenario_id: str,
     name: str,
-    initial_state: DynamicTruckState,
-    nominal_poses: list[ArticulatedPose],
+    initial_state: DynamicEgoState,
+    nominal_poses: list[EgoPose],
     nominal_steers: list[float],
     predictions: list[AgentPrediction],
     agent_states: list[AgentState],
     now: float,
     mu_friction: float,
-    geom: TruckGeometryConfig,
-    dyn_model: DynamicArticulatedModel,
+    geom: EgoGeometryConfig,
+    dyn_model: DynamicBicycleModel,
     expected_actions: tuple[SafetyAction, ...],
     y_min_curb: Optional[float] = 0.0,
     y_max_curb: Optional[float] = 11.25,
@@ -191,47 +187,47 @@ def _warmup_sv(
 
 
 def run_nine_scenario_regression() -> dict[str, object]:
-    geom = TruckGeometryConfig()
-    dyn = DynamicArticulatedModel(geom=geom)
-    kin = KinematicArticulatedModel(geom=geom)
+    geom = EgoGeometryConfig()
+    dyn = DynamicBicycleModel(geom=geom)
+    kin = KinematicBicycleModel(geom=geom)
     dt = 0.32
     horizon = 15
 
-    # Common 70 km/h straight cruising truck
-    s0_70 = DynamicTruckState(0.0, 0.0, 1.875, 0.0, 0.0, 19.44, 0.0, 0.0, 0.0, 0.0)
-    nom_70 = [s.to_articulated_pose() for s in dyn.rollout(s0_70, [0.0] * horizon, [0.0] * horizon, dt, 0.85)]
+    # Common 100 km/h (27.78 m/s) straight highway cruising passenger car
+    s0_100 = DynamicEgoState(0.0, 0.0, 1.875, 0.0, 27.78, 0.0, 0.0, 0.0)
+    nom_100 = [s.to_ego_pose() for s in dyn.rollout(s0_100, [0.0] * horizon, [0.0] * horizon, dt, 0.85)]
 
     results: list[ScenarioRegressionResult] = []
 
-    # S01: Highway Cut-in (70 km/h) -> OT-MPC braking or MRM protects truck
+    # S01: Highway Cut-in (100 km/h) -> OT-MPC braking or MRM protects ego
     sv1_hist = [
         AgentState(
             "SV_CUTIN", "car", round((k - 4) * dt, 6), k, CoordinateFrame.MAP_ENU,
-            26.0 + (k - 4) * 14.0 * dt, 5.625 - 0.55 * k, -0.12, 14.0, -1.7, -0.4, -0.2, 0.0, 4.5, 1.9,
+            26.0 + (k - 4) * 20.0 * dt, 5.625 - 0.65 * k, -0.10, 20.0, -2.0, -0.3, -0.2, 0.0, 4.5, 1.9,
         )
         for k in range(5)
     ]
     p1, s1, l1 = _warmup_sv("SV_CUTIN", sv1_hist, dt, horizon)
     results.append(
         _run_pipeline_step(
-            "S01", "highway_cut_in", s0_70, nom_70, [0.0] * horizon, [p1], [s1], 0.0, 0.85, geom, dyn,
+            "S01", "highway_cut_in", s0_100, nom_100, [0.0] * horizon, [p1], [s1], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_OTMPC_CORRECTED, SafetyAction.TRIGGER_MRM_DECEL_IN_LANE, SafetyAction.TRIGGER_MRM_EMERGENCY_STOP),
             layer1_ms=l1,
         )
     )
 
-    # S02: Lead Emergency Brake (70 km/h) -> truck ahead brakes hard at -4.5 m/s^2
+    # S02: Lead Emergency Brake (100 km/h) -> lead car brakes hard at -5.5 m/s^2
     sv2_hist = [
         AgentState(
             "SV_LEAD", "car", round((k - 4) * dt, 6), k, CoordinateFrame.MAP_ENU,
-            34.0 + (k - 4) * 15.0 * dt, 1.875, 0.0, max(5.0, 18.0 - 4.5 * k * dt), 0.0, -4.5, 0.0, 0.0, 4.5, 1.9,
+            32.0 + (k - 4) * 22.0 * dt, 1.875, 0.0, max(5.0, 24.0 - 5.5 * k * dt), 0.0, -5.5, 0.0, 0.0, 4.5, 1.9,
         )
         for k in range(5)
     ]
     p2, s2, l2 = _warmup_sv("SV_LEAD", sv2_hist, dt, horizon)
     results.append(
         _run_pipeline_step(
-            "S02", "lead_emergency_brake", s0_70, nom_70, [0.0] * horizon, [p2], [s2], 0.0, 0.85, geom, dyn,
+            "S02", "lead_emergency_brake", s0_100, nom_100, [0.0] * horizon, [p2], [s2], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_OTMPC_CORRECTED, SafetyAction.TRIGGER_MRM_DECEL_IN_LANE, SafetyAction.TRIGGER_MRM_EMERGENCY_STOP),
             layer1_ms=l2,
         )
@@ -241,7 +237,7 @@ def run_nine_scenario_regression() -> dict[str, object]:
     sv3_hist = [
         AgentState(
             "SV_PAR", "car", round((k - 4) * dt, 6), k, CoordinateFrame.MAP_ENU,
-            10.0 + (k - 4) * 20.0 * dt, 9.375, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
+            10.0 + (k - 4) * 26.0 * dt, 9.375, 0.0, 26.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
         )
         for k in range(5)
     ]
@@ -251,54 +247,43 @@ def run_nine_scenario_regression() -> dict[str, object]:
     p3, s3, l3 = _warmup_sv("SV_PAR", sv3_hist, dt, horizon, nn_adapter=nominal_nn_s3)
     results.append(
         _run_pipeline_step(
-            "S03", "adjacent_parallel_safe", s0_70, nom_70, [0.0] * horizon, [p3], [s3], 0.0, 0.85, geom, dyn,
+            "S03", "adjacent_parallel_safe", s0_100, nom_100, [0.0] * horizon, [p3], [s3], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_NOMINAL,),
             layer1_ms=l3,
         )
     )
 
-    # S04: Urban 90-degree Intersection Turn with inner curb island -> trailer off-tracking triggers MRM!
-    steers_turn = [0.0] * 5 + [0.36] * 18 + [0.0] * 10
-    p0_turn = ArticulatedPose(0.0, 0.0, 0.0, 0.0, 0.0, 5.0)
-    turn_poses = kin.rollout(p0_turn, [5.0] * len(steers_turn), steers_turn, dt=0.2)
-    tractor_pts = np.array([[p.x_tractor, p.y_tractor] for p in turn_poses], dtype=np.float64)
-    cum_s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(tractor_pts, axis=0), axis=-1))])
-    best_pt, best_d = None, -1.0
-    for idx, p in enumerate(turn_poses):
-        if cum_s[idx] < geom.trailer_wheelbase_m + geom.trailer_rear_overhang_m:
-            continue
-        _, p_tl = compute_hitch_and_trailer_ref(p, geom)
-        d_tr = float(np.min(np.linalg.norm(tractor_pts - p_tl[None, :], axis=-1)))
-        if d_tr > best_d:
-            best_d, best_pt = d_tr, p_tl
-    assert best_pt is not None
-    curb_island = oriented_box_polygon(float(best_pt[0]), float(best_pt[1]), 0.0, 0.6, 0.6)
-    s0_turn = DynamicTruckState(0.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0)
+    # S04: Urban 90-degree Intersection Turn with inner curb island -> OT-MPC braking or MRM
+    steers_turn = [0.0] * 4 + [0.35] * 14 + [0.0] * 6
+    p0_turn = EgoPose(0.0, 0.0, 0.0, 0.0, 6.0)
+    turn_poses = kin.rollout(p0_turn, [6.0] * len(steers_turn), steers_turn, dt=0.2)
+    apex_pose = turn_poses[12]
+    curb_island = oriented_box_polygon(apex_pose.x + 0.3, apex_pose.y - 0.6, apex_pose.psi, 0.6, 0.6)
+    s0_turn = DynamicEgoState(0.0, 0.0, 0.0, 0.0, 6.0, 0.0, 0.0, 0.0)
     results.append(
         _run_pipeline_step(
-            "S04", "urban_intersection_curb_offtracking", s0_turn, turn_poses, steers_turn, [], [], 0.0, 0.85, geom, dyn,
+            "S04", "urban_intersection_curb_avoidance", s0_turn, turn_poses, steers_turn, [], [], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.TRIGGER_MRM_DECEL_IN_LANE, SafetyAction.EXECUTE_OTMPC_CORRECTED),
             y_min_curb=None, y_max_curb=None, forbidden_polygons=[curb_island],
         )
     )
 
-    # S05: Continuous Highway Curve 72 km/h Dry (mu=0.85) -> EXECUTE_NOMINAL
-    s0_curve = DynamicTruckState(0.0, 0.0, 1.875, 0.0, 0.0, 20.0, 0.0, 0.0, 0.0, 0.0)
-    steers_c = [0.012] * 15
-    dry_curve = [s.to_articulated_pose() for s in dyn.rollout(s0_curve, [0.0] * 15, steers_c, 0.2, 0.85)]
+    # S05: Continuous Highway Curve 100 km/h Dry (mu=0.85) -> EXECUTE_NOMINAL
+    steers_c = [0.014] * 15
+    dry_curve = [s.to_ego_pose() for s in dyn.rollout(s0_100, [0.0] * 15, steers_c, 0.2, 0.85)]
     results.append(
         _run_pipeline_step(
-            "S05", "continuous_highway_curve_dry", s0_curve, dry_curve, steers_c, [], [], 0.0, 0.85, geom, dyn,
+            "S05", "continuous_highway_curve_dry", s0_100, dry_curve, steers_c, [], [], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_NOMINAL,),
             y_min_curb=None, y_max_curb=None,
         )
     )
 
-    # S06: Low-Friction 72 km/h Curve (mu=0.30) -> OT-MPC speed reduction or MRM
-    wet_curve = [s.to_articulated_pose() for s in dyn.rollout(s0_curve, [0.0] * 15, steers_c, 0.2, 0.30)]
+    # S06: Low-Friction 100 km/h Curve (mu=0.30) -> OT-MPC speed reduction or MRM
+    wet_curve = [s.to_ego_pose() for s in dyn.rollout(s0_100, [0.0] * 15, steers_c, 0.2, 0.30)]
     results.append(
         _run_pipeline_step(
-            "S06", "low_friction_curve_mu_0_30", s0_curve, wet_curve, steers_c, [], [], 0.0, 0.30, geom, dyn,
+            "S06", "low_friction_curve_mu_0_30", s0_100, wet_curve, steers_c, [], [], 0.0, 0.30, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_OTMPC_CORRECTED, SafetyAction.TRIGGER_MRM_DECEL_IN_LANE),
             y_min_curb=None, y_max_curb=None,
         )
@@ -311,7 +296,7 @@ def run_nine_scenario_regression() -> dict[str, object]:
     p7, s7, l7 = _warmup_sv("SV_DISAGREE", sv1_hist, dt, horizon, nn_adapter=faulty_nn)
     results.append(
         _run_pipeline_step(
-            "S07", "nn_imm_disagreement_risk_union", s0_70, nom_70, [0.0] * horizon, [p7], [s7], 0.0, 0.85, geom, dyn,
+            "S07", "nn_imm_disagreement_risk_union", s0_100, nom_100, [0.0] * horizon, [p7], [s7], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.EXECUTE_OTMPC_CORRECTED, SafetyAction.TRIGGER_MRM_DECEL_IN_LANE, SafetyAction.TRIGGER_MRM_EMERGENCY_STOP),
             layer1_ms=l7,
         )
@@ -320,7 +305,7 @@ def run_nine_scenario_regression() -> dict[str, object]:
     # S08: Expired / Stale Prediction Input (now = 5.0 >> valid_until = 0.64) -> Fail-closed MRM!
     results.append(
         _run_pipeline_step(
-            "S08", "expired_prediction_fail_closed", s0_70, nom_70, [0.0] * horizon, [p3], [s3], 5.0, 0.85, geom, dyn,
+            "S08", "expired_prediction_fail_closed", s0_100, nom_100, [0.0] * horizon, [p3], [s3], 5.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.TRIGGER_MRM_DECEL_IN_LANE,),
             layer1_ms=l3,
         )
@@ -329,19 +314,18 @@ def run_nine_scenario_regression() -> dict[str, object]:
     # S09: Runtime Deadline Timeout (elapsed_ms = 135.0 > 100.0 ms) -> Fail-closed MRM!
     results.append(
         _run_pipeline_step(
-            "S09", "runtime_deadline_timeout_100ms", s0_70, nom_70, [0.0] * horizon, [p3], [s3], 0.0, 0.85, geom, dyn,
+            "S09", "runtime_deadline_timeout_100ms", s0_100, nom_100, [0.0] * horizon, [p3], [s3], 0.0, 0.85, geom, dyn,
             expected_actions=(SafetyAction.TRIGGER_MRM_DECEL_IN_LANE,),
             forced_elapsed_ms=135.0,
             layer1_ms=l3,
         )
     )
 
-    # Broad-phase AABB + SAT multi-agent scaling benchmark (post-optimization!)
+    # Broad-phase AABB + SAT multi-agent scaling benchmark (5 IMM modes/agent)
     env_builder = SweptEnvelopeBuilder(geom=geom)
     occ_builder = MultiModalOccupancyBuilder()
-    from isa_mpc.truck.swept_envelope import InteractionSafetyEvaluator
     evaluator = InteractionSafetyEvaluator(geom=geom, dyn_model=dyn)
-    nom_env = env_builder.build(nom_70, include_margins=True)
+    nom_env = env_builder.build(nom_100, include_margins=True)
 
     scaling = {}
     for n_agents in (1, 5, 10, 20):
@@ -351,7 +335,7 @@ def run_nine_scenario_regression() -> dict[str, object]:
             st = AgentState(
                 f"SV_{a_idx}", "car", 0.0, 0, CoordinateFrame.MAP_ENU,
                 40.0 + 25.0 * a_idx, 5.625 if a_idx % 2 == 0 else 9.375,
-                0.0, 18.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
+                0.0, 22.0, 0.0, 0.0, 0.0, 0.0, 4.5, 1.9,
             )
             dx = float(st.x - s1.x)
             dy = float(st.y - s1.y)
@@ -378,9 +362,9 @@ def run_nine_scenario_regression() -> dict[str, object]:
             "total_layer2_ms": round(t_occ + t_eval, 3),
         }
 
-    # End-to-end latency summary across the 9 scenarios (excluding forced timeout S09)
     totals = np.array([r.total_ms for r in results], dtype=np.float64)
     return {
+        "vehicle_profile": "L4_passenger_car_4.8m_1850kg",
         "all_nine_passed": all(r.passed for r in results),
         "passed_count": sum(int(r.passed) for r in results),
         "total_scenarios": len(results),
