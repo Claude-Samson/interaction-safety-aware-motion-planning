@@ -52,6 +52,11 @@ class NuPlanScenarioClip:
     ego_poses: tuple[EgoPose, ...]           # length T = warmup + horizon + 1
     surrounding_tracks: dict[str, tuple[AgentState, ...]]  # aligned to same step indices
     track_step_indices: dict[str, tuple[int, ...]]         # frame indices where each agent exists
+    map_version: str = "us-nv-las-vegas-strip"
+    anchor_x_utm: float = 0.0
+    anchor_y_utm: float = 0.0
+    anchor_psi: float = 0.0
+    epsg: int = 32611
 
 
 def _quat_to_yaw(qw: float, qx: float, qy: float, qz: float) -> float:
@@ -109,6 +114,20 @@ def extract_clips_from_db(
     conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     try:
         cur = conn.cursor()
+
+        # Read log map_version if log table exists (absent in minimal synthetic test DBs)
+        map_version = "us-nv-las-vegas-strip"
+        epsg_code = 32611
+        tables = {r[0] for r in cur.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+        if "log" in tables:
+            lrow = cur.execute("SELECT map_version FROM log LIMIT 1").fetchone()
+            if lrow and lrow[0]:
+                map_version = str(lrow[0])
+        ep_cols = {r[1] for r in cur.execute("PRAGMA table_info(ego_pose)").fetchall()}
+        if "epsg" in ep_cols:
+            erow = cur.execute("SELECT epsg FROM ego_pose WHERE epsg IS NOT NULL LIMIT 1").fetchone()
+            if erow and erow[0]:
+                epsg_code = int(erow[0])
 
         # Find candidate (scene_token, scenario_type) pairs with matching official tags
         placeholders = ",".join("?" for _ in target_scenario_types)
@@ -304,6 +323,11 @@ def extract_clips_from_db(
                 ego_poses=tuple(ego_poses),
                 surrounding_tracks=surrounding_tracks,
                 track_step_indices=track_step_indices,
+                map_version=map_version,
+                anchor_x_utm=x0,
+                anchor_y_utm=y0,
+                anchor_psi=psi0,
+                epsg=epsg_code,
             )
             clips.append(clip)
             counts_by_type[sc_type] = counts_by_type.get(sc_type, 0) + 1
