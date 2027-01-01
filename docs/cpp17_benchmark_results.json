@@ -1,0 +1,52 @@
+{
+  "omp_max_threads": 16,
+  "scaling_full_stack_ms": {
+    "N=1": {
+      "n_tubes": 5,
+      "single_thread_ms": {"layer1_p50": 0.0309, "layer2_p50": 0.0963, "layer3_p50": 0.1710, "total_p50": 0.3002, "total_p95": 0.3236},
+      "openmp_parallel_ms": {"layer1_p50": 0.0311, "layer2_p50": 0.0953, "layer3_p50": 0.1732, "total_p50": 0.3005, "total_p95": 0.3292}
+    },
+    "N=5": {
+      "n_tubes": 25,
+      "single_thread_ms": {"layer1_p50": 0.1586, "layer2_p50": 0.5450, "layer3_p50": 0.5915, "total_p50": 1.2959, "total_p95": 1.3207},
+      "openmp_parallel_ms": {"layer1_p50": 0.0479, "layer2_p50": 0.1521, "layer3_p50": 0.7257, "total_p50": 0.9276, "total_p95": 1.7380}
+    },
+    "N=10": {
+      "n_tubes": 50,
+      "single_thread_ms": {"layer1_p50": 0.3239, "layer2_p50": 1.0766, "layer3_p50": 1.0659, "total_p50": 2.4645, "total_p95": 3.2853},
+      "openmp_parallel_ms": {"layer1_p50": 0.0662, "layer2_p50": 0.2123, "layer3_p50": 1.3193, "total_p50": 1.5954, "total_p95": 1.7122}
+    },
+    "N=12": {
+      "n_tubes": 60,
+      "single_thread_ms": {"layer1_p50": 0.3865, "layer2_p50": 1.2890, "layer3_p50": 1.2609, "total_p50": 2.9435, "total_p95": 3.3191},
+      "openmp_parallel_ms": {"layer1_p50": 0.0683, "layer2_p50": 0.2135, "layer3_p50": 1.5547, "total_p50": 1.8349, "total_p95": 1.9317}
+    },
+    "N=20": {
+      "n_tubes": 100,
+      "single_thread_ms": {"layer1_p50": 0.6406, "layer2_p50": 2.0430, "layer3_p50": 2.0070, "total_p50": 4.6882, "total_p95": 4.7866},
+      "openmp_parallel_ms": {"layer1_p50": 0.4463, "layer2_p50": 0.4685, "layer3_p50": 2.4905, "total_p50": 3.6815, "total_p95": 11.9260}
+    }
+  },
+  "real_nuplan_24_scenes_replay": {
+    "single_thread": {
+      "n_scenes": 24,
+      "mean_occ_tubes": 44.6667,
+      "within_15ms_rate": 1.0000,
+      "within_100ms_rate": 1.0000,
+      "layer1_ms": {"p50": 0.2462, "p95": 0.3281, "max": 0.3302},
+      "layer2_ms": {"p50": 0.8421, "p95": 1.1388, "max": 1.1552},
+      "layer3_ms": {"p50": 1.4658, "p95": 2.2457, "max": 2.4156},
+      "total_ms": {"p50": 2.5113, "p95": 3.6228, "p99": 3.7714, "max": 3.8113}
+    },
+    "openmp_parallel": {
+      "n_scenes": 24,
+      "mean_occ_tubes": 44.6667,
+      "within_15ms_rate": 1.0000,
+      "within_100ms_rate": 1.0000,
+      "layer1_ms": {"p50": 0.0589, "p95": 0.2340, "max": 0.2982},
+      "layer2_ms": {"p50": 0.1783, "p95": 0.1862, "max": 0.1921},
+      "layer3_ms": {"p50": 1.7708, "p95": 2.6727, "max": 2.8515},
+      "total_ms": {"p50": 2.0133, "p95": 2.9176, "p99": 3.0508, "max": 3.0870}
+    }
+  }
+}
