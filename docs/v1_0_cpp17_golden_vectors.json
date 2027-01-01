@@ -1,0 +1,142 @@
+{
+  "schema_version": "v1.0",
+  "tolerance_recommendation": {
+    "atol": 1e-06,
+    "rtol": 1e-05
+  },
+  "layer1_imm": {
+    "inputs": [
+      {
+        "k": 0,
+        "x": 30.0,
+        "y": 5.625,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 1,
+        "x": 35.76,
+        "y": 5.275,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 2,
+        "x": 41.52,
+        "y": 4.925,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 3,
+        "x": 47.28,
+        "y": 4.575,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 4,
+        "x": 53.04,
+        "y": 4.225,
+        "vx": 18.0,
+        "vy": -1.1
+      }
+    ],
+    "mode_probabilities": {
+      "lane_keeping": 0.60385646,
+      "lane_change_left": 0.06461284,
+      "lane_change_right": 0.06743044,
+      "acceleration": 0.12272384,
+      "deceleration": 0.06957953,
+      "yielding": 0.07017453,
+      "unknown_ood": 0.00162236
+    },
+    "map_final_xy": [
+      110.382315,
+      4.34261
+    ]
+  },
+  "layer2_sat_and_occupancy": {
+    "sat_distance_m": 5.87855163,
+    "n_occ_tubes": 5,
+    "first_tube_t0_vertices": [
+      [
+        49.944388,
+        3.39853
+      ],
+      [
+        50.180617,
+        2.843897
+      ],
+      [
+        50.75092,
+        2.614162
+      ],
+      [
+        56.512079,
+        1.933558
+      ],
+      [
+        61.010112,
+        1.80052
+      ],
+      [
+        62.063765,
+        2.162218
+      ],
+      [
+        62.500202,
+        3.035433
+      ],
+      [
+        62.556374,
+        4.934603
+      ],
+      [
+        62.119936,
+        5.807818
+      ],
+      [
+        61.066284,
+        6.169516
+      ],
+      [
+        56.568251,
+        6.302553
+      ],
+      [
+        50.82914,
+        6.081293
+      ],
+      [
+        50.258838,
+        5.851554
+      ],
+      [
+        50.022613,
+        5.296919
+      ]
+    ]
+  },
+  "layer2_truck_kinematic_final": {
+    "x_tractor": 4.887753,
+    "y_tractor": 0.910286,
+    "psi_tractor": 0.368257,
+    "psi_trailer": 0.080361,
+    "gamma_rad": 0.287896
+  },
+  "layer2_truck_dynamic_72kmh_final": {
+    "x_tractor": 20.000685,
+    "y_tractor": 1.952878,
+    "psi_tractor": 0.034953,
+    "psi_trailer": 0.01066,
+    "vx": 20.0,
+    "ay_tractor": 0.83624,
+    "ay_trailer": 0.452797
+  },
+  "layer3_safety_arbitration": {
+    "action": "execute_nominal",
+    "mrm_triggered": false,
+    "healthy": true
+  }
+}

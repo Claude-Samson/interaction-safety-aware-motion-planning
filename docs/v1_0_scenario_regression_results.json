@@ -1,0 +1,184 @@
+{
+  "all_nine_passed": true,
+  "passed_count": 9,
+  "total_scenarios": 9,
+  "scenarios": [
+    {
+      "scenario_id": "S01",
+      "name": "highway_cut_in",
+      "passed": true,
+      "action": "execute_otmpc_corrected",
+      "mrm_triggered": false,
+      "layer1_ms": 11.022,
+      "layer2_ms": 13.947,
+      "layer3_ms": 47.427,
+      "total_ms": 72.397,
+      "min_clearance_m": 3.1555,
+      "n_minco_halfplanes": 80,
+      "reasons": [
+        "otmpc_braking_refinement_safe(decel=-5.50m/s^2)"
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "name": "lead_emergency_brake",
+      "passed": true,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "layer1_ms": 11.769,
+      "layer2_ms": 16.646,
+      "layer3_ms": 50.63,
+      "total_ms": 79.045,
+      "min_clearance_m": 0.0,
+      "n_minco_halfplanes": 75,
+      "reasons": [
+        "collision:SV_LEAD:deceleration(tractor@t=3.84s)"
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "name": "adjacent_parallel_safe",
+      "passed": true,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "layer1_ms": 9.346,
+      "layer2_ms": 2.682,
+      "layer3_ms": 2.987,
+      "total_ms": 15.014,
+      "min_clearance_m": 3.2815,
+      "n_minco_halfplanes": 16,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "name": "urban_intersection_curb_offtracking",
+      "passed": true,
+      "action": "execute_otmpc_corrected",
+      "mrm_triggered": false,
+      "layer1_ms": 0.0,
+      "layer2_ms": 0.001,
+      "layer3_ms": 11.648,
+      "total_ms": 11.649,
+      "min_clearance_m": 1000000.0,
+      "n_minco_halfplanes": 0,
+      "reasons": [
+        "otmpc_braking_refinement_safe(decel=-1.38m/s^2)"
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "name": "continuous_highway_curve_dry",
+      "passed": true,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "layer1_ms": 0.0,
+      "layer2_ms": 0.001,
+      "layer3_ms": 0.839,
+      "total_ms": 0.84,
+      "min_clearance_m": 1000000.0,
+      "n_minco_halfplanes": 0,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "name": "low_friction_curve_mu_0_30",
+      "passed": true,
+      "action": "execute_otmpc_corrected",
+      "mrm_triggered": false,
+      "layer1_ms": 0.0,
+      "layer2_ms": 0.001,
+      "layer3_ms": 4.424,
+      "total_ms": 4.424,
+      "min_clearance_m": 1000000.0,
+      "n_minco_halfplanes": 0,
+      "reasons": [
+        "otmpc_braking_refinement_safe(decel=-0.63m/s^2)"
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "name": "nn_imm_disagreement_risk_union",
+      "passed": true,
+      "action": "execute_otmpc_corrected",
+      "mrm_triggered": false,
+      "layer1_ms": 12.204,
+      "layer2_ms": 2.757,
+      "layer3_ms": 7.876,
+      "total_ms": 22.837,
+      "min_clearance_m": 0.923,
+      "n_minco_halfplanes": 16,
+      "reasons": [
+        "otmpc_braking_refinement_safe(decel=-1.38m/s^2)"
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "name": "expired_prediction_fail_closed",
+      "passed": true,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "layer1_ms": 9.346,
+      "layer2_ms": 0.715,
+      "layer3_ms": 2.884,
+      "total_ms": 12.945,
+      "min_clearance_m": null,
+      "n_minco_halfplanes": 0,
+      "reasons": [
+        "expired_prediction:SV_PAR",
+        "missing_otmpc_result"
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "name": "runtime_deadline_timeout_100ms",
+      "passed": true,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "layer1_ms": 9.346,
+      "layer2_ms": 2.834,
+      "layer3_ms": 5.773,
+      "total_ms": 17.952,
+      "min_clearance_m": 3.2815,
+      "n_minco_halfplanes": 16,
+      "reasons": [
+        "deadline_exceeded:135.00ms>100.0ms"
+      ]
+    }
+  ],
+  "end_to_end_latency_ms": {
+    "p50": 15.014,
+    "p95": 76.386,
+    "p99": 78.513,
+    "max": 79.045
+  },
+  "broadphase_optimized_layer2_scaling_ms": {
+    "N=1": {
+      "n_tubes": 5,
+      "occ_build_ms": 15.607,
+      "safety_eval_ms": 6.247,
+      "total_layer2_ms": 21.854
+    },
+    "N=5": {
+      "n_tubes": 25,
+      "occ_build_ms": 73.195,
+      "safety_eval_ms": 21.851,
+      "total_layer2_ms": 95.046
+    },
+    "N=10": {
+      "n_tubes": 50,
+      "occ_build_ms": 133.593,
+      "safety_eval_ms": 40.136,
+      "total_layer2_ms": 173.729
+    },
+    "N=20": {
+      "n_tubes": 100,
+      "occ_build_ms": 260.449,
+      "safety_eval_ms": 80.29,
+      "total_layer2_ms": 340.739
+    }
+  }
+}
