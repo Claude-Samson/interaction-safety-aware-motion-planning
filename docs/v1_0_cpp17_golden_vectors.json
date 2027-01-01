@@ -1,5 +1,12 @@
 {
-  "schema_version": "v1.0",
+  "schema_version": "v1.0-passenger-car",
+  "vehicle_profile": {
+    "calibration_source": "passenger_car_reference_config",
+    "length_m": 4.8,
+    "width_m": 1.9,
+    "wheelbase_m": 2.85,
+    "mass_kg": 1850.0
+  },
   "tolerance_recommendation": {
     "atol": 1e-06,
     "rtol": 1e-05
@@ -22,7 +29,7 @@
       },
       {
         "k": 2,
-        "x": 41.52,
+        "x": 41.519999999999996,
         "y": 4.925,
         "vx": 18.0,
         "vy": -1.1
@@ -43,96 +50,92 @@
       }
     ],
     "mode_probabilities": {
-      "lane_keeping": 0.60385646,
-      "lane_change_left": 0.06461284,
-      "lane_change_right": 0.06743044,
-      "acceleration": 0.12272384,
-      "deceleration": 0.06957953,
-      "yielding": 0.07017453,
-      "unknown_ood": 0.00162236
+      "lane_keeping": 0.59910441,
+      "lane_change_left": 0.06476289,
+      "lane_change_right": 0.06784763,
+      "acceleration": 0.117667,
+      "deceleration": 0.07273501,
+      "yielding": 0.07625099,
+      "unknown_ood": 0.00163206
     },
     "map_final_xy": [
-      110.382315,
-      4.34261
+      110.607536,
+      4.373129
     ]
   },
   "layer2_sat_and_occupancy": {
-    "sat_distance_m": 5.87855163,
+    "sat_distance_m": 4.24898307,
     "n_occ_tubes": 5,
     "first_tube_t0_vertices": [
       [
-        49.944388,
-        3.39853
+        49.947113,
+        3.398828
       ],
       [
-        50.180617,
-        2.843897
+        50.183343,
+        2.844193
       ],
       [
-        50.75092,
-        2.614162
+        50.753648,
+        2.614458
       ],
       [
-        56.512079,
-        1.933558
+        56.522689,
+        1.940651
       ],
       [
-        61.010112,
-        1.80052
+        61.020881,
+        1.813115
       ],
       [
-        62.063765,
-        2.162218
+        62.074558,
+        2.174816
       ],
       [
-        62.500202,
-        3.035433
+        62.511008,
+        3.048047
       ],
       [
-        62.556374,
-        4.934603
+        62.564856,
+        4.947284
       ],
       [
-        62.119936,
-        5.807818
+        62.128412,
+        5.820518
       ],
       [
-        61.066284,
-        6.169516
+        61.074737,
+        6.182226
       ],
       [
-        56.568251,
-        6.302553
+        56.576545,
+        6.309762
       ],
       [
-        50.82914,
-        6.081293
+        50.82957,
+        6.081689
       ],
       [
-        50.258838,
-        5.851554
+        50.259267,
+        5.851948
       ],
       [
-        50.022613,
-        5.296919
+        50.023043,
+        5.29731
       ]
     ]
   },
-  "layer2_truck_kinematic_final": {
-    "x_tractor": 4.887753,
-    "y_tractor": 0.910286,
-    "psi_tractor": 0.368257,
-    "psi_trailer": 0.080361,
-    "gamma_rad": 0.287896
+  "layer2_ego_kinematic_final": {
+    "x": 5.715174,
+    "y": 1.574223,
+    "psi": 0.537562
   },
-  "layer2_truck_dynamic_72kmh_final": {
-    "x_tractor": 20.000685,
-    "y_tractor": 1.952878,
-    "psi_tractor": 0.034953,
-    "psi_trailer": 0.01066,
-    "vx": 20.0,
-    "ay_tractor": 0.83624,
-    "ay_trailer": 0.452797
+  "layer2_ego_dynamic_100kmh_final": {
+    "x": 27.7771,
+    "y": 2.237379,
+    "psi": 0.054219,
+    "vx": 27.78,
+    "ay": 1.776174
   },
   "layer3_safety_arbitration": {
     "action": "execute_nominal",

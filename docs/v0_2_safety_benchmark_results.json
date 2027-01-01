@@ -1,87 +1,82 @@
 {
-  "truck_config_summary": {
-    "calibration_source": "engineering_reference_pending_oem",
-    "gross_mass_kg": 49000.0,
-    "tractor_length_m": 7.5,
-    "trailer_length_m": 13.0,
-    "overall_straight_length_m": 16.849999999999998,
-    "width_m": 2.55
+  "ego_config_summary": {
+    "calibration_source": "passenger_car_reference_config",
+    "mass_kg": 1850.0,
+    "length_m": 4.8,
+    "width_m": 1.9,
+    "wheelbase_m": 2.85,
+    "max_speed_mps": 33.33
   },
   "bimodal_topology_vs_aabb": {
     "n_tubes": 2.0,
-    "multimodal_area_m2": 133.2665,
-    "single_aabb_area_m2": 185.4733,
-    "aabb_inflation_ratio": 1.3917
+    "multimodal_area_m2": 138.4679,
+    "single_aabb_area_m2": 134.2429,
+    "aabb_inflation_ratio": 0.9695
   },
   "urban_90deg_turn": {
-    "max_offtracking_m": 3.0115,
-    "max_tail_swingout_m": 0.393,
-    "max_tractor_frame_trailer_excursion_m": 7.1711,
-    "max_articulation_deg": 40.557,
-    "trailer_rear_overhang_m": 3.3,
+    "max_front_overhang_swing_m": 0.8452,
+    "max_rear_overhang_swing_m": 0.1102,
+    "max_steer_deg": 20.054,
+    "min_rear_axle_turn_radius_m": 7.808,
     "curb_intruded": true,
-    "tractor_intruded": false,
-    "trailer_intruded": true
+    "max_intrusion_depth_m": 0.05
   },
-  "highway_72kmh_curve_dynamics": {
+  "highway_100kmh_curve_dynamics": {
     "dry_mu_0_85": {
       "feasible": true,
-      "max_ay_tractor_mps2": 2.2464,
-      "max_ay_trailer_mps2": 2.173,
-      "ay_limit_mps2": 3.7523,
-      "min_stopping_distance_m": 43.364
+      "max_ay_mps2": 2.4965,
+      "ay_limit_mps2": 5.4182,
+      "min_stopping_distance_m": 55.601
     },
     "low_friction_mu_0_30": {
       "feasible": false,
-      "max_ay_tractor_mps2": 2.2285,
-      "max_ay_trailer_mps2": 2.0984,
-      "ay_limit_mps2": 1.3244,
-      "min_stopping_distance_m": 86.95,
+      "max_ay_mps2": 2.3099,
+      "ay_limit_mps2": 1.9123,
+      "min_stopping_distance_m": 149.897,
       "violations": [
-        "tractor_ay_exceeded:2.23>1.32m/s^2(mu=0.30)",
-        "trailer_ay_exceeded:2.10>1.32m/s^2(mu=0.30)"
+        "ego_ay_exceeded:2.31>1.91m/s^2(mu=0.30)"
       ]
     }
   },
-  "highway_70kmh_cutin_safety": {
+  "highway_100kmh_cutin_safety": {
     "is_safe": false,
     "any_collision": true,
     "earliest_conflict_time_s": 0.96,
     "min_clearance_m": 0.0,
-    "recommended_max_speed_mps": 1.677,
+    "recommended_max_speed_mps": 3.038,
     "n_mode_tubes": 5,
     "failure_reasons": [
-      "collision:SV_CUTIN:lane_keeping(tractor@t=0.96s)",
-      "collision:SV_CUTIN:acceleration(tractor@t=0.96s)",
-      "collision:SV_CUTIN:yielding(tractor@t=0.96s)",
-      "collision:SV_CUTIN:deceleration(tractor@t=0.96s)",
-      "collision:SV_CUTIN:lane_change_left(tractor@t=0.96s)"
+      "collision:SV_CUTIN:lane_keeping(@t=1.28s)",
+      "collision:SV_CUTIN:acceleration(@t=1.28s)",
+      "collision:SV_CUTIN:deceleration(@t=0.96s)",
+      "collision:SV_CUTIN:lane_change_left(@t=1.28s)",
+      "collision:SV_CUTIN:yielding(@t=0.96s)"
     ]
   },
   "multi_agent_scaling_ms": {
     "N=1": {
       "n_tubes": 2,
-      "occ_build_ms": 9.738,
-      "safety_eval_ms": 59.223,
-      "total_layer2_ms": 68.961
+      "occ_build_ms": 5.141,
+      "safety_eval_ms": 1.821,
+      "total_layer2_ms": 6.961
     },
     "N=5": {
       "n_tubes": 10,
-      "occ_build_ms": 45.739,
-      "safety_eval_ms": 291.805,
-      "total_layer2_ms": 337.545
+      "occ_build_ms": 26.183,
+      "safety_eval_ms": 8.724,
+      "total_layer2_ms": 34.906
     },
     "N=10": {
       "n_tubes": 20,
-      "occ_build_ms": 88.504,
-      "safety_eval_ms": 570.864,
-      "total_layer2_ms": 659.368
+      "occ_build_ms": 49.365,
+      "safety_eval_ms": 16.096,
+      "total_layer2_ms": 65.461
     },
     "N=20": {
       "n_tubes": 40,
-      "occ_build_ms": 176.398,
-      "safety_eval_ms": 1108.171,
-      "total_layer2_ms": 1284.569
+      "occ_build_ms": 96.111,
+      "safety_eval_ms": 31.807,
+      "total_layer2_ms": 127.918
     }
   }
 }
