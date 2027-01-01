@@ -1,0 +1,398 @@
+{
+  "runs": {
+    "run_A_author_original": {
+      "manifest": {
+        "passed": true,
+        "seed": null,
+        "notebook_ok": true,
+        "total_wall_seconds": 127.69200478900166,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": null,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "48f4859b04af12c8d18b181b56038e210c3a64d7e10367abd8cb852f35875761"
+          },
+          "n_solver_calls": 1265,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 20735.836249004933,
+        "mean_ms": 209.45289140409022,
+        "p50_ms": 191.73756999953184,
+        "p95_ms": 278.9830564914155,
+        "p99_ms": 284.4217237879638,
+        "max_ms": 291.7716649972135,
+        "min_ms": 161.6886450065067
+      }
+    },
+    "run_B_seed42_r1": {
+      "manifest": {
+        "passed": true,
+        "seed": 42,
+        "notebook_ok": true,
+        "total_wall_seconds": 125.26202289199864,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": 42,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "381d76692962943c5cda3883c7cc6671ee52f58e024fbbb06851289f8cfa4f84"
+          },
+          "n_solver_calls": 1265,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 17564.27906200406,
+        "mean_ms": 177.41696022226324,
+        "p50_ms": 172.4840300012147,
+        "p95_ms": 220.3819309012033,
+        "p99_ms": 236.57702107302606,
+        "max_ms": 250.40394300594926,
+        "min_ms": 141.52242500858847
+      }
+    },
+    "run_B_seed42_r2": {
+      "manifest": {
+        "passed": true,
+        "seed": 42,
+        "notebook_ok": true,
+        "total_wall_seconds": 122.51906835500267,
+        "linear_solver": "mumps (ma57 option removed per README fallback; verified unavailable in G0-1)",
+        "hook_meta": {
+          "linear_solver_removed_ma57": true,
+          "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+          "seed": 42,
+          "rng_before": {
+            "bit_generator": "MT19937",
+            "pos": 623,
+            "has_gauss": 0,
+            "cached_gaussian": 0.0,
+            "state_sha256": "34c39e75caa325c2ce04eabe3cce2374e674a591e6be5df446311e5fe14905d3"
+          },
+          "n_solver_calls": 1265,
+          "n_steps_started": 99,
+          "n_steps_ended": 99,
+          "code_cell_count": 9,
+          "hook_errors": []
+        }
+      },
+      "solver": {
+        "total_calls": 1265,
+        "status_counts": {
+          "Solve_Succeeded": 1222,
+          "Infeasible_Problem_Detected": 43
+        },
+        "source_counts": {
+          "Initialization_EV": 1,
+          "IAIMM_KF.ProjectSpeed": 964,
+          "ISA_MPC.ProjectSpeed": 201,
+          "ISA_MPC.MT_MPC": 99
+        },
+        "success_count": 1222,
+        "n_failures": 43
+      },
+      "timing": {
+        "n_steps": 99,
+        "steps_recorded": 99,
+        "total_ms": 18326.960408012383,
+        "mean_ms": 185.1208122021453,
+        "p50_ms": 176.27182099386118,
+        "p95_ms": 240.08399230369832,
+        "p99_ms": 253.30323858244807,
+        "max_ms": 258.0208400031552,
+        "min_ms": 149.54992399725597
+      }
+    }
+  },
+  "comparisons": {
+    "B1_vs_B2": {
+      "npy": {
+        "t.npy": {
+          "path": "t.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "State_EV_LOC.npy": {
+          "path": "State_EV_LOC.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "Ref_Speed_EV.npy": {
+          "path": "Ref_Speed_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Lane_EV.npy": {
+          "path": "Ref_Lane_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Speed_SV4.npy": {
+          "path": "Ref_Speed_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Lane_SV4.npy": {
+          "path": "Ref_Lane_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "State_SV4.npy": {
+          "path": "State_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        }
+      },
+      "npy_all_exact_equal": true,
+      "diagnostics": {
+        "MU": {
+          "path": "MU",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "M": {
+          "path": "M",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State": {
+          "path": "X_State",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Pre": {
+          "path": "X_Pre",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_Var": {
+          "path": "X_Var",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Y_Var": {
+          "path": "Y_Var",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "OCC_SV": {
+          "path": "OCC_SV",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Control_EV": {
+          "path": "Control_EV",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Prio_List": {
+          "path": "Prio_List",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Ref_Speed_All": {
+          "path": "Ref_Speed_All",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        }
+      },
+      "diagnostics_all_exact_equal": true,
+      "solver_summary_equal": true
+    },
+    "A_vs_B1": {
+      "npy": {
+        "t.npy": {
+          "path": "t.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        },
+        "State_EV_LOC.npy": {
+          "path": "State_EV_LOC.npy",
+          "equal": false,
+          "max_abs_diff": 0.025841156784053965,
+          "n_mismatch": 784,
+          "type": "array"
+        },
+        "Ref_Speed_EV.npy": {
+          "path": "Ref_Speed_EV.npy",
+          "equal": false,
+          "max_abs_diff": 0.15008767694439307,
+          "n_mismatch": 99,
+          "type": "object_array"
+        },
+        "Ref_Lane_EV.npy": {
+          "path": "Ref_Lane_EV.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Speed_SV4.npy": {
+          "path": "Ref_Speed_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "Ref_Lane_SV4.npy": {
+          "path": "Ref_Lane_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "object_array"
+        },
+        "State_SV4.npy": {
+          "path": "State_SV4.npy",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch": 0,
+          "type": "array"
+        }
+      },
+      "npy_all_exact_equal": false,
+      "diagnostics": {
+        "MU": {
+          "path": "MU",
+          "equal": false,
+          "max_abs_diff": 0.005520798138079042,
+          "n_mismatch_parts": 99
+        },
+        "M": {
+          "path": "M",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "X_State": {
+          "path": "X_State",
+          "equal": false,
+          "max_abs_diff": 0.025841156784053965,
+          "n_mismatch_parts": 98
+        },
+        "X_Pre": {
+          "path": "X_Pre",
+          "equal": false,
+          "max_abs_diff": 0.3595370564407858,
+          "n_mismatch_parts": 99
+        },
+        "X_Var": {
+          "path": "X_Var",
+          "equal": false,
+          "max_abs_diff": 781.8581355809331,
+          "n_mismatch_parts": 99
+        },
+        "Y_Var": {
+          "path": "Y_Var",
+          "equal": false,
+          "max_abs_diff": 0.3645055281355974,
+          "n_mismatch_parts": 99
+        },
+        "OCC_SV": {
+          "path": "OCC_SV",
+          "equal": false,
+          "max_abs_diff": 2.4588654086337556,
+          "n_mismatch_parts": 99
+        },
+        "Control_EV": {
+          "path": "Control_EV",
+          "equal": false,
+          "max_abs_diff": 0.2194455048862895,
+          "n_mismatch_parts": 99
+        },
+        "Prio_List": {
+          "path": "Prio_List",
+          "equal": true,
+          "max_abs_diff": 0.0,
+          "n_mismatch_parts": 0
+        },
+        "Ref_Speed_All": {
+          "path": "Ref_Speed_All",
+          "equal": false,
+          "max_abs_diff": 0.5542365273329635,
+          "n_mismatch_parts": 99
+        }
+      },
+      "diagnostics_all_exact_equal": false,
+      "solver_summary_equal": true
+    }
+  }
+}

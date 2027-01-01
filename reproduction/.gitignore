@@ -1,0 +1,13 @@
+# Ignore bulky working copies and generated binaries
+**/workdir/
+**/outputs/
+**/figures/*.mp4
+**/executed_notebook.ipynb
+**/execution.log
+# temporary completion markers and runner stdout logs
+**/.wave*_done.json
+**/*_stdout.log
+**/*_stdout.json
+# Python caches
+**/__pycache__/
+*.pyc

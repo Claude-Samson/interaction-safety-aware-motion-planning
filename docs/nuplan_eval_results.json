@@ -1,0 +1,591 @@
+{
+  "dataset": "nuplan-v1.1_mini",
+  "vehicle_profile": "L4_passenger_car_4.8m_1850kg",
+  "n_clips_evaluated": 24,
+  "n_surrounding_agent_trajectories": 215,
+  "layer1_four_way_ablation": {
+    "1_nn_only": {
+      "n_agent_evals": 215,
+      "minADE_m": 5.0137,
+      "minFDE_m": 7.0232,
+      "MAP_ADE_m": 5.0137,
+      "MAP_FDE_m": 7.0232,
+      "NLL": 7.763,
+      "GT_coverage_rate": 0.6698,
+      "false_safe_rate": 0.3302,
+      "disagreement_rate": 0.0,
+      "brier_score": 0.0744,
+      "ECE": 0.0
+    },
+    "2_bayesian_imm_only": {
+      "n_agent_evals": 215,
+      "minADE_m": 2.0434,
+      "minFDE_m": 4.3224,
+      "MAP_ADE_m": 2.8528,
+      "MAP_FDE_m": 6.2571,
+      "NLL": 3.9162,
+      "GT_coverage_rate": 0.9159,
+      "false_safe_rate": 0.0841,
+      "disagreement_rate": 0.0,
+      "brier_score": 1.1692,
+      "ECE": 0.5331
+    },
+    "3_nn_plus_imm_fallback": {
+      "n_agent_evals": 215,
+      "minADE_m": 1.5021,
+      "minFDE_m": 3.7276,
+      "MAP_ADE_m": 1.5493,
+      "MAP_FDE_m": 3.8405,
+      "NLL": 4.328,
+      "GT_coverage_rate": 0.7438,
+      "false_safe_rate": 0.2562,
+      "disagreement_rate": 0.1163,
+      "brier_score": 0.0854,
+      "ECE": 0.0397
+    },
+    "4_nn_imm_reachable": {
+      "n_agent_evals": 215,
+      "minADE_m": 1.5021,
+      "minFDE_m": 3.7276,
+      "MAP_ADE_m": 1.5493,
+      "MAP_FDE_m": 3.8405,
+      "NLL": 4.328,
+      "GT_coverage_rate": 0.7438,
+      "false_safe_rate": 0.2562,
+      "disagreement_rate": 0.1163,
+      "brier_score": 0.0854,
+      "ECE": 0.0397
+    }
+  },
+  "false_safe_rate_by_scenario_type": {
+    "following_lane_with_slow_lead": {
+      "1_nn_only": 0.3596,
+      "2_bayesian_imm_only": 0.0241,
+      "3_nn_plus_imm_fallback": 0.307,
+      "4_nn_imm_reachable": 0.307
+    },
+    "high_magnitude_speed": {
+      "1_nn_only": 0.331,
+      "2_bayesian_imm_only": 0.0463,
+      "3_nn_plus_imm_fallback": 0.2685,
+      "4_nn_imm_reachable": 0.2685
+    },
+    "medium_magnitude_speed": {
+      "1_nn_only": 0.2765,
+      "2_bayesian_imm_only": 0.0871,
+      "3_nn_plus_imm_fallback": 0.1705,
+      "4_nn_imm_reachable": 0.1705
+    },
+    "near_high_speed_vehicle": {
+      "1_nn_only": 0.2415,
+      "2_bayesian_imm_only": 0.1389,
+      "3_nn_plus_imm_fallback": 0.1966,
+      "4_nn_imm_reachable": 0.1966
+    },
+    "near_long_vehicle": {
+      "1_nn_only": 0.3561,
+      "2_bayesian_imm_only": 0.0985,
+      "3_nn_plus_imm_fallback": 0.2955,
+      "4_nn_imm_reachable": 0.2955
+    },
+    "traversing_intersection": {
+      "1_nn_only": 0.3865,
+      "2_bayesian_imm_only": 0.1046,
+      "3_nn_plus_imm_fallback": 0.2677,
+      "4_nn_imm_reachable": 0.2677
+    }
+  },
+  "layer2_3_planning_summary": {
+    "action_counts": {
+      "trigger_mrm_decel_in_lane": 19,
+      "execute_nominal": 5
+    },
+    "within_100ms_rate": 0.2083,
+    "mean_agents_per_scene": 8.96,
+    "mean_occ_tubes_per_scene": 16.67,
+    "latency_ms": {
+      "layer1": {
+        "p50": 87.385,
+        "p95": 121.061,
+        "p99": 129.856,
+        "max": 132.062
+      },
+      "layer2": {
+        "p50": 36.684,
+        "p95": 71.542,
+        "p99": 95.703,
+        "max": 102.801
+      },
+      "layer3": {
+        "p50": 54.436,
+        "p95": 129.417,
+        "p99": 140.827,
+        "max": 142.785
+      },
+      "total": {
+        "p50": 172.827,
+        "p95": 319.727,
+        "p99": 366.387,
+        "max": 377.648
+      }
+    }
+  },
+  "scenes": [
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_high_magnitude_speed_03665d73",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "high_magnitude_speed",
+      "ego_speed_mps": 9.65,
+      "n_agents": 7,
+      "n_occ_tubes": 16,
+      "n_minco_halfplanes": 145,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 62.047,
+      "layer2_ms": 36.653,
+      "layer3_ms": 59.73,
+      "total_ms": 158.431,
+      "reasons": [
+        "deadline_exceeded:156.91ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_high_magnitude_speed_0d5490bc",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "high_magnitude_speed",
+      "ego_speed_mps": 10.42,
+      "n_agents": 5,
+      "n_occ_tubes": 5,
+      "n_minco_halfplanes": 41,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "min_clearance_m": 3.0438,
+      "layer1_ms": 40.289,
+      "layer2_ms": 11.137,
+      "layer3_ms": 4.19,
+      "total_ms": 55.615,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_medium_magnitude_speed_0b1cb291",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "medium_magnitude_speed",
+      "ego_speed_mps": 3.02,
+      "n_agents": 8,
+      "n_occ_tubes": 16,
+      "n_minco_halfplanes": 183,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 70.124,
+      "layer2_ms": 36.716,
+      "layer3_ms": 79.271,
+      "total_ms": 186.111,
+      "reasons": [
+        "deadline_exceeded:184.69ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_medium_magnitude_speed_1b88b268",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "medium_magnitude_speed",
+      "ego_speed_mps": 13.24,
+      "n_agents": 9,
+      "n_occ_tubes": 9,
+      "n_minco_halfplanes": 104,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 2.9819,
+      "layer1_ms": 73.813,
+      "layer2_ms": 19.674,
+      "layer3_ms": 8.918,
+      "total_ms": 102.405,
+      "reasons": [
+        "deadline_exceeded:100.70ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_near_high_speed_vehicle_27fde406",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "near_high_speed_vehicle",
+      "ego_speed_mps": 1.17,
+      "n_agents": 9,
+      "n_occ_tubes": 23,
+      "n_minco_halfplanes": 227,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 3.4806,
+      "layer1_ms": 81.567,
+      "layer2_ms": 51.691,
+      "layer3_ms": 18.155,
+      "total_ms": 151.413,
+      "reasons": [
+        "deadline_exceeded:149.95ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_near_high_speed_vehicle_33e02a9f",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "near_high_speed_vehicle",
+      "ego_speed_mps": 9.23,
+      "n_agents": 9,
+      "n_occ_tubes": 14,
+      "n_minco_halfplanes": 143,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 78.29,
+      "layer2_ms": 31.605,
+      "layer3_ms": 55.756,
+      "total_ms": 165.651,
+      "reasons": [
+        "deadline_exceeded:164.04ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_traversing_intersection_1e79db93",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "traversing_intersection",
+      "ego_speed_mps": 10.43,
+      "n_agents": 11,
+      "n_occ_tubes": 27,
+      "n_minco_halfplanes": 249,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 97.788,
+      "layer2_ms": 69.274,
+      "layer3_ms": 101.885,
+      "total_ms": 268.947,
+      "reasons": [
+        "deadline_exceeded:267.35ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.00.38_veh-35_01008_01518_traversing_intersection_5c44dcdd",
+      "db_name": "2021.05.12.22.00.38_veh-35_01008_01518.db",
+      "scenario_type": "traversing_intersection",
+      "ego_speed_mps": 7.66,
+      "n_agents": 12,
+      "n_occ_tubes": 41,
+      "n_minco_halfplanes": 339,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 132.062,
+      "layer2_ms": 102.801,
+      "layer3_ms": 142.785,
+      "total_ms": 377.648,
+      "reasons": [
+        "deadline_exceeded:376.09ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_following_lane_with_slow_lead_3343add3",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "following_lane_with_slow_lead",
+      "ego_speed_mps": 1.13,
+      "n_agents": 12,
+      "n_occ_tubes": 12,
+      "n_minco_halfplanes": 156,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 99.694,
+      "layer2_ms": 27.092,
+      "layer3_ms": 49.69,
+      "total_ms": 176.475,
+      "reasons": [
+        "deadline_exceeded:175.03ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_following_lane_with_slow_lead_7ad01362",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "following_lane_with_slow_lead",
+      "ego_speed_mps": 2.83,
+      "n_agents": 12,
+      "n_occ_tubes": 17,
+      "n_minco_halfplanes": 218,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 104.319,
+      "layer2_ms": 38.19,
+      "layer3_ms": 62.691,
+      "total_ms": 205.2,
+      "reasons": [
+        "deadline_exceeded:203.74ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_high_magnitude_speed_2f237f64",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "high_magnitude_speed",
+      "ego_speed_mps": 5.68,
+      "n_agents": 12,
+      "n_occ_tubes": 20,
+      "n_minco_halfplanes": 253,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 2.1269,
+      "layer1_ms": 104.164,
+      "layer2_ms": 45.642,
+      "layer3_ms": 19.373,
+      "total_ms": 169.18,
+      "reasons": [
+        "deadline_exceeded:167.57ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_high_magnitude_speed_3da695a4",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "high_magnitude_speed",
+      "ego_speed_mps": 11.13,
+      "n_agents": 12,
+      "n_occ_tubes": 17,
+      "n_minco_halfplanes": 160,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 108.069,
+      "layer2_ms": 39.127,
+      "layer3_ms": 61.116,
+      "total_ms": 208.311,
+      "reasons": [
+        "deadline_exceeded:206.74ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_medium_magnitude_speed_13ed16b8",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "medium_magnitude_speed",
+      "ego_speed_mps": 2.25,
+      "n_agents": 2,
+      "n_occ_tubes": 7,
+      "n_minco_halfplanes": 91,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "min_clearance_m": 2.6852,
+      "layer1_ms": 20.106,
+      "layer2_ms": 16.133,
+      "layer3_ms": 7.05,
+      "total_ms": 43.288,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_medium_magnitude_speed_3f5ce60d",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "medium_magnitude_speed",
+      "ego_speed_mps": 2.64,
+      "n_agents": 3,
+      "n_occ_tubes": 17,
+      "n_minco_halfplanes": 136,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "min_clearance_m": 18.6831,
+      "layer1_ms": 40.43,
+      "layer2_ms": 44.55,
+      "layer3_ms": 14.582,
+      "total_ms": 99.561,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_near_high_speed_vehicle_7aa9db9d",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "near_high_speed_vehicle",
+      "ego_speed_mps": 10.56,
+      "n_agents": 12,
+      "n_occ_tubes": 24,
+      "n_minco_halfplanes": 227,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 113.075,
+      "layer2_ms": 54.907,
+      "layer3_ms": 89.221,
+      "total_ms": 257.204,
+      "reasons": [
+        "deadline_exceeded:255.60ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_near_high_speed_vehicle_8f71a085",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "near_high_speed_vehicle",
+      "ego_speed_mps": 11.34,
+      "n_agents": 9,
+      "n_occ_tubes": 24,
+      "n_minco_halfplanes": 206,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 93.203,
+      "layer2_ms": 59.782,
+      "layer3_ms": 81.703,
+      "total_ms": 234.689,
+      "reasons": [
+        "deadline_exceeded:233.14ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_near_long_vehicle_ccf4d7d1",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "near_long_vehicle",
+      "ego_speed_mps": 1.01,
+      "n_agents": 2,
+      "n_occ_tubes": 7,
+      "n_minco_halfplanes": 13,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "min_clearance_m": 1.0389,
+      "layer1_ms": 23.837,
+      "layer2_ms": 18.262,
+      "layer3_ms": 6.92,
+      "total_ms": 49.018,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_near_long_vehicle_d7948538",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "near_long_vehicle",
+      "ego_speed_mps": 2.04,
+      "n_agents": 12,
+      "n_occ_tubes": 12,
+      "n_minco_halfplanes": 156,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 104.184,
+      "layer2_ms": 25.716,
+      "layer3_ms": 46.702,
+      "total_ms": 176.602,
+      "reasons": [
+        "deadline_exceeded:175.12ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_traversing_intersection_3ea93486",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "traversing_intersection",
+      "ego_speed_mps": 1.77,
+      "n_agents": 12,
+      "n_occ_tubes": 16,
+      "n_minco_halfplanes": 208,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 106.272,
+      "layer2_ms": 37.369,
+      "layer3_ms": 69.304,
+      "total_ms": 212.945,
+      "reasons": [
+        "deadline_exceeded:211.51ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.22.28.35_veh-35_00620_01164_traversing_intersection_4ab1e515",
+      "db_name": "2021.05.12.22.28.35_veh-35_00620_01164.db",
+      "scenario_type": "traversing_intersection",
+      "ego_speed_mps": 10.32,
+      "n_agents": 12,
+      "n_occ_tubes": 12,
+      "n_minco_halfplanes": 128,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 103.539,
+      "layer2_ms": 25.403,
+      "layer3_ms": 53.235,
+      "total_ms": 182.177,
+      "reasons": [
+        "deadline_exceeded:180.55ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.23.36.44_veh-35_00152_00504_following_lane_with_slow_lead_b9d28b58",
+      "db_name": "2021.05.12.23.36.44_veh-35_00152_00504.db",
+      "scenario_type": "following_lane_with_slow_lead",
+      "ego_speed_mps": 3.29,
+      "n_agents": 8,
+      "n_occ_tubes": 12,
+      "n_minco_halfplanes": 131,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 68.368,
+      "layer2_ms": 27.452,
+      "layer3_ms": 55.637,
+      "total_ms": 151.457,
+      "reasons": [
+        "deadline_exceeded:149.97ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.23.36.44_veh-35_00152_00504_near_long_vehicle_4eb6adf4",
+      "db_name": "2021.05.12.23.36.44_veh-35_00152_00504.db",
+      "scenario_type": "near_long_vehicle",
+      "ego_speed_mps": 6.87,
+      "n_agents": 12,
+      "n_occ_tubes": 31,
+      "n_minco_halfplanes": 368,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 122.471,
+      "layer2_ms": 71.942,
+      "layer3_ms": 134.275,
+      "total_ms": 328.688,
+      "reasons": [
+        "deadline_exceeded:327.26ms>100.0ms"
+      ]
+    },
+    {
+      "clip_id": "2021.05.12.23.36.44_veh-35_00152_00504_near_long_vehicle_6468f11d",
+      "db_name": "2021.05.12.23.36.44_veh-35_00152_00504.db",
+      "scenario_type": "near_long_vehicle",
+      "ego_speed_mps": 12.54,
+      "n_agents": 7,
+      "n_occ_tubes": 11,
+      "n_minco_halfplanes": 106,
+      "action": "execute_nominal",
+      "mrm_triggered": false,
+      "min_clearance_m": 2.6533,
+      "layer1_ms": 59.717,
+      "layer2_ms": 25.393,
+      "layer3_ms": 8.462,
+      "total_ms": 93.573,
+      "reasons": [
+        "nominal_trajectory_safe"
+      ]
+    },
+    {
+      "clip_id": "2021.05.25.14.16.10_veh-35_01690_02183_following_lane_with_slow_lead_7f1c6d3c",
+      "db_name": "2021.05.25.14.16.10_veh-35_01690_02183.db",
+      "scenario_type": "following_lane_with_slow_lead",
+      "ego_speed_mps": 11.76,
+      "n_agents": 6,
+      "n_occ_tubes": 10,
+      "n_minco_halfplanes": 117,
+      "action": "trigger_mrm_decel_in_lane",
+      "mrm_triggered": true,
+      "min_clearance_m": 0.0,
+      "layer1_ms": 51.052,
+      "layer2_ms": 23.279,
+      "layer3_ms": 53.228,
+      "total_ms": 127.558,
+      "reasons": [
+        "deadline_exceeded:125.92ms>100.0ms"
+      ]
+    }
+  ]
+}

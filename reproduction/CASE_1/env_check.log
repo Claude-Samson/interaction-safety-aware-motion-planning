@@ -1,0 +1,52 @@
+== python ==
+3.10.12 | packaged by conda-forge | (main, Jun 23 2023, 22:40:32) [GCC 12.3.0]
+executable: /home/xfyai/miniforge3/envs/isa-mpc-py310/bin/python
+== platform ==
+Linux-6.8.0-134-generic-x86_64-with-glibc2.39
+CPU: x86_64
+nproc: 16
+== ffmpeg ==
+ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers
+== imports ==
+numpy 1.26.4
+scipy 1.15.3
+matplotlib 3.10.9
+casadi 3.8.2
+skimage 0.21.0
+nbclient 0.11.0
+nbconvert 7.17.2
+ipykernel 7.3.0
+skimage.measure.find_contours OK
+== Model_Parameters.mat ==
+top-level keys: ['Model_Parameters']
+Model_Parameters fields: ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6']
+  m0 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('K_set_lat', 'O'), ('std_y', 'O')]
+  m1 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('K_set_lat', 'O')]
+  m2 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('K_set_lat', 'O')]
+  m3 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('std_y', 'O')]
+  m4 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('K_set_lat', 'O')]
+  m5 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('K_set_lat', 'O')]
+  m6 (1, 1) [('Lon', 'O'), ('Lat', 'O'), ('K_set_lon', 'O'), ('std_y', 'O')]
+== CasADi/IPOPT minimal NLP ==
+-- MA57 explicit test --
+MA57 FAILED: RuntimeError Error in Opti::solve [OptiNode] at .../casadi/core/optistack.cpp:217:
+.../casadi/core/optistack_internal.cpp:1353: Assertion "return_success(accept_limit)" failed:
+Solver failed. You may use opti.debug.value to investigate the latest values of variables. return_status is 'Invalid_Option'
+-- default linear solver test --
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+default solve OK: 1.000000001253811
+to_function call OK: {'o0': DM(1)}
+Function.stats() keys: ['iter_count', 'iterations', 'n_call_callback_fun', 'n_call_nlp_f', 'n_call_nlp_g', 'n_call_nlp_grad', 'n_call_nlp_grad_f', 'n_call_nlp_hess_l', 'n_call_nlp_jac_g', 'return_status', 'success', 't_proc_callback_fun', 't_proc_nlp_f', 't_proc_nlp_g', 't_proc_nlp_grad', 't_proc_nlp_grad_f', 't_proc_nlp_hess_l', 't_proc_nlp_jac_g', 't_wall_callback_fun', 't_wall_nlp_f', 't_wall_nlp_g', 't_wall_nlp_grad', 't_wall_nlp_grad_f', 't_wall_nlp_hess_l', 't_wall_nlp_jac_g', 'unified_return_status']
+  stats[return_status] = Solve_Succeeded
+  stats[success] = True
+  stats[iter_count] = 7
+  stats[t_wall_total] = <missing>
+  stats[unified_return_status] = SOLVER_RET_SUCCESS
+-- default linear solver banner (ipopt.print_level=5) --
+This is Ipopt version 3.14.19, running with linear solver MUMPS 5.8.2.

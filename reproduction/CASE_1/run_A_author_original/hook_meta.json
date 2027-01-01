@@ -1,0 +1,17 @@
+{
+  "linear_solver_removed_ma57": true,
+  "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+  "seed": null,
+  "rng_before": {
+    "bit_generator": "MT19937",
+    "pos": 623,
+    "has_gauss": 0,
+    "cached_gaussian": 0.0,
+    "state_sha256": "48f4859b04af12c8d18b181b56038e210c3a64d7e10367abd8cb852f35875761"
+  },
+  "n_solver_calls": 1265,
+  "n_steps_started": 99,
+  "n_steps_ended": 99,
+  "code_cell_count": 9,
+  "hook_errors": []
+}

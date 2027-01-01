@@ -1,0 +1,18 @@
+{
+  "linear_solver_removed_ma57": true,
+  "linear_solver_actual": "mumps (ma57 removed per README fallback)",
+  "seed": null,
+  "rng_before": {
+    "bit_generator": "MT19937",
+    "pos": 623,
+    "has_gauss": 0,
+    "cached_gaussian": 0.0,
+    "state_sha256": "612f737d4e9097bbfae6a120d6001ed84dd92ea6608713a240e7dd0294d01671"
+  },
+  "matplotlib_auto_patched": true,
+  "n_solver_calls": 1262,
+  "n_steps_started": 99,
+  "n_steps_ended": 99,
+  "code_cell_count": 9,
+  "hook_errors": []
+}

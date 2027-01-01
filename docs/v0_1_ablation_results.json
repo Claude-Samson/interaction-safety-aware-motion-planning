@@ -1,0 +1,191 @@
+{
+  "ablations": [
+    {
+      "benchmark": "HighD_CASE4_Offline",
+      "ablation_name": "NN Only",
+      "n_samples": 147,
+      "min_ade_m": 4.6094,
+      "min_fde_m": 5.3681,
+      "map_ade_m": 4.6094,
+      "map_fde_m": 5.3681,
+      "nll": 5.9176,
+      "brier_score": 0.0816,
+      "ece": 0.0,
+      "gt_coverage_95": 0.761,
+      "false_safe_rate": 0.239,
+      "status_counts": {
+        "ok": 184,
+        "invalid": 12
+      },
+      "latency_p50_ms": 1.2415,
+      "latency_p95_ms": 1.8884,
+      "latency_p99_ms": 2.0232,
+      "latency_max_ms": 2.0365
+    },
+    {
+      "benchmark": "HighD_CASE4_Offline",
+      "ablation_name": "Bayesian IMM Only",
+      "n_samples": 147,
+      "min_ade_m": 0.6089,
+      "min_fde_m": 1.4375,
+      "map_ade_m": 0.8091,
+      "map_fde_m": 1.8616,
+      "nll": 2.6974,
+      "brier_score": 0.8055,
+      "ece": 0.221,
+      "gt_coverage_95": 1.0,
+      "false_safe_rate": 0.0,
+      "status_counts": {
+        "ok": 196
+      },
+      "latency_p50_ms": 19.0172,
+      "latency_p95_ms": 24.4124,
+      "latency_p99_ms": 24.7603,
+      "latency_max_ms": 25.5404
+    },
+    {
+      "benchmark": "HighD_CASE4_Offline",
+      "ablation_name": "NN + IMM Fallback",
+      "n_samples": 147,
+      "min_ade_m": 0.6469,
+      "min_fde_m": 1.5901,
+      "map_ade_m": 0.6849,
+      "map_fde_m": 1.6571,
+      "nll": 2.1184,
+      "brier_score": 0.0595,
+      "ece": 0.0172,
+      "gt_coverage_95": 0.8582,
+      "false_safe_rate": 0.1418,
+      "status_counts": {
+        "disagreement_detected": 133,
+        "ok": 51,
+        "degraded_fallback": 12
+      },
+      "latency_p50_ms": 29.0236,
+      "latency_p95_ms": 34.359,
+      "latency_p99_ms": 44.0851,
+      "latency_max_ms": 93.6278
+    },
+    {
+      "benchmark": "HighD_CASE4_Offline",
+      "ablation_name": "NN + IMM + Conservative Reachability",
+      "n_samples": 147,
+      "min_ade_m": 0.5024,
+      "min_fde_m": 1.0743,
+      "map_ade_m": 0.6849,
+      "map_fde_m": 1.6571,
+      "nll": 2.0039,
+      "brier_score": 0.0595,
+      "ece": 0.0172,
+      "gt_coverage_95": 0.9467,
+      "false_safe_rate": 0.0533,
+      "status_counts": {
+        "disagreement_detected": 133,
+        "ok": 51,
+        "degraded_fallback": 12
+      },
+      "latency_p50_ms": 31.7926,
+      "latency_p95_ms": 47.4969,
+      "latency_p99_ms": 58.2312,
+      "latency_max_ms": 64.9605
+    },
+    {
+      "benchmark": "Synthetic_Fault_And_Disagreement",
+      "ablation_name": "NN Only",
+      "n_samples": 84,
+      "min_ade_m": 16.2675,
+      "min_fde_m": 18.4058,
+      "map_ade_m": 16.2675,
+      "map_fde_m": 18.4058,
+      "nll": 22.4364,
+      "brier_score": 0.2976,
+      "ece": 0.0,
+      "gt_coverage_95": 0.4274,
+      "false_safe_rate": 0.5726,
+      "status_counts": {
+        "ok": 80,
+        "invalid": 25
+      },
+      "latency_p50_ms": 1.2114,
+      "latency_p95_ms": 2.1577,
+      "latency_p99_ms": 2.2199,
+      "latency_max_ms": 2.2582
+    },
+    {
+      "benchmark": "Synthetic_Fault_And_Disagreement",
+      "ablation_name": "Bayesian IMM Only",
+      "n_samples": 84,
+      "min_ade_m": 2.1928,
+      "min_fde_m": 4.8964,
+      "map_ade_m": 3.9679,
+      "map_fde_m": 9.8835,
+      "nll": 3.8909,
+      "brier_score": 1.1792,
+      "ece": 0.4501,
+      "gt_coverage_95": 0.9105,
+      "false_safe_rate": 0.0895,
+      "status_counts": {
+        "ok": 105
+      },
+      "latency_p50_ms": 12.781,
+      "latency_p95_ms": 21.212,
+      "latency_p99_ms": 23.3702,
+      "latency_max_ms": 24.9959
+    },
+    {
+      "benchmark": "Synthetic_Fault_And_Disagreement",
+      "ablation_name": "NN + IMM Fallback",
+      "n_samples": 84,
+      "min_ade_m": 2.7283,
+      "min_fde_m": 6.2391,
+      "map_ade_m": 3.3129,
+      "map_fde_m": 8.0353,
+      "nll": 9.1629,
+      "brier_score": 0.2527,
+      "ece": 0.0781,
+      "gt_coverage_95": 0.6932,
+      "false_safe_rate": 0.3068,
+      "status_counts": {
+        "ok": 22,
+        "disagreement_detected": 58,
+        "degraded_fallback": 25
+      },
+      "latency_p50_ms": 31.7112,
+      "latency_p95_ms": 40.8392,
+      "latency_p99_ms": 42.0822,
+      "latency_max_ms": 43.1658
+    },
+    {
+      "benchmark": "Synthetic_Fault_And_Disagreement",
+      "ablation_name": "NN + IMM + Conservative Reachability",
+      "n_samples": 84,
+      "min_ade_m": 2.3714,
+      "min_fde_m": 5.2175,
+      "map_ade_m": 3.3129,
+      "map_fde_m": 8.0353,
+      "nll": 8.4023,
+      "brier_score": 0.2527,
+      "ece": 0.0781,
+      "gt_coverage_95": 0.7178,
+      "false_safe_rate": 0.2822,
+      "status_counts": {
+        "ok": 22,
+        "disagreement_detected": 58,
+        "degraded_fallback": 25
+      },
+      "latency_p50_ms": 40.35,
+      "latency_p95_ms": 51.562,
+      "latency_p99_ms": 60.4749,
+      "latency_max_ms": 62.8861
+    }
+  ],
+  "temperature_calibration_highd": {
+    "n_samples": 147,
+    "optimal_temperature": 4.9638,
+    "mode_nll_before": 2.5406,
+    "mode_nll_after": 1.8934,
+    "ece_before": 0.221,
+    "ece_after": 0.2362
+  },
+  "scope_note": "HighD 仅作为原始交通轨迹离线对照基线，不代表 49 t 半挂卡车实车验证。"
+}

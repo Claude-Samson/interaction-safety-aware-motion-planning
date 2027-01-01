@@ -1,0 +1,145 @@
+{
+  "schema_version": "v1.0-passenger-car",
+  "vehicle_profile": {
+    "calibration_source": "passenger_car_reference_config",
+    "length_m": 4.8,
+    "width_m": 1.9,
+    "wheelbase_m": 2.85,
+    "mass_kg": 1850.0
+  },
+  "tolerance_recommendation": {
+    "atol": 1e-06,
+    "rtol": 1e-05
+  },
+  "layer1_imm": {
+    "inputs": [
+      {
+        "k": 0,
+        "x": 30.0,
+        "y": 5.625,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 1,
+        "x": 35.76,
+        "y": 5.275,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 2,
+        "x": 41.519999999999996,
+        "y": 4.925,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 3,
+        "x": 47.28,
+        "y": 4.575,
+        "vx": 18.0,
+        "vy": -1.1
+      },
+      {
+        "k": 4,
+        "x": 53.04,
+        "y": 4.225,
+        "vx": 18.0,
+        "vy": -1.1
+      }
+    ],
+    "mode_probabilities": {
+      "lane_keeping": 0.59910441,
+      "lane_change_left": 0.06476289,
+      "lane_change_right": 0.06784763,
+      "acceleration": 0.117667,
+      "deceleration": 0.07273501,
+      "yielding": 0.07625099,
+      "unknown_ood": 0.00163206
+    },
+    "map_final_xy": [
+      110.607536,
+      4.373129
+    ]
+  },
+  "layer2_sat_and_occupancy": {
+    "sat_distance_m": 4.24898307,
+    "n_occ_tubes": 5,
+    "first_tube_t0_vertices": [
+      [
+        49.947113,
+        3.398828
+      ],
+      [
+        50.183343,
+        2.844193
+      ],
+      [
+        50.753648,
+        2.614458
+      ],
+      [
+        56.522689,
+        1.940651
+      ],
+      [
+        61.020881,
+        1.813115
+      ],
+      [
+        62.074558,
+        2.174816
+      ],
+      [
+        62.511008,
+        3.048047
+      ],
+      [
+        62.564856,
+        4.947284
+      ],
+      [
+        62.128412,
+        5.820518
+      ],
+      [
+        61.074737,
+        6.182226
+      ],
+      [
+        56.576545,
+        6.309762
+      ],
+      [
+        50.82957,
+        6.081689
+      ],
+      [
+        50.259267,
+        5.851948
+      ],
+      [
+        50.023043,
+        5.29731
+      ]
+    ]
+  },
+  "layer2_ego_kinematic_final": {
+    "x": 5.715174,
+    "y": 1.574223,
+    "psi": 0.537562
+  },
+  "layer2_ego_dynamic_100kmh_final": {
+    "x": 27.7771,
+    "y": 2.237379,
+    "psi": 0.054219,
+    "vx": 27.78,
+    "ay": 1.776174
+  },
+  "layer3_safety_arbitration": {
+    "action": "execute_nominal",
+    "mrm_triggered": false,
+    "healthy": true
+  }
+}
