@@ -1,0 +1,113 @@
+{
+  "dataset": "nuplan-v1.1_mini + map.gpkg",
+  "n_clips_evaluated": 24,
+  "n_agent_trajectories": 215,
+  "map_matching_rate": 1.0,
+  "intersection_connector_ratio": 0.3674,
+  "two_fold_fitted_temperatures": [
+    30.0,
+    30.0
+  ],
+  "layer1_prediction_and_calibration": {
+    "1_baseline_imm_uncalibrated": {
+      "n_agent_evals": 215,
+      "minADE_m": 2.0434,
+      "minFDE_m": 4.3224,
+      "MAP_ADE_m": 2.8528,
+      "NLL": 3.9162,
+      "GT_coverage_rate": 0.9159,
+      "false_safe_rate": 0.0841,
+      "brier_score": 1.1692,
+      "ECE": 0.5331
+    },
+    "2_map_prior_imm_uncalibrated": {
+      "n_agent_evals": 215,
+      "minADE_m": 0.6103,
+      "minFDE_m": 1.4121,
+      "MAP_ADE_m": 1.3507,
+      "NLL": 2.4859,
+      "GT_coverage_rate": 0.9946,
+      "false_safe_rate": 0.0054,
+      "brier_score": 0.945,
+      "ECE": 0.3079
+    },
+    "3_map_prior_imm_calibrated": {
+      "n_agent_evals": 215,
+      "minADE_m": 0.6103,
+      "minFDE_m": 1.4121,
+      "MAP_ADE_m": 1.3507,
+      "NLL": 2.8573,
+      "GT_coverage_rate": 1.0,
+      "false_safe_rate": 0.0,
+      "brier_score": 0.8587,
+      "ECE": 0.1154
+    }
+  },
+  "minADE_m_by_scenario_type": {
+    "following_lane_with_slow_lead": {
+      "1_baseline_imm_uncalibrated": 1.4411,
+      "2_map_prior_imm_uncalibrated": 0.4378,
+      "3_map_prior_imm_calibrated": 0.4378
+    },
+    "high_magnitude_speed": {
+      "1_baseline_imm_uncalibrated": 1.5135,
+      "2_map_prior_imm_uncalibrated": 0.656,
+      "3_map_prior_imm_calibrated": 0.656
+    },
+    "medium_magnitude_speed": {
+      "1_baseline_imm_uncalibrated": 1.7506,
+      "2_map_prior_imm_uncalibrated": 0.8593,
+      "3_map_prior_imm_calibrated": 0.8593
+    },
+    "near_high_speed_vehicle": {
+      "1_baseline_imm_uncalibrated": 3.0939,
+      "2_map_prior_imm_uncalibrated": 0.6519,
+      "3_map_prior_imm_calibrated": 0.6519
+    },
+    "near_long_vehicle": {
+      "1_baseline_imm_uncalibrated": 1.8457,
+      "2_map_prior_imm_uncalibrated": 0.5535,
+      "3_map_prior_imm_calibrated": 0.5535
+    },
+    "traversing_intersection": {
+      "1_baseline_imm_uncalibrated": 2.3405,
+      "2_map_prior_imm_uncalibrated": 0.6037,
+      "3_map_prior_imm_calibrated": 0.6037
+    }
+  },
+  "layer2_false_alarm_comparison": {
+    "1_baseline_imm_uncalibrated": {
+      "gt_collision_free_scenes": 24,
+      "gt_collision_free_agents": 215,
+      "risk_union_scene_false_alarm_rate": 0.9583,
+      "risk_union_agent_false_alarm_rate": 0.5023,
+      "dominant_mode_scene_false_alarm_rate": 0.7917,
+      "dominant_mode_agent_false_alarm_rate": 0.2326,
+      "dominant_mode_intersection_agent_false_alarm_rate": 0.234,
+      "mean_tubes_risk_union": 44.62,
+      "mean_tubes_dominant": 11.42
+    },
+    "2_map_prior_imm_uncalibrated": {
+      "gt_collision_free_scenes": 24,
+      "gt_collision_free_agents": 215,
+      "risk_union_scene_false_alarm_rate": 0.9583,
+      "risk_union_agent_false_alarm_rate": 0.4512,
+      "dominant_mode_scene_false_alarm_rate": 0.8333,
+      "dominant_mode_agent_false_alarm_rate": 0.2326,
+      "dominant_mode_intersection_agent_false_alarm_rate": 0.234,
+      "mean_tubes_risk_union": 44.46,
+      "mean_tubes_dominant": 11.79
+    },
+    "3_map_prior_imm_calibrated": {
+      "gt_collision_free_scenes": 24,
+      "gt_collision_free_agents": 215,
+      "risk_union_scene_false_alarm_rate": 0.9583,
+      "risk_union_agent_false_alarm_rate": 0.4512,
+      "dominant_mode_scene_false_alarm_rate": 0.8333,
+      "dominant_mode_agent_false_alarm_rate": 0.2093,
+      "dominant_mode_intersection_agent_false_alarm_rate": 0.234,
+      "mean_tubes_risk_union": 44.79,
+      "mean_tubes_dominant": 9.17
+    }
+  }
+}
