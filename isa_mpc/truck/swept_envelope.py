@@ -21,6 +21,8 @@ import numpy as np
 
 from isa_mpc.interfaces.contracts import BehaviorMode, SafetyOccupancy
 from isa_mpc.occupancy.polygon_occupancy import (
+    aabb_min_distance,
+    polygon_aabb,
     polygon_min_distance,
     polygons_intersect,
     swept_convex_hull,
@@ -303,6 +305,10 @@ class InteractionSafetyEvaluator:
         any_collision = False
 
         t_truck = len(envelope.poses)
+        # Precompute tractor & trailer swept hull AABBs once per evaluation
+        tr_aabbs = [polygon_aabb(envelope.tractor_swept_hulls[i]) for i in range(t_truck)]
+        tl_aabbs = [polygon_aabb(envelope.trailer_swept_hulls[i]) for i in range(t_truck)]
+
         for occ in surrounding_occupancies:
             t_common = min(t_truck, len(occ.occupancy_polygons))
             min_d = math.inf
@@ -311,8 +317,35 @@ class InteractionSafetyEvaluator:
 
             for idx in range(t_common):
                 sv_poly = occ.occupancy_polygons[idx]
-                tr_d = polygon_min_distance(envelope.tractor_swept_hulls[idx], sv_poly)
-                tl_d = polygon_min_distance(envelope.trailer_swept_hulls[idx], sv_poly)
+                sv_aabb = polygon_aabb(sv_poly)
+                # Broad-phase prune: only need exact distance if closer than current min_d or safe threshold
+                bound = max(min_d, self.min_safe_clearance_m) if math.isfinite(min_d) else math.inf
+
+                d_tr_lb = aabb_min_distance(tr_aabbs[idx], sv_aabb)
+                if d_tr_lb > bound:
+                    tr_d = d_tr_lb
+                else:
+                    tr_d = polygon_min_distance(
+                        envelope.tractor_swept_hulls[idx],
+                        sv_poly,
+                        upper_bound_m=bound,
+                        aabb_a=tr_aabbs[idx],
+                        aabb_b=sv_aabb,
+                    )
+
+                tl_bound = min(bound, tr_d)
+                d_tl_lb = aabb_min_distance(tl_aabbs[idx], sv_aabb)
+                if d_tl_lb > tl_bound:
+                    tl_d = d_tl_lb
+                else:
+                    tl_d = polygon_min_distance(
+                        envelope.trailer_swept_hulls[idx],
+                        sv_poly,
+                        upper_bound_m=tl_bound,
+                        aabb_a=tl_aabbs[idx],
+                        aabb_b=sv_aabb,
+                    )
+
                 step_d = min(tr_d, tl_d)
                 if step_d < min_d:
                     min_d = step_d

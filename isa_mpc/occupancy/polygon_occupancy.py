@@ -20,46 +20,57 @@ def convex_hull_2d(points: np.ndarray) -> np.ndarray:
     if pts.ndim != 2 or pts.shape[1] != 2 or pts.shape[0] < 3:
         raise ValueError(f"convex_hull_2d requires shape (N>=3, 2), got {pts.shape}")
 
-    # Lexicographical sort by (x, y)
-    order = np.lexsort((pts[:, 1], pts[:, 0]))
-    sorted_pts = pts[order]
+    # Convert to pure Python float tuples once (avoids slow per-scalar NumPy indexing in monotone chain)
+    raw: list[tuple[float, float]] = [(float(x), float(y)) for x, y in pts.tolist()]
+    raw.sort()
 
     # Deduplicate near-identical consecutive points
-    unique: list[np.ndarray] = [sorted_pts[0]]
-    for p in sorted_pts[1:]:
-        if abs(p[0] - unique[-1][0]) > 1e-11 or abs(p[1] - unique[-1][1]) > 1e-11:
-            unique.append(p)
+    unique: list[tuple[float, float]] = [raw[0]]
+    ux, uy = raw[0]
+    for px, py in raw[1:]:
+        if abs(px - ux) > 1e-11 or abs(py - uy) > 1e-11:
+            unique.append((px, py))
+            ux, uy = px, py
     if len(unique) < 3:
-        # Degenerate tiny patch -> expand microscopically into valid triangle
-        c = unique[0]
+        cx, cy = unique[0]
         return np.array(
-            [[c[0] - 1e-4, c[1] - 1e-4], [c[0] + 1e-4, c[1] - 1e-4], [c[0], c[1] + 1e-4]],
+            [[cx - 1e-4, cy - 1e-4], [cx + 1e-4, cy - 1e-4], [cx, cy + 1e-4]],
             dtype=np.float64,
         )
 
-    def cross(o: np.ndarray, a: np.ndarray, b: np.ndarray) -> float:
-        return float((a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]))
-
-    lower: list[np.ndarray] = []
+    lower: list[tuple[float, float]] = []
     for p in unique:
-        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 1e-12:
-            lower.pop()
+        px, py = p
+        while len(lower) >= 2:
+            ox, oy = lower[-2]
+            ax, ay = lower[-1]
+            if (ax - ox) * (py - oy) - (ay - oy) * (px - ox) <= 1e-12:
+                lower.pop()
+            else:
+                break
         lower.append(p)
 
-    upper: list[np.ndarray] = []
+    upper: list[tuple[float, float]] = []
     for p in reversed(unique):
-        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 1e-12:
-            upper.pop()
+        px, py = p
+        while len(upper) >= 2:
+            ox, oy = upper[-2]
+            ax, ay = upper[-1]
+            if (ax - ox) * (py - oy) - (ay - oy) * (px - ox) <= 1e-12:
+                upper.pop()
+            else:
+                break
         upper.append(p)
 
     hull = lower[:-1] + upper[:-1]
     if len(hull) < 3:
-        c = np.mean(pts, axis=0)
+        cx = float(np.mean(pts[:, 0]))
+        cy = float(np.mean(pts[:, 1]))
         return np.array(
-            [[c[0] - 1e-3, c[1] - 1e-3], [c[0] + 1e-3, c[1] - 1e-3], [c[0], c[1] + 1e-3]],
+            [[cx - 1e-3, cy - 1e-3], [cx + 1e-3, cy - 1e-3], [cx, cy + 1e-3]],
             dtype=np.float64,
         )
-    return np.asarray(hull, dtype=np.float64)
+    return np.array(hull, dtype=np.float64)
 
 
 def oriented_box_polygon(
@@ -147,58 +158,114 @@ def polygon_area(poly: np.ndarray) -> float:
 
 
 def _edge_normals(poly: np.ndarray) -> np.ndarray:
-    edges = np.roll(poly, -1, axis=0) - poly
-    normals = np.stack([-edges[:, 1], edges[:, 0]], axis=-1)
-    norms = np.linalg.norm(normals, axis=-1, keepdims=True)
-    valid = norms[:, 0] > 1e-12
-    return normals[valid] / norms[valid]
+    edges = np.empty_like(poly)
+    edges[:-1] = poly[1:] - poly[:-1]
+    edges[-1] = poly[0] - poly[-1]
+    normals = np.empty_like(poly)
+    normals[:, 0] = -edges[:, 1]
+    normals[:, 1] = edges[:, 0]
+    norms = np.hypot(normals[:, 0], normals[:, 1])
+    valid = norms > 1e-12
+    return normals[valid] / norms[valid, None]
 
 
-def polygons_intersect(poly_a: np.ndarray, poly_b: np.ndarray, tol: float = 1e-9) -> bool:
-    """Exact 2D convex polygon intersection test via Separating Axis Theorem (SAT)."""
+def polygon_aabb(poly: np.ndarray) -> tuple[float, float, float, float]:
+    """Return axis-aligned bounding box ``(min_x, min_y, max_x, max_y)``."""
+    p = np.asarray(poly, dtype=np.float64)
+    xs = p[:, 0]
+    ys = p[:, 1]
+    return (float(xs.min()), float(ys.min()), float(xs.max()), float(ys.max()))
+
+
+def aabb_min_distance(
+    aabb_a: tuple[float, float, float, float],
+    aabb_b: tuple[float, float, float, float],
+) -> float:
+    """Exact Euclidean distance between two AABBs (guaranteed lower bound on exact polygon distance)."""
+    dx = aabb_a[0] - aabb_b[2]
+    if dx < 0.0:
+        dx = aabb_b[0] - aabb_a[2]
+        if dx < 0.0:
+            dx = 0.0
+    dy = aabb_a[1] - aabb_b[3]
+    if dy < 0.0:
+        dy = aabb_b[1] - aabb_a[3]
+        if dy < 0.0:
+            dy = 0.0
+    if dx == 0.0:
+        return dy
+    if dy == 0.0:
+        return dx
+    return math.hypot(dx, dy)
+
+
+def _points_to_segments_min_dist(pts: np.ndarray, poly: np.ndarray) -> float:
+    """Vectorized minimum Euclidean distance from points ``(N, 2)`` to closed polygon edges ``(M, 2)``."""
+    seg_a = poly  # (M, 2)
+    ab = np.empty_like(poly)
+    ab[:-1] = poly[1:] - poly[:-1]
+    ab[-1] = poly[0] - poly[-1]
+    ab_sq = ab[:, 0] * ab[:, 0] + ab[:, 1] * ab[:, 1]
+    ab_sq_safe = np.where(ab_sq > 1e-15, ab_sq, 1.0)
+
+    # Broadcast (N, 1, 2) - (1, M, 2) -> (N, M, 2)
+    ap_x = pts[:, 0:1] - seg_a[None, :, 0]
+    ap_y = pts[:, 1:2] - seg_a[None, :, 1]
+    t = (ap_x * ab[None, :, 0] + ap_y * ab[None, :, 1]) / ab_sq_safe[None, :]
+    np.clip(t, 0.0, 1.0, out=t)
+    dx = ap_x - t * ab[None, :, 0]
+    dy = ap_y - t * ab[None, :, 1]
+    dist_sq = dx * dx + dy * dy
+    return math.sqrt(max(float(dist_sq.min()), 0.0))
+
+
+def polygons_intersect(
+    poly_a: np.ndarray,
+    poly_b: np.ndarray,
+    tol: float = 1e-9,
+    aabb_a: tuple[float, float, float, float] | None = None,
+    aabb_b: tuple[float, float, float, float] | None = None,
+) -> bool:
+    """Exact 2D convex polygon intersection test via broad-phase AABB + vectorized SAT."""
     a = np.asarray(poly_a, dtype=np.float64)
     b = np.asarray(poly_b, dtype=np.float64)
+    aa = polygon_aabb(a) if aabb_a is None else aabb_a
+    ab = polygon_aabb(b) if aabb_b is None else aabb_b
+    # Broad-phase AABB rejection (100% exact)
+    if aa[2] < ab[0] - tol or ab[2] < aa[0] - tol or aa[3] < ab[1] - tol or ab[3] < aa[1] - tol:
+        return False
     axes = np.vstack([_edge_normals(a), _edge_normals(b)])
-    for axis in axes:
-        proj_a = a @ axis
-        proj_b = b @ axis
-        if float(np.max(proj_a)) < float(np.min(proj_b)) - tol:
-            return False
-        if float(np.max(proj_b)) < float(np.min(proj_a)) - tol:
-            return False
+    proj_a = a @ axes.T
+    proj_b = b @ axes.T
+    if np.any(proj_a.max(axis=0) < proj_b.min(axis=0) - tol):
+        return False
+    if np.any(proj_b.max(axis=0) < proj_a.min(axis=0) - tol):
+        return False
     return True
 
 
-def _point_to_segment_distance(pt: np.ndarray, seg_a: np.ndarray, seg_b: np.ndarray) -> float:
-    ab = seg_b - seg_a
-    ab_sq = float(np.dot(ab, ab))
-    if ab_sq <= 1e-15:
-        return float(np.linalg.norm(pt - seg_a))
-    t = float(np.clip(np.dot(pt - seg_a, ab) / ab_sq, 0.0, 1.0))
-    proj = seg_a + t * ab
-    return float(np.linalg.norm(pt - proj))
+def polygon_min_distance(
+    poly_a: np.ndarray,
+    poly_b: np.ndarray,
+    upper_bound_m: float = math.inf,
+    aabb_a: tuple[float, float, float, float] | None = None,
+    aabb_b: tuple[float, float, float, float] | None = None,
+) -> float:
+    """Exact minimum Euclidean distance between two 2D convex polygons (0.0 if intersecting).
 
-
-def polygon_min_distance(poly_a: np.ndarray, poly_b: np.ndarray) -> float:
-    """Exact minimum Euclidean distance between two 2D convex polygons (0.0 if intersecting)."""
+    If ``upper_bound_m`` is finite and the broad-phase AABB lower bound already exceeds
+    ``upper_bound_m``, returns the AABB lower bound immediately (provably ``<= exact``
+    and ``> upper_bound_m``, never missing any collision or closer distance).
+    """
     a = np.asarray(poly_a, dtype=np.float64)
     b = np.asarray(poly_b, dtype=np.float64)
-    if polygons_intersect(a, b):
+    aa = polygon_aabb(a) if aabb_a is None else aabb_a
+    ab = polygon_aabb(b) if aabb_b is None else aabb_b
+    d_aabb = aabb_min_distance(aa, ab)
+    if math.isfinite(upper_bound_m) and d_aabb > upper_bound_m:
+        return d_aabb
+    if d_aabb == 0.0 and polygons_intersect(a, b, aabb_a=aa, aabb_b=ab):
         return 0.0
-
-    best = math.inf
-    na = a.shape[0]
-    nb = b.shape[0]
-    for i in range(na):
-        p = a[i]
-        for j in range(nb):
-            d = _point_to_segment_distance(p, b[j], b[(j + 1) % nb])
-            if d < best:
-                best = d
-    for j in range(nb):
-        p = b[j]
-        for i in range(na):
-            d = _point_to_segment_distance(p, a[i], a[(i + 1) % na])
-            if d < best:
-                best = d
-    return float(best)
+    d1 = _points_to_segments_min_dist(a, b)
+    d2 = _points_to_segments_min_dist(b, a)
+    return float(min(d1, d2))

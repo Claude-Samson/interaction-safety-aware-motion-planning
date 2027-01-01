@@ -267,24 +267,29 @@ class DynamicArticulatedModel:
 
         c_kin = cg * vx_safe * r1 + sg * (ax_actual - vy1 * r1 + h * r1 * r1)
 
-        m_mat = np.array(
-            [
-                [m1 + m2 * cg * cg, -m2 * h * cg * cg, -m2 * d2 * cg],
-                [-m2 * h * cg * cg, iz1 + m2 * h * h * cg * cg, m2 * h * d2 * cg],
-                [-m2 * d2 * cg, m2 * h * d2 * cg, iz2 + m2 * d2 * d2],
-            ],
-            dtype=np.float64,
-        )
-        rhs = np.array(
-            [
-                fy_f + fy_r + cg * fy_t - m1 * vx_safe * r1 - m2 * cg * c_kin,
-                d.a_front_to_cg1_m * fy_f - d.b_cg1_to_rear_m * fy_r - h * cg * fy_t + m2 * h * cg * c_kin,
-                -(d2 + e2) * fy_t + m2 * d2 * c_kin,
-            ],
-            dtype=np.float64,
-        )
-        sol = np.linalg.solve(m_mat + 1e-6 * np.eye(3), rhs)
-        vy1_dot, r1_dot, r2_dot = float(sol[0]), float(sol[1]), float(sol[2])
+        # Analytic 3x3 solve for symmetric mass matrix (avoids np.linalg.solve overhead per substep)
+        m00 = m1 + m2 * cg * cg + 1e-6
+        m01 = -m2 * h * cg * cg
+        m02 = -m2 * d2 * cg
+        m11 = iz1 + m2 * h * h * cg * cg + 1e-6
+        m12 = m2 * h * d2 * cg
+        m22 = iz2 + m2 * d2 * d2 + 1e-6
+
+        b0 = fy_f + fy_r + cg * fy_t - m1 * vx_safe * r1 - m2 * cg * c_kin
+        b1 = d.a_front_to_cg1_m * fy_f - d.b_cg1_to_rear_m * fy_r - h * cg * fy_t + m2 * h * cg * c_kin
+        b2 = -(d2 + e2) * fy_t + m2 * d2 * c_kin
+
+        c00 = m11 * m22 - m12 * m12
+        c01 = -(m01 * m22 - m12 * m02)
+        c02 = m01 * m12 - m11 * m02
+        c11 = m00 * m22 - m02 * m02
+        c12 = -(m00 * m12 - m01 * m02)
+        c22 = m00 * m11 - m01 * m01
+        inv_det = 1.0 / (m00 * c00 + m01 * c01 + m02 * c02)
+
+        vy1_dot = (c00 * b0 + c01 * b1 + c02 * b2) * inv_det
+        r1_dot = (c01 * b0 + c11 * b1 + c12 * b2) * inv_det
+        r2_dot = (c02 * b0 + c12 * b1 + c22 * b2) * inv_det
 
         ay1 = vy1_dot + vx_safe * r1
         ay2 = cg * (vy1_dot - h * r1_dot) - d2 * r2_dot + c_kin
