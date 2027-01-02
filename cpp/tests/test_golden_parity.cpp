@@ -6,10 +6,10 @@
 #include <string>
 #include <vector>
 
-#include "isa_mpc/ego_model.hpp"
-#include "isa_mpc/imm_filter.hpp"
-#include "isa_mpc/planning_integration.hpp"
-#include "isa_mpc/polygon_occupancy.hpp"
+#include "isa_mpc/ego/ego_model.hpp"
+#include "isa_mpc/prediction/imm_filter.hpp"
+#include "isa_mpc/integration/planning_integration.hpp"
+#include "isa_mpc/occupancy/polygon_occupancy.hpp"
 
 namespace {
 
@@ -72,7 +72,7 @@ bool check_close(const std::string& label, double got, double expected, double a
 
 int main(int argc, char** argv) {
   const std::string json_path =
-      (argc >= 2) ? argv[1] : "../docs/v1_0_cpp17_golden_vectors.json";
+      (argc >= 2) ? argv[1] : "../docs/results/v1_0_cpp17_golden_vectors.json";
   std::ifstream ifs(json_path);
   if (!ifs) {
     std::cerr << "Cannot open golden vector file: " << json_path << "\n";

@@ -12,10 +12,10 @@ endif()
 find_package(OpenMP)
 
 add_library(isa_mpc_core STATIC
-  src/imm_filter.cpp
-  src/polygon_occupancy.cpp
-  src/ego_model.cpp
-  src/planning_integration.cpp
+  src/prediction/imm_filter.cpp
+  src/occupancy/polygon_occupancy.cpp
+  src/ego/ego_model.cpp
+  src/integration/planning_integration.cpp
 )
 
 target_include_directories(isa_mpc_core PUBLIC
@@ -40,4 +40,7 @@ target_link_libraries(bench_realtime PRIVATE isa_mpc_core)
 target_compile_options(bench_realtime PRIVATE -O3 -Wall -Wextra)
 
 enable_testing()
-add_test(NAME GoldenVectorParity COMMAND test_golden_parity ${CMAKE_CURRENT_SOURCE_DIR}/../docs/v1_0_cpp17_golden_vectors.json)
+add_test(
+  NAME GoldenVectorParity
+  COMMAND test_golden_parity ${CMAKE_CURRENT_SOURCE_DIR}/../docs/results/v1_0_cpp17_golden_vectors.json
+)
